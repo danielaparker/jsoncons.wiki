@@ -12,4 +12,4 @@ Example
 
     json o = json::parse(input);
 
-    double val = json["number"].as_double();  
+    double val = o["number"].as_double();  
