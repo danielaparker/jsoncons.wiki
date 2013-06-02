@@ -4,14 +4,13 @@ The json class is an instantiation of the basic_json class template that uses ch
 
 Example
 
-`
-#include "jsoncons/json.hpp"
+    #include "jsoncons/json.hpp"
 
-using jsoncons::json;
+    using jsoncons::json;
 
-std::string input = "{\"city\":\"Toronto\", \"number\":100.5}";
+    std::string input = "{\"city\":\"Toronto\", \"number\":100.5}";
 
-json o = json::parse(input);
+    json o = json::parse(input);
 
-double val = json["number"].as_double();  
-`
+    double val = json["number"].as_double();  
+
