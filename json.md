@@ -52,3 +52,18 @@ Constructs a `true` or `false` value
 The output is 
 
     {"field":null}
+
+### Example 2. Array
+
+    std::vector<int> v;
+    v.push_back(10);
+    v.push_back(20);
+    v.push_back(30);
+
+    json arr(v.begin(),v.end());
+
+    std::cout << arr << std::endl;
+
+The output is 
+
+    [10,20,30]
