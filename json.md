@@ -1,5 +1,7 @@
 The `json` class is an instantiation of the `basic_json` class template that uses char as the character type.
 
+# Member functions
+
 Example
 
     #include <string>
