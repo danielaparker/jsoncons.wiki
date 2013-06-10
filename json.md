@@ -50,6 +50,16 @@ Constructs a `true` or `false` value
 
 Constructs a json array with the elements in the range [first,last).
 
+### Element access
+
+    proxy<size_t> operator[](size_t i)
+    const proxy<size_t> operator[](size_t i) const
+Returns a proxy to the value at position i in a json object or array.
+
+    proxy<std::string> operator[](std::string k)
+    const proxy<std::string> operator[](std::string k) const
+If k matches the key of an element in a json object, the function returns a proxy to its mapped value.
+
 ### Examples
 
 ### Example 1. Null value
