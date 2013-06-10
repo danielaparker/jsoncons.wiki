@@ -43,6 +43,12 @@ Constructs a `true` or `false` value
 
 ### Examples
 
-    json val(nullptr);
+### Example 1. Null value
 
-Constructs a json `null` value.
+    json obj;
+    obj["field"] = json(nullptr);
+    std::cout << obj << std::endl;
+
+The output is 
+
+    {"field":null}
