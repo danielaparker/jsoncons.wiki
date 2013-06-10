@@ -12,5 +12,6 @@ The jsoncons library implements C++ classes for the construction of JavaScript O
     using jsoncons::json;
 
     std::string input = "{\"city\":\"Toronto\", \"number\":100.5}";
+    json o = json::parse(input);
 
-
+    double val = o["number"].as_double();  
