@@ -12,19 +12,19 @@ Constructs a copy of val
 Acquires the contents of val, leaving val a `null` value
 
     json(nullptr_t)
-Constructs a json `null` value
+Constructs a `null` value
 
     basic_json(double val);
-Constructs a json `double` value
+Constructs a `double` value
 
     basic_json(longlong_type val);
-Constructs a json `integer` value
+Constructs a `integer` value
 
     basic_json(ulonglong_type val);
-Constructs a json `unsigned integer` value
+Constructs a `unsigned integer` value
 
     basic_json(const std::basic_string<Char>& val);
-Constructs a json `string` value
+Constructs a `string` value
 
     basic_json(bool val);
-Constructs a json `true` or `false` value
+Constructs a `true` or `false` value
