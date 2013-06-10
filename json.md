@@ -2,7 +2,9 @@ The `json` class is an instantiation of the `basic_json` class template that use
 
 ### Member functions
 
-Example
+    explicit basic_json()
+
+### Example
 
     #include <string>
     #include "jsoncons/json.hpp"
