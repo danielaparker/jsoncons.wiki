@@ -11,5 +11,5 @@ Constructs a copy of val
     json(json&& val);
 Acquires the contents of val, leaving val a null value
 
-    explicit json(nullptr_t)
+    json(nullptr_t)
 Constructs a json null value
