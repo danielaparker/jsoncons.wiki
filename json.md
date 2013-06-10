@@ -14,17 +14,17 @@ Acquires the contents of val, leaving val a `null` value
     json(nullptr_t)
 Constructs a `null` value
 
-    basic_json(double val);
+    json(double val);
 Constructs a `double` value
 
-    basic_json(longlong_type val);
+    json(longlong_type val);
 Constructs a `integer` value
 
-    basic_json(ulonglong_type val);
+    json(ulonglong_type val);
 Constructs a `unsigned integer` value
 
-    basic_json(const std::basic_string<Char>& val);
+    json(const std::basic_string<Char>& val);
 Constructs a `string` value
 
-    basic_json(bool val);
+    json(bool val);
 Constructs a `true` or `false` value
