@@ -1,5 +1,9 @@
 The `json` class is an instantiation of the `basic_json` class template that uses char as the character type.
 
+### Header
+
+    #include "jsoncons/json.hpp"
+
 ### Constructors
 
     explicit json()
