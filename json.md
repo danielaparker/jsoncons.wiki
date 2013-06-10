@@ -52,12 +52,12 @@ Constructs a json array with the elements in the range [first,last).
 
 ### Element access
 
-    proxy<size_t> operator[](size_t i)
-    const proxy<size_t> operator[](size_t i) const
-Returns a proxy to the value at position i in a json object or array.
+    json& operator[](size_t i)
+    const json& operator[](size_t i) const
+Returns a reference to the value at position i in a json object or array.
 
-    proxy<std::string> operator[](std::string k)
-    const proxy<std::string> operator[](std::string k) const
+    proxy operator[](std::string k)
+    const proxy operator[](std::string k) const
 If k matches the key of an element in a json object, returns a proxy to its mapped value.
 
 ### Examples
