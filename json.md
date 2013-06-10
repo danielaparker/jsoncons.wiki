@@ -45,6 +45,11 @@ Constructs a `string` value
     json(bool val);
 Constructs a `true` or `false` value
 
+    template <class InputIterator>
+    json(InputIterator first, InputIterator last);
+
+Constructs a json array with as many elements as the range [first,last), with each element emplace-constructed from its corresponding element in that range, in the same order.
+
 ### Examples
 
 ### Example 1. Null value
