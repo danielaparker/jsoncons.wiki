@@ -48,7 +48,7 @@ Constructs a `true` or `false` value
     template <class InputIterator>
     json(InputIterator first, InputIterator last);
 
-Constructs a json array with as many elements as the range [first,last), with each element emplace-constructed from its corresponding element in that range, in the same order.
+Constructs a json array with the elements in the range [first,last).
 
 ### Examples
 
