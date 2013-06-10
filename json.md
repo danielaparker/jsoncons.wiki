@@ -7,16 +7,13 @@ The `json` class is an instantiation of the `basic_json` class template that use
 ### Constructors
 
     explicit json()
-Constructs an empty json object
+Constructs a `null` value
 
     json(const json& val);
 Constructs a copy of val
 
     json(json&& val);
 Acquires the contents of val, leaving val a `null` value
-
-    json(nullptr_t)
-Constructs a `null` value
 
     json(double val);
 Constructs a `double` value
@@ -64,13 +61,14 @@ If k matches the key of an element in a json object, returns a proxy to its mapp
 
 ### Example 1. Null value
 
-    json obj;
-    obj["field"] = json::null;
+    json obj(json::object_prototype);
+    obj["field1"] = json::null;
+    obj["field2"] = json();
     std::cout << obj << std::endl;
 
 The output is 
 
-    {"field":null}
+    {"field1":null,"field2":null}
 
 ### Example 2. Array from std::vector
 
