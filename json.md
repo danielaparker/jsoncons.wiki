@@ -58,7 +58,7 @@ Returns a proxy to the value at position i in a json object or array.
 
     proxy<std::string> operator[](std::string k)
     const proxy<std::string> operator[](std::string k) const
-If k matches the key of an element in a json object, the function returns a proxy to its mapped value.
+If k matches the key of an element in a json object, returns a proxy to its mapped value.
 
 ### Examples
 
