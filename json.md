@@ -50,7 +50,7 @@ Constructs a `true` or `false` value
 ### Example 1. Null value
 
     json obj;
-    obj["field"] = json(nullptr);
+    obj["field"] = json::null;
     std::cout << obj << std::endl;
 
 The output is 
