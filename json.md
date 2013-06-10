@@ -53,7 +53,7 @@ The output is
 
     {"field":null}
 
-### Example 2. Array
+### Example 2. Array from std::vector
 
     std::vector<int> v;
     v.push_back(10);
