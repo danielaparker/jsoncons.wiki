@@ -40,3 +40,9 @@ Constructs a `string` value
 
     json(bool val);
 Constructs a `true` or `false` value
+
+### Examples
+
+    json val(nullptr);
+
+Constructs a json `null` value.
