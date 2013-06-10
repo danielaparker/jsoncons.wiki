@@ -17,10 +17,22 @@ Constructs a `null` value
     json(double val);
 Constructs a `double` value
 
-    json(longlong_type val);
+    json(int val);
 Constructs a `integer` value
 
-    json(ulonglong_type val);
+    json(unsigned int val);
+Constructs a `unsigned integer` value
+
+    json(long val);
+Constructs a `integer` value
+
+    json(unsigned long val);
+Constructs a `unsigned integer` value
+
+    json(long long val);
+Constructs a `integer` value
+
+    json(unsigned long long val);
 Constructs a `unsigned integer` value
 
     json(const std::basic_string<Char>& val);
