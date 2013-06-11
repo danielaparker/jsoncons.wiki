@@ -15,6 +15,14 @@ Empty constant json array value
     null
 Constant json null value
 
+### Static member functions
+
+    static json parse(std::istream& is)
+Parses the input stream and returns a json object or array value
+
+    static json parse(const std::string& s)
+Parses the string and returns a json object or array value
+
 ### Constructors
 
     explicit json()
