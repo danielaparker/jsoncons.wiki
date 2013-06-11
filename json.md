@@ -7,10 +7,10 @@ The `json` class is an instantiation of the `basic_json` class template that use
 ### Member constants
 
     object_prototype
-Empty json object value
+Empty const json object value
 
     array_prototype
-Empty json array value
+Empty const json array value
 
     null
 json null value
