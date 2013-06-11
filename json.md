@@ -145,7 +145,7 @@ Inserts json value into stream.
 
 ### Examples
 
-### Example 1. Null value
+### Example 1. Nulls
 
     json obj(json::object_prototype);
     obj["field1"] = json::null;
@@ -156,7 +156,20 @@ The output is
 
     {"field1":null,"field2":null}
 
-### Example 2. Array from std::vector
+### Example 2. Array
+
+    json arr(json::array_prototype);
+    arr.push_back(10);
+    arr.push_back(20);
+    arr.push_back(30);
+
+    std::cout << arr << std::endl;
+
+The output is 
+
+    [10,20,30]
+
+### Example 3. Array from std::vector
 
     std::vector<int> v;
     v.push_back(10);
