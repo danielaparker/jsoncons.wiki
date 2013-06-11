@@ -138,6 +138,11 @@ Inserts a new member into a json object.
     void push_back(json&& val)
 Adds a new element at the end of a json array. The content of `val` is copied (or moved) to the new element.
 
+### Non-member functions
+
+    ostream& operator<< (ostream& os, const json& val)
+Inserts json value into stream.
+
 ### Examples
 
 ### Example 1. Null value
