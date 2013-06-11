@@ -47,6 +47,12 @@ Constructs a `true` or `false` value
 
 Constructs a json array with the elements in the range [first,last).
 
+### Destructor
+
+    ~json()
+Destroys all values and deletes all memory allocated for strings, arrays, and objects.
+
+
 ### Element access
 
     json& operator[](size_t i)
