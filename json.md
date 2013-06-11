@@ -81,6 +81,9 @@ Supports copy and move assignment
     size_t size() const
 Returns the number of elements in a json array, or the number of members in a json object, or `zero`
 
+    bool is_empty() const
+Returns `true` if a json object or array has no elements, otherwise `false`.
+
 ### Element access
 
     json& operator[](size_t i)
@@ -98,6 +101,20 @@ Returns a reference to the element at position `i` in a json array.
     json& get(const std::string& k)
     const json& get(const std::string& k) const
 Returns a reference to the mapped value of a member of a json object identified with key `k`.
+
+    bool as_bool() const
+
+    double as_double() const
+
+    int as_int() const
+
+    unsigned int as_uint() const
+
+    long long as_longlong() const
+
+    unsigned long long as_ulonglong() const
+
+    std::basic_string<Char> as_string() const
 
 ### Modifiers
 
