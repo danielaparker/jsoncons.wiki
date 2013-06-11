@@ -91,6 +91,14 @@ Returns a reference to the value at position i in a json object or array.
     const proxy operator[](std::string k) const
 If k matches the key of an element in a json object, returns a proxy to its mapped value.
 
+    json& at(size_t i)
+    const json& at(size_t i) const
+Returns a reference to the element at position `i` in a json array.
+
+    json& get(const std::string& k)
+    const json& get(const std::string& k) const
+Returns a reference to the mapped value of a member of a json object identified with key `k`.
+
 ### Modifiers
 
     void set_member(const std::string& k, const json& val)
