@@ -86,6 +86,18 @@ Returns `true` if a json object or array has no elements, otherwise `false`.
 
 ### Element access
 
+    bool is_null() const
+
+    bool is_string() const
+
+    bool is_number() const
+
+    bool is_bool() const
+
+    bool is_object() const
+
+    bool is_array() const
+
     json& operator[](size_t i)
     const json& operator[](size_t i) const
 Returns a reference to the value at position i in a json object or array.
