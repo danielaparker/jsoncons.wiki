@@ -52,6 +52,12 @@ Constructs a json array with the elements in the range [first,last).
     ~json()
 Destroys all values and deletes all memory allocated for strings, arrays, and objects.
 
+### Assignment operators
+
+    json& operator=(const json& rhs);
+
+    json& operator=(json&& rhs);
+
 
 ### Element access
 
