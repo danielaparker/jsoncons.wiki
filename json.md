@@ -52,7 +52,7 @@ Constructs a json array with the elements in the range [first,last).
     ~json()
 Destroys all values and deletes all memory allocated for strings, arrays, and objects.
 
-### Assignment operators
+### Assignment operator
 
     json& operator=(json rhs);
 Supports copy and move assignment
