@@ -91,6 +91,16 @@ Returns a reference to the value at position i in a json object or array.
     const proxy operator[](std::string k) const
 If k matches the key of an element in a json object, returns a proxy to its mapped value.
 
+### Modifiers
+
+    void set_member(const std::string& k, const json& val)
+    void set_member(std::string&& k, json&& val)
+Inserts a new member into a json object.
+
+    void push_back(const json& val)
+    void push_back(json&& val)
+Adds a new element at the end of a json array. The content of `val` is copied (or moved) to the new element.
+
 ### Examples
 
 ### Example 1. Null value
