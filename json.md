@@ -76,6 +76,11 @@ Destroys all values and deletes all memory allocated for strings, arrays, and ob
     json& operator=(json rhs);
 Supports copy and move assignment
 
+### Capacity
+
+    size_t size() const
+Returns the number of elements in a json array, or the number of members in a json object, or `zero`
+
 ### Element access
 
     json& operator[](size_t i)
