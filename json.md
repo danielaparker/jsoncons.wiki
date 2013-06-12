@@ -102,8 +102,8 @@ Returns `true` if a json object or array has no elements, otherwise `false`.
     const json& operator[](size_t i) const
 Returns a reference to the value at position i in a json object or array.
 
-    proxy operator[](std::string k)
-    const proxy operator[](std::string k) const
+    proxy operator[](const std::string& k)
+    const proxy operator[](const std::string& k) const
 If k matches the key of an element in a json object, returns a proxy to its mapped value.
 
     json& at(size_t i)
