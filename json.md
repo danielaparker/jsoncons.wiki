@@ -183,3 +183,17 @@ The output is
 The output is 
 
     [10,20,30]
+
+### Example 4. Default NaN, inf and -inf replacement
+
+    json obj(json::object_prototype);
+    obj["field1"] = std::sqrt(-1.0);
+    obj["field2"] = 1.79e308*1000;
+    obj["field3"] = -1.79e308*1000;
+    std::cout << obj << std::endl;
+
+The output is
+
+{"field1":"NaN","field2":"Infinity","field3":"-Infinity"}
+
+### Example 5. Custom NaN, inf and -inf replacement
