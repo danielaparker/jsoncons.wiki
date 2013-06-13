@@ -197,3 +197,20 @@ The output is
 {"field1":"NaN","field2":"Infinity","field3":"-Infinity"}
 
 ### Example 5. Custom NaN, inf and -inf replacement
+
+    json obj(json::object_prototype);
+    obj["field1"] = std::sqrt(-1.0);
+    obj["field2"] = 1.79e308*1000;
+    obj["field3"] = -1.79e308*1000;
+
+    output_format format;
+    format.nan_replacement("null");
+    format.pos_inf_replacement("1e9999");
+    format.neg_inf_replacement("-1e9999");
+
+    obj.to_stream(std::cout,format);
+
+The output is
+
+    {"field1":null,"field2":1e9999,"field3":-1e9999}
+
