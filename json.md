@@ -208,7 +208,7 @@ The output is
 
 The output is
 
-{"field1":"NaN","field2":"Infinity","field3":"-Infinity"}
+    {"field1":null,"field2":null,"field3":null}
 
 ### Example 5. Custom NaN, inf and -inf replacement
 
@@ -244,5 +244,4 @@ The output is
 The (illegal) json output produced by Visual Studio 2010 is
 
     {"field1":-1.#IND,"field2":1.#INF,"field3":-1.#INF}
-
 
