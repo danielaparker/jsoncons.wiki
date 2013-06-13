@@ -10,7 +10,7 @@ The output_format class is an instantiation of the basic_output_format class tem
 
     output_format(bool indenting)
 
-### Member access
+### Property access
 
     bool indenting() const
 
