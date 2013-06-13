@@ -280,9 +280,9 @@ The (illegal) json output produced by Visual Studio 2010 is
 ### Example 7. Object iterator
 
     json obj(json::object_prototype);
-    obj["city"] = std::string("Toronto");
-    obj["province"] = json("Ontario");
-    obj["country"] = json("Canada");
+    obj["city"] = "Toronto";
+    obj["province"] = "Ontario";
+    obj["country"] = "Canada";
 
     json::object_iterator it = obj.begin_members();
     while (it != obj.end_members())
