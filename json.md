@@ -277,3 +277,22 @@ The (illegal) json output produced by Visual Studio 2010 is
 
     {"field1":-1.#IND,"field2":1.#INF,"field3":-1.#INF}
 
+Example 7. Object iterator
+
+    json obj(json::object_prototype);
+    obj["city"] = std::string("Toronto");
+    obj["province"] = json("Ontario");
+    obj["country"] = json("Canada");
+
+    json::object_iterator it = obj.begin_members();
+    while (it != obj.end_members())
+    {
+        std::cout << it->name() << "=" << it->value().as_string() << std::endl;
+        ++it;
+    }
+
+The output is
+
+    city=Toronto
+    country=Canada
+    province=Ontario
