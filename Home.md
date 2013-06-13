@@ -1,5 +1,5 @@
 The jsoncons library implements C++ classes for the construction of 
-[JavaScript Object Notation](http:://www.json.org). 
+[JavaScript Object Notation](http::/www.json.org). 
 
 [JavaScript Object Notation](http:://www.json.org)
 
