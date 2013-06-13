@@ -138,6 +138,15 @@ Inserts a new member into a json object.
     void push_back(json&& val)
 Adds a new element at the end of a json array. The content of `val` is copied (or moved) to the new element.
 
+### Serialization
+
+    void to_stream(std::ostream& os) const
+
+    void to_stream(std::ostream<Char> os, const output_format& format) const
+
+    template <class Serializer>
+    void serialize(Serializer& serializer) const;
+
 ### Non-member functions
 
     ostream& operator<< (ostream& os, const json& val)
