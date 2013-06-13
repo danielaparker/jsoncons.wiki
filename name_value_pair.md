@@ -4,10 +4,19 @@ The name_value_pair class is an instantiation of the basic_name_value_pair class
 
     #include "jsoncons/json.h"
 
+### Constructors
+
+    name_value_pair()
+
+    name_value_pair(const std::string& name, const json& value)
+
+    name_value_pair(std::string&& name, json&& value)
+
+
 ### Property access
 
-    const std::basic_string<Char>& name() const
+    const std::string& name() const
 
-    const basic_json<Char>& value() const
+    const json& value() const
 
 
