@@ -4,6 +4,11 @@ The output_format class is an instantiation of the basic_output_format class tem
 
     #include "jsoncons/json_serializer.hpp"
 
+### Member constants
+
+    default_indent
+The default indent is 4
+
 ### Constructors
 
     output_format()
