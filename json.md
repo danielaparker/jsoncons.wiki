@@ -241,7 +241,7 @@ The output is
 
     obj.to_stream(std::cout,format) << std::endl;
 
-The output (with Visual Studio 2010) is
+The (illegal) json output produced by Visual Studio 2010 is
 
     {"field1":-1.#IND,"field2":1.#INF,"field3":-1.#INF}
 
