@@ -4,6 +4,16 @@ The `json` class is an instantiation of the `basic_json` class template that use
 
     #include "jsoncons/json.hpp"
 
+### Member types
+
+    object_iterator
+
+    const_object_iterator
+
+    array_iterator
+
+    const_array_iterator
+
 ### Member constants
 
     object_prototype
@@ -75,6 +85,24 @@ Destroys all values and deletes all memory allocated for strings, arrays, and ob
 
     json& operator=(json rhs);
 Supports copy and move assignment
+
+### Iterators
+
+    object_iterator begin_members()
+
+    const_object_iterator begin_members() const
+
+    object_iterator end_members()
+
+    const_object_iterator end_members() const
+
+    array_iterator begin_elements()
+
+    const_array_iterator begin_elements() const
+
+    array_iterator end_elements()
+
+    const_array_iterator end_elements() const
 
 ### Capacity
 
