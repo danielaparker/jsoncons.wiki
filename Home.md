@@ -1,11 +1,10 @@
-The jsoncons library implements C++ classes for the construction of 
-[JavaScript Object Notation](http://www.json.org) (JSON). 
+The jsoncons library implements C++ classes for the construction of [JavaScript Object Notation](http://www.json.org) (JSON). 
 
 The library is header-only: it consists solely of header files containing templates and inline functions, and requires no separately-compiled library binaries when linking. It has no dependence on other libraries.
 
 ### Classes
 
-[[json]]
+[json](json)
 
 [[name_value_pair]]
 
