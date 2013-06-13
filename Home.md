@@ -4,7 +4,7 @@ The library is header-only: it consists solely of header files containing templa
 
 ### Classes
 
-[json](json)
+[[json]]
 
 [[name_value_pair]]
 
