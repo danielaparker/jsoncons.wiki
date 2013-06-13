@@ -4,6 +4,8 @@ The jsoncons library implements C++ classes for the construction of JavaScript O
 
 [[json]]
 
+[[output_format]]
+
 ### Example
 
     #include <string>
