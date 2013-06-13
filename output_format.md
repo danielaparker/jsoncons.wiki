@@ -30,6 +30,10 @@ The output_format class is an instantiation of the basic_output_format class tem
 
 ### Modifiers
 
+    void indenting(bool value)
+
+    void indent(size_t value)
+
     void replace_nan(bool replace)
 
     void replace_inf(bool replace)
