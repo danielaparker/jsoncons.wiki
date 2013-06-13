@@ -143,10 +143,10 @@ Adds a new element at the end of a json array. The content of `val` is copied (o
     std::string to_string() const
 Inserts json value into string.
 
-    void to_stream(std::ostream& os) const
+    std::ostream& to_stream(std::ostream& os) const
 Inserts json value into stream with default output format.
 
-    void to_stream(std::ostream<Char> os, const output_format& format) const
+    std::ostream& to_stream(std::ostream<Char> os, const output_format& format) const
 Inserts json value into stream with specified output format.
 
     template <class Serializer>
@@ -222,8 +222,27 @@ The output is
     format.pos_inf_replacement("1e9999");
     format.neg_inf_replacement("-1e9999");
 
-    obj.to_stream(std::cout,format);
+    obj.to_stream(std::cout,format) << std::endl;
 
 The output is
 
     {"field1":null,"field2":1e9999,"field3":-1e9999}
+
+### Example 6. Suppress NaN, inf and -inf replacement
+
+    json obj(json::object_prototype);
+    obj["field1"] = std::sqrt(-1.0);
+    obj["field2"] = 1.79e308*1000;
+    obj["field3"] = -1.79e308*1000;
+
+    output_format format;
+    format.replace_nan(false);
+    format.replace_inf(false);
+
+    obj.to_stream(std::cout,format) << std::endl;
+
+The output (with Visual Studio 2010) is
+
+    {"field1":-1.#IND,"field2":1.#INF,"field3":-1.#INF}
+
+
