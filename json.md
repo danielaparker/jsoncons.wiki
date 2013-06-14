@@ -34,8 +34,11 @@ Constant json null value
     static json parse(std::istream& is)
 Parses the input stream and returns a json object or array value
 
-    static json parse(const std::string& s)
+    static json parse_string(const std::string& s)
 Parses the string and returns a json object or array value
+
+    static json parse_file(const std::string& filename)
+Parses the file and returns a json object or array value
 
 ### Constructors
 
@@ -303,7 +306,7 @@ The output is
 
     std::cout << "Input:    " << inputStr << std::endl;
 
-    json arr = json::parse(inputStr);
+    json arr = json::parse_string(inputStr);
 
     json::array_iterator it = arr.begin_elements();
     while (it != arr.end_elements())
