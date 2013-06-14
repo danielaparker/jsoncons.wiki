@@ -1,0 +1,45 @@
+The `proxy` class wraps a reference to a json object and a reference to a member name, returned by `operator[const std::string& name]`.
+
+### Capacity
+
+    size_t size() const
+
+    bool is_empty() const
+
+### Element access
+
+    bool is_null() const
+
+    std::string as_string() const
+
+    bool as_bool() const
+
+    double as_double() const
+
+    int as_int() const
+
+    unsigned int as_uint() const
+
+    long long as_longlong() const
+
+    unsigned long long as_ulonglong() const
+
+    operator const json&() const
+
+    json& operator[](size_t i)
+
+    const json& operator[](size_t i) const
+
+    proxy operator[](const std::string& name)
+
+    const proxy operator[](const std::string& name) const
+
+### Assignment
+
+    proxy& operator=(const json& val)
+
+    operator json&()
+
+### Serialization
+
+    std::string to_string() const
