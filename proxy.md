@@ -1,4 +1,4 @@
-The `proxy` class wraps a reference to a json object and a reference to a member name, returned by `operator[const std::string& name]`.
+The `proxy` class wraps a reference to a json object and a reference to a member name, returned by `operator[](const std::string& name)`.
 
 ### Capacity
 
