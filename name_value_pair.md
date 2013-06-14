@@ -16,7 +16,7 @@ Constructs a `name_value_pair` object with an empty name and null value
     name_value_pair(const name_value_pair& nv)
 Copies the contents of `nv`.
 
-    name_value_pair(name_value_pair&& val)
+    name_value_pair(name_value_pair&& nv)
 Acquires the contents of `nv`.
 
 ### Assignment
