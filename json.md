@@ -137,28 +137,29 @@ Returns `true` if a json object or array has no elements, otherwise `false`.
     const json& operator[](size_t i) const
 Returns a reference to the value at position i in a json object or array.
 
-    proxy operator[](const std::string& k)
-    const proxy operator[](const std::string& k) const
-If k matches the key of an element in a json object, returns a proxy to its mapped value.
+    proxy operator[](const std::string& name)
+    const proxy operator[](const std::string& name) const
+If `name` matches the name of an element in a json object, returns a proxy to its mapped value.
 
     json& at(size_t i)
     const json& at(size_t i) const
 Returns a reference to the element at position `i` in a json array.
 
-    json& get(const std::string& k)
-    const json& get(const std::string& k) const
-Returns a reference to the mapped value of a member of a json object identified with key `k`.
+    json& get(const std::string& name)
+    const json& get(const std::string& name) const
+Returns a reference to the mapped value of a member of a json object identified with `name`.
 
     bool as_bool() const
 
     double as_double() const
-If value is double, returns value, if value is signed or unsigned integer, casts to double, if value is `null`, returns `NaN`.
+If value is double, returns value, if value is signed or unsigned integer, casts to double, if value is `null`, returns `NaN`, otherwise throws.
 
     int as_int() const
 
     unsigned int as_uint() const
 
     long long as_longlong() const
+If value is long long, returns value, if value is unsigned long long or double, casts to long long, if value is bool, returns 1 if true and 0 if false, otherwise throws.
 
     unsigned long long as_ulonglong() const
 
