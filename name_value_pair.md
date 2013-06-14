@@ -7,7 +7,7 @@ The name_value_pair class is an instantiation of the basic_name_value_pair class
 ### Constructors
 
     name_value_pair()
-Constructs a `name_value_pair` object with its elements value-initialized
+Constructs a `name_value_pair` object with an empty name and null value
 
     name_value_pair(const std::string& name, const json& value)
 
