@@ -18,6 +18,6 @@ The library is header-only: it consists solely of header files containing templa
     using jsoncons::json;
 
     std::string input = "{\"city\":\"Toronto\", \"number\":100.5}";
-    json o = json::parse(input);
+    json o = json::parse_string(input);
 
     double val = o["number"].as_double();  
