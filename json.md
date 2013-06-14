@@ -297,7 +297,7 @@ The output is
     country=Canada
     province=Ontario
 
-### Example 8. Unicode Escaping
+### Example 8. Unicode escaping
 
     string inputStr("[\"\\u0040\\u0040\\u0000\\u0011\"]");
 
