@@ -7,10 +7,10 @@ The `json` class is an instantiation of the `basic_json` class template that use
 ### Member types
 
     object_iterator
-A random access iterator to `name_value_pair`
+A random access iterator to `[[name_value_pair]]`
 
     const_object_iterator
-A random access iterator to `const name_value_pair`
+A random access iterator to `const [[name_value_pair]]`
 
     array_iterator
 A random access iterator to `json`
