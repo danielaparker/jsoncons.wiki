@@ -300,9 +300,11 @@ The output is
 ### Example 8. Unicode Escaping
 
     string inputStr("[\"\\u0040\\u0040\\u0000\\u0011\"]");
+
     std::cout << "Input:    " << inputStr << std::endl;
 
     json arr = json::parse(inputStr);
+
     json::array_iterator it = arr.begin_elements();
     while (it != arr.end_elements())
     {
@@ -315,18 +317,17 @@ The output is
             {
                 std::cout << " ";
             }
-            std::cout << "0x" /*<< std::setfill('0') << std::setw(2)*/ << std::hex << val;
+            std::cout << "0x" << std::setfill('0') << std::setw(2) << std::hex << val;
         }
         std::cout << "]" << std::endl;
          ++it;
     }
     std::ostringstream os;
     os << arr;
-    std::string outputStr = os.str();
-    std::cout << "Output:   " << outputStr << std::endl;
+    std::cout << "Output:   " << os.str() << std::endl;
 
 The output is
 
     Input:    ["\u0040\u0040\u0000\u0011"]
-    Hex dump: [0x40 0x40 0x0 0x11]
+    Hex dump: [0x40 0x40 0x00 0x11]
     Output:   ["@@\u0000\u0011"]
