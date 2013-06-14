@@ -24,8 +24,6 @@ The `proxy` class wraps a reference to a json object and a reference to a member
 
     unsigned long long as_ulonglong() const
 
-    operator const json&() const
-
     json& operator[](size_t i)
 
     const json& operator[](size_t i) const
@@ -39,6 +37,8 @@ The `proxy` class wraps a reference to a json object and a reference to a member
     proxy& operator=(const json& val)
 
     operator json&()
+
+    operator const json&() const
 
 ### Serialization
 
