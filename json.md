@@ -152,6 +152,7 @@ Returns a reference to the mapped value of a member of a json object identified 
     bool as_bool() const
 
     double as_double() const
+If value is double, returns value, if value is signed or unsigned integer, casts to double, if value is `null`, returns `NaN`.
 
     int as_int() const
 
