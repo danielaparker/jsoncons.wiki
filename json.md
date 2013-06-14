@@ -18,6 +18,9 @@ A random access iterator to `json`
     const_array_iterator
 A random access iterator to `const json`
 
+    [[proxy]]
+Wraps a reference to a json object and a reference to a member name, returned by operator[const std::string& name].
+
 ### Member constants
 
     object_prototype
