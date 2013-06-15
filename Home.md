@@ -6,7 +6,7 @@ The library is header-only: it consists solely of header files containing templa
 
 [[json]]
 
-[[json_serializer]]
+[[json_stream_writer]]
 
 ### Example
 
