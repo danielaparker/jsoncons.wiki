@@ -75,7 +75,7 @@ Constructs a `integer` value
     json(unsigned long long val);
 Constructs a `unsigned integer` value
 
-    json(const std::basic_string<Char>& val);
+    json(const std::string& val);
 Constructs a `string` value
 
     json(bool val);
@@ -166,7 +166,8 @@ If value is long long, returns value, if value is unsigned long long or double, 
 
     unsigned long long as_ulonglong() const
 
-    std::basic_string<Char> as_string() const
+    std::string as_string() const
+If value is string, returns value, otherwise returns result of `to_string`.
 
 ### Modifiers
 
