@@ -1,3 +1,5 @@
+The `json_serializer` class is an instantiation of the `basic_json_serializer` class template that uses char as the character type.
+
 ### Constructors
 
     json_serializer(std::ostream& os)
