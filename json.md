@@ -309,8 +309,8 @@ The output is
 
     string inputStr("[\"\\u0040\\u0040\\u0000\\u0011\"]");
     std::cout << "Input:    " << inputStr << std::endl;
-    json arr = json::parse_string(inputStr);
 
+    json arr = json::parse_string(inputStr);
     std::string str = arr[0].as_string();
     std::cout << "Hex dump: [";
     for (size_t i = 0; i < str.size(); ++i)
@@ -338,8 +338,8 @@ The output is
 
     string inputStr("[\"\\u007F\\u07FF\\u0800\"]");
     std::cout << "Input:    " << inputStr << std::endl;
-    json arr = json::parse_string(inputStr);
 
+    json arr = json::parse_string(inputStr);
     std::string s = arr[0].as_string();
     std::cout << "Hex dump: [";
     for (size_t i = 0; i < s.size(); ++i)
