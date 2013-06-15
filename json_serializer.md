@@ -1,8 +1,8 @@
 ### Constructors
 
-    basic_json_serializer(std::ostream& os)
+    json_serializer(std::ostream& os)
 
-    basic_json_serializer(std::ostream& os, output_format format)
+    json_serializer(std::ostream& os, output_format format)
 
 ### Member functions
 
