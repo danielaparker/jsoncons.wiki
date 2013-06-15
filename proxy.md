@@ -32,10 +32,6 @@ The `proxy` class wraps a reference to a json object and a reference to a member
 
     const proxy operator[](const std::string& name) const
 
-    void push_back(const json& value)
-
-    void push_back(json&& value)
-
 ### Assignment
 
     proxy& operator=(const json& val)
@@ -43,6 +39,13 @@ The `proxy` class wraps a reference to a json object and a reference to a member
     operator json&()
 
     operator const json&() const
+
+### Mutators
+
+    void push_back(const json& value)
+
+    void push_back(json&& value)
+
 
 ### Serialization
 
