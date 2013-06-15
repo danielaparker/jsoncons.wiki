@@ -187,7 +187,7 @@ Inserts json value into string.
 Inserts json value into stream with default output format.
 
     std::ostream& to_stream(std::ostream<Char> os, const output_format& format) const
-Inserts json value into stream with specified output format.
+Inserts json value into stream with specified [[output_format]].
 
     template <class Serializer>
     void serialize(Serializer& serializer) const;
