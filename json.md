@@ -340,7 +340,7 @@ The output is
     Hex dump: [0x40 0x40 0x00 0x11]
     Output:   ["@@\u0000\u0011"]
 
-### Optional escaping of non-ASCII UTF8 octets
+### Example 9. Optional escaping of non-ASCII UTF8 octets
 
     string inputStr("[\"\\u007F\\u07FF\\u0800\"]");
     std::cout << "Input:    " << inputStr << std::endl;
