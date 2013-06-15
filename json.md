@@ -41,7 +41,7 @@ Parses the input stream and returns a json object or array value
 Parses the string and returns a json object or array value
 
     static json parse_file(const std::string& filename)
-Parses the file and returns a json object or array value
+Opens the file as a binary stream and reads into memory before parsing, for very large files, use `parse` instead. Returns a json object or array value.
 
 ### Constructors
 
