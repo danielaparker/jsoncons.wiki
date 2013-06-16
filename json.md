@@ -304,9 +304,11 @@ The output is
     person["first_name"] = "John";
     person["last_name"] = "Smith";
     person["birth_date"] = "1972-01-30";
+    
     json address(json::object_prototype);
     address["city"] = "Toronto";
     address["country"] = "Canada";
+    
     person["address"] = std::move(address);
 
     root["persons"].push_back(std::move(person));
