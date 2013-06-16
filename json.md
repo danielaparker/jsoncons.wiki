@@ -361,7 +361,7 @@ The output is
 
     {"field1":null,"field2":1e9999,"field3":-1e9999}
 
-### Example 10. Suppress NaN, inf and -inf replacement
+### Example 10. Suppressing NaN, inf and -inf replacement
 
     json obj(json::object_prototype);
     obj["field1"] = std::sqrt(-1.0);
