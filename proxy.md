@@ -31,8 +31,8 @@ The `proxy` class wraps a reference to a json object and a reference to a member
     const json& operator[](size_t i) const
 
     proxy operator[](const std::string& name)
-
     const proxy operator[](const std::string& name) const
+If `name` matches the name of a member in the json object, returns a [[proxy]] object to its mapped value.
 
 ### Assignment
 
