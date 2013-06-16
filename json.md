@@ -144,7 +144,7 @@ Returns a reference to the value at position i in a json object or array.
 
     proxy operator[](const std::string& name)
     const proxy operator[](const std::string& name) const
-If `name` matches the name of an element in a json object, returns a proxy to its mapped value.
+If `name` matches the name of an element in a json object, returns a [[proxy]] object to its mapped value.
 
     json& at(size_t i)
     const json& at(size_t i) const
