@@ -122,9 +122,11 @@ Returns the number of elements in a json array, or the number of members in a js
     bool is_empty() const
 Returns `true` if a json object or array has no elements, otherwise `false`.
 
-### Element access
+### Accessors
 
     bool is_null() const
+
+    bool has_member(const std::string& name) const
 
     bool is_string() const
 
