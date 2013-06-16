@@ -18,24 +18,34 @@ The default indent is 4
 ### Accessors
 
     bool indenting() const
+Returns `true` if indenting is turned on, the default is `false`.
 
     size_t indent() const
+Returns the level of indentation, the default is 4
 
     bool escape_all_non_ascii() const
+The default is false
 
     bool escape_solidus() const
+The default is false
 
     bool replace_nan() const
+The defult is `true`
 
     bool replace_pos_inf() const
+The defult is `true`
 
     bool replace_neg_inf() const
+The defult is `true`
 
     std::string nan_replacement() const 
+The default is "null"
 
     std::string pos_inf_replacement() const 
+The default is "null"
 
     std::string neg_inf_replacement() const 
+The default is "null"
 
 ### Modifiers
 
