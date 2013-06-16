@@ -19,7 +19,7 @@ A random access iterator to `json`
 A random access iterator to `const json`
 
     proxy
-[[proxy]] wraps a pair of references to a json object and a member name, returned by `operator[](const std::string& name)`.
+A [[proxy]] object wraps a pair of references to a json object and a member name, returned by `operator[](const std::string& name)`.
 
 ### Member constants
 
@@ -144,7 +144,7 @@ Returns a reference to the value at position i in a json object or array.
 
     proxy operator[](const std::string& name)
     const proxy operator[](const std::string& name) const
-If `name` matches the name of an element in a json object, returns a [[proxy]] object to its mapped value.
+If `name` matches the name of a member in the json object, returns a [[proxy]] object to its mapped value.
 
     json& at(size_t i)
     const json& at(size_t i) const
