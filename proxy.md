@@ -44,6 +44,10 @@ The `proxy` class wraps a reference to a json object and a reference to a member
 
 ### Mutators
 
+    void set_member(const std::string& k, const json& val)
+    void set_member(std::string&& k, json&& val)
+Inserts a new member into a json object.
+
     void push_back(const json& value)
 
     void push_back(json&& value)
