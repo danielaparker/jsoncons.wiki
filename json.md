@@ -202,7 +202,24 @@ Inserts json value into stream.
 
 ### Examples
 
-### Example 1. Nulls
+### Example 1. Accessors and defaults
+
+    json obj(json::object_prototype);
+
+    obj["field1"] = 1;
+
+    double x1 = obj.has_member("field1") ? obj["field1"].as_double() : 10.0;
+    double x2 = obj.has_member("field2") ? obj["field2"].as_double() : 20.0;
+
+    std::cout << "x1=" << x1 << std::endl;
+    std::cout << "x2=" << x2 << std::endl;
+
+The output is
+
+    x1=1
+    x2=20
+
+### Example 2. Nulls
 
     json obj(json::object_prototype);
     obj["field1"] = json::null;
@@ -213,7 +230,7 @@ The output is
 
     {"field1":null,"field2":null}
 
-### Example 2. Array
+### Example 3. Array
 
     json arr(json::array_prototype);
     arr.push_back(10);
@@ -226,7 +243,7 @@ The output is
 
     [10,20,30]
 
-### Example 3. Array from std::vector
+### Example 4. Array from std::vector
 
     std::vector<int> v;
     v.push_back(10);
@@ -241,7 +258,80 @@ The output is
 
     [10,20,30]
 
-### Example 4. Default NaN, inf and -inf replacement
+### Example 5. Object iterator
+
+    json obj(json::object_prototype);
+    obj["city"] = "Toronto";
+    obj["province"] = "Ontario";
+    obj["country"] = "Canada";
+
+    for (auto it = obj.begin_members(); it != obj.end_members(); ++it)
+    {
+        std::cout << it->name() << "=" << it->value().as_string() << std::endl;
+    }
+
+The output is
+
+    city=Toronto
+    country=Canada
+    province=Ontario
+
+### Example 6. Array iterator
+
+    json arr(json::array_prototype);
+    arr.push_back("Toronto");
+    arr.push_back("Vancouver");
+    arr.push_back("Montreal");
+
+    for (auto it = arr.begin_elements(); it != arr.end_elements(); ++it)
+    {
+        std::cout << it->as_string() << std::endl;
+    }
+
+The output is
+
+    Toronto
+    Vancouver 
+    Montreal
+
+### Example 7. Constructing json structures
+
+	json root = json(json::object_prototype);
+
+    root["persons"] = json(json::array_prototype);
+
+    json person(json::object_prototype);
+    person["first_name"] = "John";
+    person["last_name"] = "Smith";
+    person["birth_date"] = "1972-01-30";
+    json address(json::object_prototype);
+    address["city"] = "Toronto";
+    address["country"] = "Canada";
+    person["address"] = std::move(address);
+
+    root["persons"].push_back(std::move(person));
+
+    output_format format(true);
+    root.to_stream(std::cout,format);
+    std::cout << std::endl;
+
+The output is
+
+    {
+        "persons":[
+            {
+                "address":{
+                    "city":"Toronto",
+                    "country":"Canada"
+                },
+                "birth_date":"1972-01-30",
+                "first_name":"John",
+                "last_name":"Smith"
+            }
+        ]
+    }
+
+### Example 8. Default NaN, inf and -inf replacement
 
     json obj(json::object_prototype);
     obj["field1"] = std::sqrt(-1.0);
@@ -253,7 +343,7 @@ The output is
 
     {"field1":null,"field2":null,"field3":null}
 
-### Example 5. Custom NaN, inf and -inf replacement
+### Example 9. Custom NaN, inf and -inf replacement
 
     json obj(json::object_prototype);
     obj["field1"] = std::sqrt(-1.0);
@@ -271,7 +361,7 @@ The output is
 
     {"field1":null,"field2":1e9999,"field3":-1e9999}
 
-### Example 6. Suppress NaN, inf and -inf replacement
+### Example 10. Suppress NaN, inf and -inf replacement
 
     json obj(json::object_prototype);
     obj["field1"] = std::sqrt(-1.0);
@@ -288,27 +378,7 @@ The (illegal) json output produced by Visual Studio 2010 is
 
     {"field1":-1.#IND,"field2":1.#INF,"field3":-1.#INF}
 
-### Example 7. Object iterator
-
-    json obj(json::object_prototype);
-    obj["city"] = "Toronto";
-    obj["province"] = "Ontario";
-    obj["country"] = "Canada";
-
-    json::object_iterator it = obj.begin_members();
-    while (it != obj.end_members())
-    {
-        std::cout << it->name() << "=" << it->value().as_string() << std::endl;
-        ++it;
-    }
-
-The output is
-
-    city=Toronto
-    country=Canada
-    province=Ontario
-
-### Example 8. Unicode escaping
+### Example 11. Unicode escaping
 
     string inputStr("[\"\\u0040\\u0040\\u0000\\u0011\"]");
     std::cout << "Input:    " << inputStr << std::endl;
@@ -337,7 +407,7 @@ The output is
     Hex dump: [0x40 0x40 0x00 0x11]
     Output:   ["@@\u0000\u0011"]
 
-### Example 9. Output escaping of non-ASCII UTF8 octets (optional)
+### Example 12. Output escaping of non-ASCII UTF8 octets (optional)
 
     string inputStr("[\"\\u007F\\u07FF\\u0800\"]");
     std::cout << "Input:    " << inputStr << std::endl;
@@ -379,40 +449,3 @@ The output is
     Hex dump: [0x7f 0xdf 0xbf 0xe0 0xa0 0x80]
     Output:   ["⌂\u07FF\u0800"]
     Hex dump: [0x7f 0xdf 0xbf 0xe0 0xa0 0x80]
-
-### Example 10. Constructing json structures
-
-	json root = json(json::object_prototype);
-
-    root["persons"] = json(json::array_prototype);
-
-    json person(json::object_prototype);
-    person["first_name"] = "John";
-    person["last_name"] = "Smith";
-    person["birth_date"] = "1972-01-30";
-    json address(json::object_prototype);
-    address["city"] = "Toronto";
-    address["country"] = "Canada";
-    person["address"] = std::move(address);
-
-    root["persons"].push_back(std::move(person));
-
-    output_format format(true);
-    root.to_stream(std::cout,format);
-    std::cout << std::endl;
-
-The output is
-
-    {
-        "persons":[
-            {
-                "address":{
-                    "city":"Toronto",
-                    "country":"Canada"
-                },
-                "birth_date":"1972-01-30",
-                "first_name":"John",
-                "last_name":"Smith"
-            }
-        ]
-    }
