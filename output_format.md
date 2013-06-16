@@ -21,6 +21,10 @@ The default indent is 4
 
     size_t indent() const
 
+    bool escape_all_non_ascii() const
+
+    bool escape_solidus() const
+
     bool replace_nan() const
 
     bool replace_pos_inf() const
@@ -38,6 +42,10 @@ The default indent is 4
     void indenting(bool value)
 
     void indent(size_t value)
+
+    void escape_all_non_ascii(bool value)
+
+    void escape_solidus(bool value)
 
     void replace_nan(bool replace)
 
