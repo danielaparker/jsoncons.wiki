@@ -6,6 +6,14 @@ To install the jsoncons library, download the zip file, unpack the release, unde
 
 All jsoncons classes and functions are in namespace `jsoncons`.
 
+### Features
+
+* Implements parsing and serializing json in UTF-8
+* Uses the standard C++ input/output streams library
+* Supports optional escaping of the solidus (`/`) character
+* Supports `Nan`, `Inf` and `-Inf` replacement
+* Supports optional escaping of non-ascii UTF-8 octets
+
 ### Classes
 
 [[json]]
