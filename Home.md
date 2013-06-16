@@ -2,6 +2,8 @@ The jsoncons library implements C++ classes for the construction of [JavaScript 
 
 The library is header-only: it consists solely of header files containing templates and inline functions, and requires no separately-compiled library binaries when linking. It has no dependence on other libraries.
 
+To install the jsoncons library, download the zip file, unpack the release, under `src`, find the directory `jsoncons`, and copy it to your `include` directory.
+
 ### Classes
 
 [[json]]
