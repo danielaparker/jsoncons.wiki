@@ -12,6 +12,8 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 
 [[json_stream_writer]]
 
+[[output_format]]
+
 ### Example
 
     #include <string>
