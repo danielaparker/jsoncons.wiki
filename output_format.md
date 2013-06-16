@@ -15,7 +15,7 @@ The default indent is 4
 
     output_format(bool indenting)
 
-### Property access
+### Accessors
 
     bool indenting() const
 
