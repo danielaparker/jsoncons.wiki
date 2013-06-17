@@ -24,7 +24,7 @@ Returns `true` if indenting is turned on, the default is `false`.
 Returns the level of indentation, the default is 4
 
     std::streamsize precision() const 
-Returns the floating-point decimal precision, defaults to 16
+Returns the floating-point decimal precision, the default is 16
 
     bool escape_all_non_ascii() const
 The default is false
