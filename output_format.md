@@ -23,6 +23,9 @@ Returns `true` if indenting is turned on, the default is `false`.
     size_t indent() const
 Returns the level of indentation, the default is 4
 
+    std::streamsize precision() const 
+Returns the floating-point decimal precision, defaults to 16
+
     bool escape_all_non_ascii() const
 The default is false
 
@@ -52,6 +55,9 @@ The default is "null"
     void indenting(bool value)
 
     void indent(size_t value)
+
+    void precision(std::streamsize prec)
+Sets the floating point decimal precision
 
     void escape_all_non_ascii(bool value)
 
