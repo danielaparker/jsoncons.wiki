@@ -26,6 +26,10 @@ Returns the level of indentation, the default is 4
     std::streamsize precision() const 
 Returns the floating-point decimal precision, the default is 16
 
+    std::ios_base::fmtflags set_format_flags() const
+
+    std::ios_base::fmtflags unset_format_flags() const
+
     bool escape_all_non_ascii() const
 The default is false
 
@@ -58,6 +62,10 @@ The default is "null"
 
     void precision(std::streamsize prec)
 Sets the floating point decimal precision
+
+    void set_format_flags(std::ios_base::fmtflags flags)
+
+    void unset_format_flags(std::ios_base::fmtflags flags)
 
     void escape_all_non_ascii(bool value)
 
