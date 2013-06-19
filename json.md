@@ -23,10 +23,10 @@ A [[proxy]] object wraps a pair of references to a json object and a member name
 
 ### Member constants
 
-    object_prototype
+    an_object
 Empty constant json object value
 
-    array_prototype
+    an_array
 Empty constant json array value
 
     null
@@ -208,7 +208,7 @@ Inserts json value into stream.
 
 ### Example 1. Accessors and defaults
 
-    json obj(json::object_prototype);
+    json obj(json::an_object);
 
     obj["field1"] = 1;
     obj["field3"] = "Toronto";
@@ -233,7 +233,7 @@ The output is
 
 ### Example 2. Nulls
 
-    json obj(json::object_prototype);
+    json obj(json::an_object);
     obj["field1"] = json::null;
     obj["field2"] = json();
     std::cout << obj << std::endl;
@@ -244,7 +244,7 @@ The output is
 
 ### Example 3. Array
 
-    json arr(json::array_prototype);
+    json arr(json::an_array);
     arr.push_back(10);
     arr.push_back(20);
     arr.push_back(30);
@@ -272,7 +272,7 @@ The output is
 
 ### Example 5. Object iterator
 
-    json obj(json::object_prototype);
+    json obj(json::an_object);
     obj["city"] = "Toronto";
     obj["province"] = "Ontario";
     obj["country"] = "Canada";
@@ -290,7 +290,7 @@ The output is
 
 ### Example 6. Array iterator
 
-    json arr(json::array_prototype);
+    json arr(json::an_array);
     arr.push_back("Toronto");
     arr.push_back("Vancouver");
     arr.push_back("Montreal");
@@ -308,16 +308,16 @@ The output is
 
 ### Example 7. Constructing json structures
 
-	json root = json(json::object_prototype);
+	json root = json(json::an_object);
 
-    root["persons"] = json(json::array_prototype);
+    root["persons"] = json(json::an_array);
 
-    json person(json::object_prototype);
+    json person(json::an_object);
     person["first_name"] = "John";
     person["last_name"] = "Smith";
     person["birth_date"] = "1972-01-30";
     
-    json address(json::object_prototype);
+    json address(json::an_object);
     address["city"] = "Toronto";
     address["country"] = "Canada";
     
@@ -347,7 +347,7 @@ The output is
 
 ### Example 8. Default NaN, inf and -inf replacement
 
-    json obj(json::object_prototype);
+    json obj(json::an_object);
     obj["field1"] = std::sqrt(-1.0);
     obj["field2"] = 1.79e308*1000;
     obj["field3"] = -1.79e308*1000;
@@ -359,7 +359,7 @@ The output is
 
 ### Example 9. Custom NaN, inf and -inf replacement
 
-    json obj(json::object_prototype);
+    json obj(json::an_object);
     obj["field1"] = std::sqrt(-1.0);
     obj["field2"] = 1.79e308*1000;
     obj["field3"] = -1.79e308*1000;
@@ -378,7 +378,7 @@ The output is
 
 ### Example 10. Suppressing NaN, inf and -inf replacement
 
-    json obj(json::object_prototype);
+    json obj(json::an_object);
     obj["field1"] = std::sqrt(-1.0);
     obj["field2"] = 1.79e308*1000;
     obj["field3"] = -1.79e308*1000;
@@ -463,5 +463,5 @@ The output is
 
     Input:    ["\u007F\u07FF\u0800"]
     Hex dump: [0x7f 0xdf 0xbf 0xe0 0xa0 0x80]
-    Output:   ["⌂\u07FF\u0800"]
+    Output:   ["?\u07FF\u0800"]
     Hex dump: [0x7f 0xdf 0xbf 0xe0 0xa0 0x80]
