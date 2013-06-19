@@ -35,16 +35,12 @@ The `proxy` class wraps a reference to a json object and a reference to a member
 If `name` matches the name of a member in the json object, returns a [[proxy]] object to its mapped value.
 
     json& get(const std::string& name)
+    const json& get(const std::string& name) const
 If `name` matches the name of a member in the json object, returns a reference to the json object, otherwise throws.
 
-    const json& get(const std::string& name) const
-If `name` matches the name of a member in the json object, returns a const reference to the json object, otherwise throws.
-
     json& get(const std::string& name, json& default_val)
-If `name` matches the name of a member in the json object, returns a reference to the json object, otherwise returns `default_val`.
-
     const json& get(const std::string& name, const json& default_val) const
-If `name` matches the name of a member in the json object, returns a const reference to the json object, otherwise returns `default_val`.
+If `name` matches the name of a member in the json object, returns a reference to the json object, otherwise returns `default_val`.
 
 ### Assignment
 
