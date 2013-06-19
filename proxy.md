@@ -6,7 +6,7 @@ The `proxy` class wraps a reference to a json object and a reference to a member
 
     bool is_empty() const
 
-### Element access
+### Accessors
 
     bool is_null() const
 
@@ -34,6 +34,18 @@ The `proxy` class wraps a reference to a json object and a reference to a member
     const proxy operator[](const std::string& name) const
 If `name` matches the name of a member in the json object, returns a [[proxy]] object to its mapped value.
 
+    json& get(const std::string& name)
+If `name` matches the name of a member in the json object, returns a reference to the json object, otherwise throws.
+
+    const json& get(const std::string& name) const
+If `name` matches the name of a member in the json object, returns a const reference to the json object, otherwise throws.
+
+    json& get(const std::string& name, json& default_val)
+If `name` matches the name of a member in the json object, returns a reference to the json object, otherwise returns `default_val`.
+
+    const json& get(const std::string& name, const json& default_val) const
+If `name` matches the name of a member in the json object, returns a const reference to the json object, otherwise returns `default_val`.
+
 ### Assignment
 
     proxy& operator=(const json& val)
@@ -42,7 +54,7 @@ If `name` matches the name of a member in the json object, returns a [[proxy]] o
 
     operator const json&() const
 
-### Mutators
+### Modifiers
 
     void set_member(const std::string& k, const json& val)
     void set_member(std::string&& k, json&& val)
