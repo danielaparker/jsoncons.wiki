@@ -26,8 +26,6 @@
 
     void null()
 
-    void comment(std::string str)
-
 ### Accessors
 
     void swap_root(json& val)
