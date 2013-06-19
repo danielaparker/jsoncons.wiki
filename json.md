@@ -207,17 +207,25 @@ Inserts json value into stream.
     json obj(json::object_prototype);
 
     obj["field1"] = 1;
+    obj["field3"] = "Toronto";
 
     double x1 = obj.has_member("field1") ? obj["field1"].as_double() : 10.0;
     double x2 = obj.has_member("field2") ? obj["field2"].as_double() : 20.0;
 
+    std::string x3 = obj.get("field3","Montreal").as_string();
+    std::string x4 = obj.get("field4","San Francisco").as_string();
+
     std::cout << "x1=" << x1 << std::endl;
     std::cout << "x2=" << x2 << std::endl;
+    std::cout << "x3=" << x3 << std::endl;
+    std::cout << "x4=" << x4 << std::endl;
 
 The output is
 
     x1=1
     x2=20
+    x3=Toronto
+    x4=San Francisco
 
 ### Example 2. Nulls
 
