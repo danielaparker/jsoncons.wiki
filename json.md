@@ -199,9 +199,9 @@ Inserts json value into stream with default output format.
     std::ostream& to_stream(std::ostream<Char> os, const output_format& format) const
 Inserts json value into stream using specified [[output_format]].
 
-    template <class Serializer>
-    void serialize(Serializer& serializer) const;
-Reports JSON related events for JSON objects, arrays, object members and array elements to a `serializer`, such as a [[json_stream_writer]].
+    template <class StreamWriter>
+    void serialize(StreamWriter& stream_writer) const;
+Reports JSON related events for JSON objects, arrays, object members and array elements to a `stream_writer`, such as a [[json_stream_writer]].
 
 ### Non-member functions
 
