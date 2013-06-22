@@ -190,11 +190,14 @@ Adds a new element at the end of a json array. The content of `val` is copied (o
     std::string to_string() const
 Inserts json value into string.
 
+    std::string to_string(const output_format& format) const
+Inserts json value into string using specified [[output_format]].
+
     std::ostream& to_stream(std::ostream& os) const
 Inserts json value into stream with default output format.
 
     std::ostream& to_stream(std::ostream<Char> os, const output_format& format) const
-Inserts json value into stream with specified [[output_format]].
+Inserts json value into stream using specified [[output_format]].
 
     template <class Serializer>
     void serialize(Serializer& serializer) const;
