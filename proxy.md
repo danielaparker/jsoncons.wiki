@@ -64,3 +64,7 @@ Inserts a new member into a json object.
 ### Serialization
 
     std::string to_string() const
+Inserts json value into string.
+
+    std::string to_string(const output_format& format) const
+Inserts json value into string using specified [[output_format]].
