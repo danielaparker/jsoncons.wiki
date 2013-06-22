@@ -201,7 +201,7 @@ Inserts json value into stream using specified [[output_format]].
 
     template <class Serializer>
     void serialize(Serializer& serializer) const;
-Reports JSON related events for JSON objects, arrays, object members and array elements to a serializer, such as a [[json_stream_writer]].
+Reports JSON related events for JSON objects, arrays, object members and array elements to a `serializer`, such as a [[json_stream_writer]].
 
 ### Non-member functions
 
