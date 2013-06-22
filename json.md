@@ -35,13 +35,13 @@ Constant json null value
 ### Static member functions
 
     static json parse(std::istream& is)
-Parses the input stream and returns a json object or array value
+Parses an input stream of JSON text and returns a json object or array value
 
     static json parse_string(const std::string& s)
-Parses the string and returns a json object or array value
+Parses a string of JSON text and returns a json object or array value
 
     static json parse_file(const std::string& filename)
-Opens the file as a binary stream and reads into memory before parsing, for very large files, use `parse` instead. Returns a json object or array value.
+Opens a file of JSON text as a binary stream and reads it into memory before parsing, for very large files, use `parse` instead. Returns a json object or array value.
 
 ### Constructors
 
