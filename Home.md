@@ -9,6 +9,7 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 ### Features
 
 * Implements parsing and serializing json in UTF-8
+* Supports event based JSON parsing and writing
 * Uses the standard C++ input/output streams library
 * Supports optional escaping of the solidus (`/`) character
 * Supports `Nan`, `Inf` and `-Inf` replacement
