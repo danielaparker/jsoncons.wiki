@@ -73,3 +73,13 @@ The output is
     output_format format(true);
     arr.to_stream(std::cout,format);
     std::cout << std::endl;
+
+The output is
+
+    [
+        null,
+        1,
+        10.5,
+        {
+        }
+    ]
