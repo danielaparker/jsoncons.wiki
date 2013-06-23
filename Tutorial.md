@@ -49,4 +49,28 @@ The output is
         ]
     }
 
-### In code
+### With code
+
+    // A null value
+    json null_val;
+
+    // A boolean value
+    json flag(true);
+
+    // A numberic value
+    json number(10.5);
+
+    // An empty object value
+    json obj(json::an_object);
+
+    // An empty array value
+    json arr(json::an_array);
+
+    arr.push_back(null_val);
+    arr.push_back(flag);
+    arr.push_back(number);
+    arr.push_back(obj);
+
+    output_format format(true);
+    arr.to_stream(std::cout,format);
+    std::cout << std::endl;
