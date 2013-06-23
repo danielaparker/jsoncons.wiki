@@ -112,3 +112,26 @@ The output is
             "last_name":"Roe"
         }
     ]
+
+### From C++ containers
+
+    std::vector<int> vec;
+    vec.push_back(10);
+    vec.push_back(20);
+    vec.push_back(30);
+
+    json val1(vec.begin(), vec.end());
+    std::cout << val1 << std::endl;
+
+    std::list<double> list;
+    list.push_back(10.5);
+    list.push_back(20.5);
+    list.push_back(30.5);
+
+    json val2(list.begin(), list.end());
+    std::cout << val2 << std::endl;
+
+The output is 
+
+    [10,20,30]
+    [10.5,20.5,30.5]
