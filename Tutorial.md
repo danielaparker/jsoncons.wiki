@@ -51,7 +51,7 @@ The output is
 
 ### With code
 
-A null value
+    // A null value
     json null_val;
 
     // A boolean value
@@ -63,9 +63,8 @@ A null value
     // An empty object value
     json obj(json::an_object);
 
-    // An empty array value
+    // An array value with four elements
     json arr(json::an_array);
-
     arr.push_back(null_val);
     arr.push_back(flag);
     arr.push_back(number);
