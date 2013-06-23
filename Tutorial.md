@@ -11,3 +11,5 @@
 The output is
 
     {"events_attended":10,"first_name":"Jane","last_name":"Doe"}
+
+### From a file
