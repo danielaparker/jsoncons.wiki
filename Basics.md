@@ -113,7 +113,7 @@ The output is
         }
     ]
 
-### From C++ containers
+### From containers such as std::vector or std::list
 
     std::vector<int> vec;
     vec.push_back(10);
