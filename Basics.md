@@ -17,7 +17,7 @@ The output is
 
     {"events_attended":10,"first_name":"Jane","last_name":"Roe"}
 
-Note that on output, members are sorted alphabetically by name.
+Note that on output, object members are sorted alphabetically by name.
 
 ### From a file
 
