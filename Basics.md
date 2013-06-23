@@ -71,9 +71,8 @@ The output is
     obj["last_name"] = "Roe";
     obj["events_attended"] = 10;
 
-    // An empty array value
+    // An array value with four elements
     json arr(json::an_array);
-
     arr.push_back(null_val);
     arr.push_back(flag);
     arr.push_back(number);
