@@ -16,7 +16,9 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 * Supports optional escaping of non-ascii UTF-8 octets
 * Accepts and ignores single line comments that start with `//`, and multi line comments that start with `/*` and end with `*/`
 
-### [[Tutorial]]
+### Tutorial
+
+[[Basics]]
 
 ### Classes
 
