@@ -24,7 +24,9 @@ The input file is
         ]
     }
 
-    json val = json::parse_file("../../../examples/members.json");
+`members.json`
+
+    json val = json::parse_file("members.json");
 
     output_format format(true);
     val.to_stream(std::cout,format);
