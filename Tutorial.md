@@ -51,7 +51,7 @@ The output is
 
 ### With code
 
-    // A null value
+A null value
     json null_val;
 
     // A boolean value
