@@ -60,11 +60,15 @@ The output is
     // A numeric value
     json number(10.5);
 
-    // An empty object value
+    // An object value with three members
     json obj(json::an_object);
+    obj["first_name"] = "Jane";
+    obj["last_name"] = "Roe";
+    obj["events_attended"] = 10;
 
-    // An array value with four elements
+    // An empty array value
     json arr(json::an_array);
+
     arr.push_back(null_val);
     arr.push_back(flag);
     arr.push_back(number);
@@ -81,5 +85,8 @@ The output is
         true,
         10.5,
         {
+            "events_attended":10,
+            "first_name":"Jane",
+            "last_name":"Roe"
         }
     ]
