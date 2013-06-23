@@ -135,3 +135,23 @@ The output is
 
     [10,20,30]
     [10.5,20.5,30.5]
+
+### Accessing object members
+
+    json obj(json::an_object);
+    obj["first_name"] = "Jane";
+    obj["last_name"] = "Roe";
+    obj["events_attended"] = 10;
+    obj["accept_waiver_of_liability"] = true;
+
+    std::string first_name = obj["first_name"].as_string();
+    std::string last_name = obj.get("last_name").as_string();
+    int events_attended = obj["events_attended"].as_int();
+    bool accept_waiver_of_liability = obj["accept_waiver_of_liability"].as_bool();
+
+    std::cout << first_name << " " << last_name << ", " << events_attended 
+              << ", " << accept_waiver_of_liability << std::endl;
+
+The output is
+
+    Jane Roe, 10, 1
