@@ -78,7 +78,7 @@ The output is
 
     [
         null,
-        1,
+        true,
         10.5,
         {
         }
