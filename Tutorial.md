@@ -1,6 +1,6 @@
 ### Constructing a json value
 
-From a string
+### From a string
 
     std::string input = "{\"first_name\":\"Jane\",\"last_name\":\"Doe\",\"events_attended\":10}";
 
