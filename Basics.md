@@ -81,11 +81,12 @@ Note that the parser accepts and ignores the single line comment that starts wit
     // A numeric value
     json number(10.5);
 
-    // An object value with three members
+    // An object value with four members
     json obj(json::an_object);
     obj["first_name"] = "Jane";
     obj["last_name"] = "Roe";
     obj["events_attended"] = 10;
+    obj["accept_waiver_of_liability"] = true;
 
     // An array value with four elements
     json arr(json::an_array);
@@ -105,6 +106,7 @@ The output is
         true,
         10.5,
         {
+            "accept_waiver_of_liability":true,
             "events_attended":10,
             "first_name":"Jane",
             "last_name":"Roe"
