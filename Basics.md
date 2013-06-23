@@ -1,3 +1,8 @@
+    #include "jsoncons/json.hpp"
+
+    using jsoncons::json;
+    using jsoncons::output_format;
+
 ## Constructing a json value
 
 ### From a string
