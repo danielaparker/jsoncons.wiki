@@ -24,8 +24,18 @@ The input file is
     {
         // Members
         "members" : [
-            {"first_name":"Jane","last_name":"Roe","events_attended":10},
-            {"first_name":"John","last_name":"Doe","events_attended":2}
+            {
+                "first_name":"Jane",
+                "last_name":"Roe",
+                "events_attended":10,
+                "accept_waiver_of_liability" : true
+            },
+            {
+                 "first_name":"John",
+                 "last_name":"Doe",
+                 "events_attended":2,
+                 "accept_waiver_of_liability" : true
+             }
         ]
     }
 
@@ -42,11 +52,13 @@ The output is
     {
         "members":[
             {
+                "accept_waiver_of_liability":true,
                 "events_attended":10,
                 "first_name":"Jane",
                 "last_name":"Roe"
             },
             {
+                "accept_waiver_of_liability":true,
                 "events_attended":2,
                 "first_name":"John",
                 "last_name":"Doe"
