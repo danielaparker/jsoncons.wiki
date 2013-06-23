@@ -17,6 +17,8 @@ The output is
 
     {"events_attended":10,"first_name":"Jane","last_name":"Roe"}
 
+Note that on output, members are sorted alphabetically by name.
+
 ### From a file
 
 The input file is
@@ -65,6 +67,8 @@ The output is
             }
         ]
     }
+
+Note that the parser accepts and ignores the single line comment that starts with the marker `//`.
 
 ### With code
 
