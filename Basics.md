@@ -57,7 +57,7 @@ The output is
     // A boolean value
     json flag(true);
 
-    // A numberic value
+    // A numeric value
     json number(10.5);
 
     // An empty object value
