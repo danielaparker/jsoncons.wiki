@@ -155,3 +155,30 @@ The output is
 The output is
 
     Jane Roe, 10, 1
+
+### Missing values and defaults
+
+    json obj(json::an_object);
+    obj["first_name"] = "Jane";
+    obj["last_name"] = "Roe";
+
+    try
+    {
+        std::string experience = obj["outdoor_experience"].as_string();
+    }
+    catch (const std::exception& e)
+    {
+        std::cout << e.what() << std::endl;
+    }
+
+    std::string experience = obj.has_member("outdoor_experience") ? obj["outdoor_experience"].as_string() : "";
+
+    bool first_aid_certification = obj.get("first_aid_certification",false).as_bool();
+
+    std::cout << "experience=" << experience << ", first_aid_certification=" << first_aid_certification << std::endl;
+
+
+The output is
+
+    Member outdoor_experience not found.
+    experience=, first_aid_certification=0
