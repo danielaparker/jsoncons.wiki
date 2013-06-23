@@ -13,3 +13,36 @@ The output is
     {"events_attended":10,"first_name":"Jane","last_name":"Roe"}
 
 ### From a file
+
+The input file is
+
+    {
+        // Members
+        "members" : [
+            {"first_name":"Jane","last_name":"Roe","events_attended":10},
+            {"first_name":"John","last_name":"Doe","events_attended":2}
+        ]
+    }
+
+    json val = json::parse_file("../../../examples/members.json");
+
+    output_format format(true);
+    val.to_stream(std::cout,format);
+    std::cout << std::endl;
+
+The output is
+
+    {
+        "members":[
+            {
+                "events_attended":10,
+                "first_name":"Jane",
+                "last_name":"Roe"
+            },
+            {
+                "events_attended":2,
+                "first_name":"John",
+                "last_name":"Doe"
+            }
+        ]
+    }
