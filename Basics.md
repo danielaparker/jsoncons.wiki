@@ -184,3 +184,43 @@ The output is
 
     Member outdoor_experience not found.
     experience=, first_aid_certification=0
+
+### Iterating over the members of an object
+
+    json obj(json::an_object);
+    obj["first_name"] = "Jane";
+    obj["last_name"] = "Roe";
+    obj["events_attended"] = 10;
+    obj["accept_waiver_of_liability"] = true;
+
+    for (auto it = obj.begin_members(); it != obj.end_members(); ++it)
+    {
+        std::cout << "name=" << it->first << ", value=" << it->second.as_string() << std::endl;
+    }
+
+The output is
+
+    name=accept_waiver_of_liability, value=true
+    name=events_attended, value=10
+    name=first_name, value=Jane
+    name=last_name, value=Roe
+
+### Iterating over the elements of an array
+
+    json arr(json::an_array);
+    arr.push_back("Montreal");
+    arr.push_back("Toronto");
+    arr.push_back("Ottawa");
+    arr.push_back("Vancouver");
+
+    for (auto it = arr.begin_elements(); it != arr.end_elements(); ++it)
+    {
+        std::cout << it->as_string() << std::endl;
+    }
+
+The output is
+
+Montreal
+Toronto
+Ottawa
+Vancouver
