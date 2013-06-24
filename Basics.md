@@ -136,6 +136,8 @@ The output is
     [10,20,30]
     [10.5,20.5,30.5]
 
+## Accessing object members and array elements
+
 ### Accessing object members
 
     json obj(json::an_object);
