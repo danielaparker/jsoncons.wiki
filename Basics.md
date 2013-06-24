@@ -220,7 +220,7 @@ The output is
 
 The output is
 
-Montreal
-Toronto
-Ottawa
-Vancouver
+    Montreal
+    Toronto
+    Ottawa
+    Vancouver
