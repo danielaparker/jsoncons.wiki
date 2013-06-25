@@ -12,6 +12,22 @@ The `proxy` class wraps a reference to a json object and a reference to a member
 
     bool has_member(const std::string& name) const
 
+    bool is_string() const
+
+    bool is_number() const
+
+    bool is_longlong() const
+
+    bool is_ulonglong() const
+
+    bool is_double() const
+
+    bool is_bool() const
+
+    bool is_object() const
+
+    bool is_array() const
+
     std::string as_string() const
 
     bool as_bool() const
