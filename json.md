@@ -132,6 +132,12 @@ Returns `true` if a json object or array has no elements, otherwise `false`.
 
     bool is_number() const
 
+    bool is_longlong() const
+
+    bool is_ulonglong() const
+
+    bool is_double() const
+
     bool is_bool() const
 
     bool is_object() const
