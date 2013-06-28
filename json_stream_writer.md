@@ -12,7 +12,7 @@ The `json_stream_writer` class is an instantiation of the `basic_json_stream_wri
 
 ### Event handler methods
 
-    void begin_member(const char* name, size_t length)
+    void begin_member(const std::string& name)
 
     void end_member()
 
@@ -20,7 +20,7 @@ The `json_stream_writer` class is an instantiation of the `basic_json_stream_wri
 
     void end_element()
 
-    void value(const char* value, size_t length)
+    void value(const std::string& value)
 
     void value(double value)
 
