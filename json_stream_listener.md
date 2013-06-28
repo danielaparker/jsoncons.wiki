@@ -12,9 +12,9 @@
 
     void end_array()
 
-    void name(std::string name)
+    void name(const std::string& name)
 
-    void value(std::string value)
+    void value(const std::string& value)
 
     void value(double value)
 
