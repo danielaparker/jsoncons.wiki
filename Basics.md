@@ -52,7 +52,8 @@ The input file is
 The output is
 
     {
-        "members":[
+        "members":
+        [
             {
                 "accept_waiver_of_liability":true,
                 "events_attended":10,
