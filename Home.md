@@ -24,13 +24,13 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 
 [[json]]
 
-[[json_stream_writer]]
+[[json_serializer]]
 
 [[output_format]]
 
 [[json_parser]]
 
-[[json_stream_listener]]
+[[json_content_handler]]
 
 ### Example
 
