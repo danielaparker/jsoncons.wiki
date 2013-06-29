@@ -1,7 +1,7 @@
     #include "jsoncons/json.hpp"
 
     using jsoncons::json;
-    using jsoncons::output_format;
+    using jsoncons::pretty_print;
 
 ## Constructing a json value
 
@@ -45,9 +45,7 @@ The input file is
 
     json val = json::parse_file("members.json");
 
-    output_format format(true);
-    val.to_stream(std::cout,format);
-    std::cout << std::endl;
+    std::cout << pretty_print(val) << std::endl;
 
 The output is
 
@@ -96,9 +94,7 @@ Note that the parser accepts and ignores the single line comment that starts wit
     arr.push_back(number);
     arr.push_back(obj);
 
-    output_format format(true);
-    arr.to_stream(std::cout,format);
-    std::cout << std::endl;
+    std::cout << pretty_print(arr) << std::endl;
 
 The output is
 
