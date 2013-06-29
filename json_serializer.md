@@ -1,4 +1,4 @@
-The `json_stream_writer` class is an instantiation of the `basic_json_stream_writer` class template that uses char as the character type.
+The `json_serializer` class is an instantiation of the `basic_json_serializer` class template that uses char as the character type.
 
 ### Header
 
@@ -6,9 +6,9 @@ The `json_stream_writer` class is an instantiation of the `basic_json_stream_wri
 
 ### Constructors
 
-    json_stream_writer(std::ostream& os)
+    json_serializer(std::ostream& os)
 
-    json_stream_writer(std::ostream& os, output_format format)
+    json_serializer(std::ostream& os, output_format format)
 
 ### Event handler methods
 
