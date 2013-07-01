@@ -182,7 +182,10 @@ If value is long long, returns value, if value is unsigned long long or double, 
 If value is string, returns value, otherwise returns result of `to_string`.
 
     template <class T>
-    const T& userdata() const
+    const T& get_userdata() const
+
+    template <class T>
+    T& get_userdata() 
 
 ### Modifiers
 
