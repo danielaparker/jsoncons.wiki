@@ -1,5 +1,3 @@
-### Storing a boost matrix in a json object
-
     #include "jsoncons/json.hpp"
     #include <boost/numeric/ublas/matrix.hpp>
 
@@ -7,15 +5,7 @@
     using jsoncons::data_wrapper;
     using boost::numeric::ublas::matrix;
 
-    json obj(json::an_object);
-    matrix<double> A(2,2);
-    A(0,0) = 1;
-    A(0,1) = 2;
-    A(1,0) = 3;
-    A(1,1) = 4;
-
-
-
+### Storing a boost matrix in a json object
 
     namespace jsoncons
     {
@@ -47,3 +37,31 @@
             return os;
         }
     }
+
+    json obj(json::an_object);
+    matrix<double> A(2,2);
+    A(0,0) = 1;
+    A(0,1) = 2;
+    A(1,0) = 3;
+    A(1,1) = 4;
+
+    obj.set_userdata("mydata",A);
+
+    std::cout << obj << std::endl;
+
+    matrix<double>& B = obj["mydata"].userdata<matrix<double>>();
+
+    for (size_t i = 0; i < B.size1(); ++i)
+    {
+        for (size_t j = 0; j < B.size2(); ++j)
+        {
+            B(i,j) += 1;
+        }
+    }
+
+    std::cout << obj << std::endl;
+
+The output is
+
+    {"mydata":[[1,2],[3,4]]}
+    {"mydata":[[2,3],[4,5]]}
