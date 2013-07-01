@@ -28,7 +28,7 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 
 [[output_format]]
 
-[[json_parser]]
+[[json_reader]]
 
 [[json_deserializer]]
 
