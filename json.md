@@ -181,6 +181,9 @@ If value is long long, returns value, if value is unsigned long long or double, 
     std::string as_string() const
 If value is string, returns value, otherwise returns result of `to_string`.
 
+    template <class T>
+    const T& userdata() const
+
 ### Modifiers
 
     void set_member(const std::string& k, const json& val)
@@ -190,6 +193,9 @@ Inserts a new member into a json object.
     void push_back(const json& val)
     void push_back(json&& val)
 Adds a new element at the end of a json array. The content of `val` is copied (or moved) to the new element.
+
+    template <class T>
+    void set_userdata(const std::string& name, const T& value)
 
 ### Serialization
 
