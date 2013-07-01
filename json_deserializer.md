@@ -1,31 +1,31 @@
 ### Event handler methods
 
-    void begin_json()
+    virtual void begin_json()
 
-    void end_json()
+    virtual void end_json()
 
-    void begin_object()
+    virtual void begin_object()
 
-    void end_object()
+    virtual void end_object()
 
-    void begin_array()
+    virtual void begin_array()
 
-    void end_array()
+    virtual void end_array()
 
-    void name(const std::string& name)
+    virtual void name(const std::basic_string<Char>& name)
 
-    void value(const std::string& value)
+    virtual void value(const std::basic_string<Char>& value)
 
-    void value(double value)
+    virtual void value(double value)
 
-    void value(long long value)
+    virtual void value(long long value)
 
-    void value(unsigned long long value)
+    virtual void value(unsigned long long value)
 
-    void value(bool value)
+    virtual void value(bool value)
 
-    void null()
+    virtual void null_value()
 
 ### Accessors
 
-    void swap_root(json& val)
+    void swap_root(basic_json<Char>& val)
