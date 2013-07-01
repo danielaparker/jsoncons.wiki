@@ -98,21 +98,21 @@ Supports copy and move assignment
 
 ### Iterators
 
-    object_iterator begin_members()
+    object_iterator begin_pairs()
 
-    const_object_iterator begin_members() const
+    const_object_iterator begin_pairs() const
 
-    object_iterator end_members()
+    object_iterator end_pairs()
 
-    const_object_iterator end_members() const
+    const_object_iterator end_pairs() const
 
-    array_iterator begin_elements()
+    array_iterator begin_values()
 
-    const_array_iterator begin_elements() const
+    const_array_iterator begin_values() const
 
-    array_iterator end_elements()
+    array_iterator end_values()
 
-    const_array_iterator end_elements() const
+    const_array_iterator end_values() const
 
 ### Capacity
 
@@ -293,7 +293,7 @@ The output is
     obj["province"] = "Ontario";
     obj["country"] = "Canada";
 
-    for (auto it = obj.begin_members(); it != obj.end_members(); ++it)
+    for (auto it = obj.begin_pairs(); it != obj.end_pairs(); ++it)
     {
         std::cout << it->first << "=" << it->second.as_string() << std::endl;
     }
@@ -311,7 +311,7 @@ The output is
     arr.push_back("Vancouver");
     arr.push_back("Montreal");
 
-    for (auto it = arr.begin_elements(); it != arr.end_elements(); ++it)
+    for (auto it = arr.begin_values(); it != arr.end_values(); ++it)
     {
         std::cout << it->as_string() << std::endl;
     }
