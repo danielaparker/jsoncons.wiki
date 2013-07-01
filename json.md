@@ -198,7 +198,10 @@ Inserts a new member into a json object.
 Adds a new element at the end of a json array. The content of `val` is copied (or moved) to the new element.
 
     template <class T>
-    void set_userdata(const std::string& name, const T& value)
+    const T& get_userdata() const
+
+    template <class T>
+    T& get_userdata() 
 
 ### Serialization
 
