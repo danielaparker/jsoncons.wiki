@@ -30,7 +30,7 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 
 [[json_parser]]
 
-[[json_content_handler]]
+[[json_deserializer]]
 
 ### Example
 
