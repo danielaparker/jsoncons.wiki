@@ -6,36 +6,36 @@ The `json_serializer` class is an instantiation of the `basic_json_serializer` c
 
 ### Constructors
 
-    json_serializer(std::ostream& os)
+    basic_json_serializer(std::basic_ostream<Char>& os)
 
-    json_serializer(std::ostream& os, output_format format)
+    basic_json_serializer(std::basic_ostream<Char>& os, basic_output_format<Char> format)
+
+### Destructor
+
+    virtual ~basic_json_serializer()
 
 ### Event handler methods
 
-    void begin_member(const std::string& name)
+    virtual void begin_object()
 
-    void end_member()
+    virtual void end_object()
 
-    void begin_element()
+    virtual void begin_array()
 
-    void end_element()
+    virtual void end_array()
 
-    void value(const std::string& value)
+    virtual void name(const std::basic_string<Char>& name)
 
-    void value(double value)
+    virtual void value(const std::basic_string<Char>& value)
 
-    void value(long long value)
+    virtual void value(double value)
 
-    void value(unsigned long long value)
+    virtual void value(long long value)
 
-    void value(bool value)
+    virtual void value(unsigned long long value)
 
-    void null()
+    virtual void value(bool value)
 
-    void begin_object()
+    virtual void null_value()
 
-    void end_object()
-
-    void begin_array()
-
-    void end_array()
+    virtual void value(const base_userdata<Char>& value)
