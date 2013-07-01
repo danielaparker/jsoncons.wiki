@@ -5,7 +5,7 @@
     using jsoncons::data_wrapper;
     using boost::numeric::ublas::matrix;
 
-### Storing a boost matrix in a json object
+### Storing and serializing a boost matrix
 
     namespace jsoncons
     {
