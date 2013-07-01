@@ -2,7 +2,7 @@ The `json_in_stream` class is an instantiation of the `basic_json_in_stream` cla
 
 ### Header
 
-    #include "jsoncons/json__in_stream.hpp"
+    #include "jsoncons/json_in_stream.hpp"
 
 ### Event handler methods
 
