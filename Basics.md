@@ -190,7 +190,7 @@ The output is
     obj["events_attended"] = 10;
     obj["accept_waiver_of_liability"] = true;
 
-    for (auto it = obj.begin_members(); it != obj.end_members(); ++it)
+    for (auto it = obj.begin_pairs(); it != obj.end_pairs(); ++it)
     {
         std::cout << "name=" << it->first << ", value=" << it->second.as_string() << std::endl;
     }
@@ -210,7 +210,7 @@ The output is
     arr.push_back("Ottawa");
     arr.push_back("Vancouver");
 
-    for (auto it = arr.begin_elements(); it != arr.end_elements(); ++it)
+    for (auto it = arr.begin_values(); it != arr.end_values(); ++it)
     {
         std::cout << it->as_string() << std::endl;
     }
