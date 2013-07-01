@@ -11,7 +11,7 @@
 
     void read()
 
-Reports JSON related events for JSON objects, arrays, object members and array elements to a [[json_input_stream]] handler, such as a [[json_deserializer]].
+Reports JSON related events for JSON objects, arrays, object members and array elements to a [[json_in_stream]] handler, such as a [[json_deserializer]].
 
     size_t buffer_capacity() const
 
