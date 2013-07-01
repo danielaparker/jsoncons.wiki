@@ -4,6 +4,10 @@ The `json_serializer` class is an instantiation of the `basic_json_serializer` c
 
     #include "jsoncons/json_serializer.hpp"
 
+### Implemented interfaces
+
+[[json_out_stream]]
+
 ### Constructors
 
     basic_json_serializer(std::basic_ostream<Char>& os)
