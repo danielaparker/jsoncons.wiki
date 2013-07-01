@@ -49,7 +49,7 @@
 
     std::cout << obj << std::endl;
 
-    matrix<double>& B = obj["mydata"].userdata<matrix<double>>();
+    matrix<double>& B = obj["mydata"].get_userdata<matrix<double>>();
 
     for (size_t i = 0; i < B.size1(); ++i)
     {
