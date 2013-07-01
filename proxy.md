@@ -58,6 +58,9 @@ If `name` matches the name of a member in the json object, returns a reference t
     const json& get(const std::string& name, const json& default_val) const
 If `name` matches the name of a member in the json object, returns a reference to the json object, otherwise returns `default_val`.
 
+    template <class T>
+    const T& userdata() const
+
 ### Assignment
 
     proxy& operator=(const json& val)
