@@ -1,8 +1,17 @@
+### Header
+
+    #include "jsoncons/json_reader.h"
+
+### Constructor
+
+    json_reader(std::istream& is,
+                json_in_stream& handler)
+
 ### Member functions
 
-    template <class StreamListener>
-    void parse(std::istream& is, StreamListener& handler)
-Reports JSON related events for JSON objects, arrays, object members and array elements to a stream listener, such as a [[json_stream_listener]].
+    void read()
+
+Reports JSON related events for JSON objects, arrays, object members and array elements to a [[json_input_stream]] handler, such as a [[json_deserializer]].
 
     size_t buffer_capacity() const
 
