@@ -1,3 +1,13 @@
+The `json_deserializer` class is an instantiation of the `basic_json_deserializer` class template that uses char as the character type.
+
+### Header
+
+    #include "jsoncons/json_deserializer.hpp"
+
+### Implemented interfaces
+
+[[json_in_stream]]
+
 ### Event handler methods
 
     virtual void begin_json()
