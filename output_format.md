@@ -2,7 +2,7 @@ The output_format class is an instantiation of the basic_output_format class tem
 
 ### Header
 
-    #include "jsoncons/json_serializer.hpp"
+    #include "jsoncons/output_format.hpp"
 
 ### Member constants
 
