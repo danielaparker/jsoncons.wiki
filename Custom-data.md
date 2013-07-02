@@ -42,11 +42,11 @@
     A(1,0) = 3;
     A(1,1) = 4;
 
-    obj.set_userdata("mydata",A);
+    obj.set_custom("mydata",A);
 
     std::cout << obj << std::endl;
 
-    matrix<double>& B = obj["mydata"].get_userdata<matrix<double>>();
+    matrix<double>& B = obj["mydata"].get_custom<matrix<double>>();
 
     for (size_t i = 0; i < B.size1(); ++i)
     {
