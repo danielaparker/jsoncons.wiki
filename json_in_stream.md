@@ -18,9 +18,9 @@ The `json_in_stream` class is an instantiation of the `basic_json_in_stream` cla
 
     virtual void end_array()
 
-    virtual void name(const std::basic_string<Char>& name)
+    virtual void name(const std::string& name)
 
-    virtual void value(const std::basic_string<Char>& value)
+    virtual void value(const std::string& value)
 
     virtual void value(double value)
 
