@@ -64,7 +64,7 @@ Returns a const reference to the custom data associated with `name` bound to pro
 
     template <class T>
     T& get_custom() 
-    Returns a reference to the custom data associated with `name` bound to proxy
+Returns a reference to the custom data associated with `name` bound to proxy
 
 ### Assignment
 
