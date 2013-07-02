@@ -85,7 +85,7 @@ Inserts a new member into a json object.
     void push_back(json&& value)
 
     template <class T>
-    void set_userdata(const std::string& name, const T& value)
+    void set_custom(const std::string& name, const T& value)
 
 ### Serialization
 
