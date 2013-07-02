@@ -9,12 +9,10 @@
 
     namespace jsoncons
     {
-        template <typename Char>
-        std::basic_ostream<Char>& operator<<(std::basic_ostream<Char>& os, 
-                                             const data_wrapper<Char,matrix<double>>& w)
+        void to_stream(std::ostream& os, 
+                       const matrix<double>& A,
+                       const output_format& format)
         {
-            const matrix<double>& A = w.data;
-
             os << '[';
             for (size_t i = 0; i < A.size1(); ++i)
             {
@@ -34,7 +32,6 @@
                 os << ']';
             }
             os << ']';
-            return os;
         }
     }
 
