@@ -182,10 +182,12 @@ If value is long long, returns value, if value is unsigned long long or double, 
 If value is string, returns value, otherwise returns result of `to_string`.
 
     template <class T>
-    const T& get_userdata() const
+    const T& get_custom() const
+Returns a const reference to the custom data belonging to this value 
 
     template <class T>
-    T& get_userdata() 
+    T& get_custom() 
+Returns a reference to the custom data belonging to this value
 
 ### Modifiers
 
@@ -198,10 +200,7 @@ Inserts a new member into a json object.
 Adds a new element at the end of a json array. The content of `val` is copied (or moved) to the new element.
 
     template <class T>
-    const T& get_userdata() const
-
-    template <class T>
-    T& get_userdata() 
+    void set_custom(const std::string& name, const T& value)
 
 ### Serialization
 
