@@ -2,7 +2,6 @@
     #include <boost/numeric/ublas/matrix.hpp>
 
     using jsoncons::json;
-    using jsoncons::data_wrapper;
     using boost::numeric::ublas::matrix;
 
 ### Storing and serializing a boost matrix
