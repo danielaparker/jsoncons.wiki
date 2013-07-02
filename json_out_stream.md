@@ -14,9 +14,9 @@ The `json_out_stream` class is an instantiation of the `basic_json_serializer` c
 
     virtual void end_array()
 
-    virtual void name(const std::basic_string<Char>& name)
+    virtual void name(const std::string& name)
 
-    virtual void value(const std::basic_string<Char>& value)
+    virtual void value(const std::string& value)
 
     virtual void value(double value)
 
@@ -28,4 +28,4 @@ The `json_out_stream` class is an instantiation of the `basic_json_serializer` c
 
     virtual void null_value()
 
-    virtual void value(const base_userdata<Char>& value)
+    virtual void value(const custom_data& value)
