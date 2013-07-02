@@ -59,7 +59,12 @@ If `name` matches the name of a member in the json object, returns a reference t
 If `name` matches the name of a member in the json object, returns a reference to the json object, otherwise returns `default_val`.
 
     template <class T>
-    const T& userdata() const
+    const T& get_custom() const
+Returns a const reference to the custom data associated with `name` bound to proxy
+
+    template <class T>
+    T& get_custom() 
+    Returns a reference to the custom data associated with `name` bound to proxy
 
 ### Assignment
 
