@@ -47,7 +47,7 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 
     double val = o["number"].as_double();  
 
-### `Nan`, `Inf` and `-Inf` replacement
+### User specified `Nan`, `Inf` and `-Inf` replacement
 
     json obj(json::an_object);
     obj["field1"] = std::sqrt(-1.0);
