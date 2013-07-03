@@ -11,11 +11,11 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 * Implements parsing and serializing JSON text in UTF-8
 * Supports event based JSON parsing and serializing with user defined stream listeners and writers
 * Uses the standard C++ input/output streams library
+* Accepts and ignores single line comments that start with `//`, and multi line comments that start with `/*` and end with `*/`
 * Supports optional escaping of the solidus (`/`) character
 * Supports `Nan`, `Inf` and `-Inf` replacement
-* Supports optional escaping of non-ascii UTF-8 octets
-* Accepts and ignores single line comments that start with `//`, and multi line comments that start with `/*` and end with `*/`
 * Supports reading multiple json objects from a stream
+* Supports optional escaping of non-ascii UTF-8 octets
 
 ### Tutorial
 
@@ -37,6 +37,8 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 
 ## Examples
 
+### First example
+
     #include <string>
     #include "jsoncons/json.hpp"
 
@@ -45,7 +47,8 @@ All jsoncons classes and functions are in namespace `jsoncons`.
     std::string input = "{\"city\":\"Toronto\", \"number\":100.5}";
     json o = json::parse_string(input);
 
-    double val = o["number"].as_double();  
+    std::string city = o["city"].as_string();  
+    double num = o["number"].as_double();  
 
 ### User specified `Nan`, `Inf` and `-Inf` replacement
 
@@ -65,6 +68,35 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 The output is
 
     {"field1":null,"field2":1e9999,"field3":-1e9999}
+
+### Reading multiple JSON objects from a stream
+
+    std::string in = "{\"a\": 1, \"b\": 2, \"c\": 3}{\"a\": 4, \"b\": 5, \"c\": 6}";
+    std::istringstream is(in);
+
+    jsoncons::json_deserializer handler;
+    json_reader reader(is,handler);
+
+    bool done = false;
+    while (!done)
+    {
+        reader.read();
+        if (reader.eof())
+        {
+            done = true;
+        }
+        else
+        {
+            json val;
+            handler.swap_root(val);
+            std::cout << val << std::endl;
+        }
+    }
+
+The output is
+
+    {"a":1,"b":2,"c":3}
+    {"a":4,"b":5,"c":6}
 
 ### Optional escaping of non-ASCII UTF8 octets 
 
@@ -108,32 +140,3 @@ The output is
     Hex dump: [0x7f 0xdf 0xbf 0xe0 0xa0 0x80]
     Output:   ["?\u07FF\u0800"]
     Hex dump: [0x7f 0xdf 0xbf 0xe0 0xa0 0x80]
-
-### Reading multiple JSON objects from a stream
-
-    std::string in = "{\"a\": 1, \"b\": 2, \"c\": 3}{\"a\": 4, \"b\": 5, \"c\": 6}";
-    std::istringstream is(in);
-
-    jsoncons::json_deserializer handler;
-    json_reader reader(is,handler);
-
-    bool done = false;
-    while (!done)
-    {
-        reader.read();
-        if (reader.eof())
-        {
-            done = true;
-        }
-        else
-        {
-            json val;
-            handler.swap_root(val);
-            std::cout << val << std::endl;
-        }
-    }
-
-The output is
-
-    {"a":1,"b":2,"c":3}
-    {"a":4,"b":5,"c":6}
