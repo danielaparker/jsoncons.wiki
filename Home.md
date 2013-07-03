@@ -55,9 +55,9 @@ All jsoncons classes and functions are in namespace `jsoncons`.
     obj["field3"] = -1.79e308*1000;
 
     output_format format;
-    format.nan_replacement("null");
-    format.pos_inf_replacement("1e9999");
-    format.neg_inf_replacement("-1e9999");
+    format.nan_replacement("null");        // default is "null"
+    format.pos_inf_replacement("1e9999");  // default is "null"
+    format.neg_inf_replacement("-1e9999"); // default is "null"
 
     obj.to_stream(std::cout,format);
     std::cout << std::endl;
