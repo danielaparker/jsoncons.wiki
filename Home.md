@@ -15,7 +15,7 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 * Supports `Nan`, `Inf` and `-Inf` replacement
 * Supports optional escaping of non-ascii UTF-8 octets
 * Accepts and ignores single line comments that start with `//`, and multi line comments that start with `/*` and end with `*/`
-* Supports reading multiple json objects on a stream
+* Supports reading multiple json objects from a stream
 
 ### Tutorial
 
@@ -35,7 +35,7 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 
 [[json_deserializer]]
 
-### Example
+### Examples
 
     #include <string>
     #include "jsoncons/json.hpp"
@@ -46,3 +46,32 @@ All jsoncons classes and functions are in namespace `jsoncons`.
     json o = json::parse_string(input);
 
     double val = o["number"].as_double();  
+
+### Reading multiple JSON objects from a stream
+
+    std::string in = "{\"a\": 1, \"b\": 2, \"c\": 3}{\"a\": 4, \"b\": 5, \"c\": 6}";
+    std::istringstream is(in);
+
+    jsoncons::json_deserializer handler;
+    json_reader reader(is,handler);
+
+    bool done = false;
+    while (!done)
+    {
+        reader.read();
+        if (reader.eof())
+        {
+            done = true;
+        }
+        else
+        {
+            json val;
+            handler.swap_root(val);
+            std::cout << val << std::endl;
+        }
+    }
+
+The output is
+
+    {"a":1,"b":2,"c":3}
+    {"a":4,"b":5,"c":6}
