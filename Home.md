@@ -47,6 +47,68 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 
     double val = o["number"].as_double();  
 
+### `Nan`, `Inf` and `-Inf` replacement
+
+    json obj(json::an_object);
+    obj["field1"] = std::sqrt(-1.0);
+    obj["field2"] = 1.79e308*1000;
+    obj["field3"] = -1.79e308*1000;
+
+    output_format format;
+    format.nan_replacement("null");
+    format.pos_inf_replacement("1e9999");
+    format.neg_inf_replacement("-1e9999");
+
+    obj.to_stream(std::cout,format);
+    std::cout << std::endl;
+
+The output is
+
+    {"field1":null,"field2":1e9999,"field3":-1e9999}
+
+### Optional escaping of non-ASCII UTF8 octets 
+
+    string inputStr("[\"\\u007F\\u07FF\\u0800\"]");
+    std::cout << "Input:    " << inputStr << std::endl;
+
+    json arr = json::parse_string(inputStr);
+    std::string s = arr[0].as_string();
+    std::cout << "Hex dump: [";
+    for (size_t i = 0; i < s.size(); ++i)
+    {
+        if (i != 0)
+            std::cout << " ";
+        unsigned int u(s[i] >= 0 ? s[i] : 256 + s[i] );
+        std::cout << "0x"  << std::hex<< std::setfill('0') << std::setw(2) << u;
+    }
+    std::cout << "]" << std::endl;
+    
+    std::ostringstream os;
+    output_format format;
+    format.escape_all_non_ascii(true);
+    arr.to_stream(os,format);
+    std::string outputStr = os.str();
+    std::cout << "Output:   " << os.str() << std::endl;
+
+    json arr2 = json::parse_string(outputStr);
+    std::string s2 = arr2[0].as_string();
+    std::cout << "Hex dump: [";
+    for (size_t i = 0; i < s2.size(); ++i)
+    {
+        if (i != 0)
+            std::cout << " ";
+        unsigned int u(s2[i] >= 0 ? s2[i] : 256 + s2[i] );
+        std::cout << "0x"  << std::hex<< std::setfill('0') << std::setw(2) << u;
+    }
+    std::cout << "]" << std::endl;
+
+The output is
+
+    Input:    ["\u007F\u07FF\u0800"]
+    Hex dump: [0x7f 0xdf 0xbf 0xe0 0xa0 0x80]
+    Output:   ["?\u07FF\u0800"]
+    Hex dump: [0x7f 0xdf 0xbf 0xe0 0xa0 0x80]
+
 ### Reading multiple JSON objects from a stream
 
     std::string in = "{\"a\": 1, \"b\": 2, \"c\": 3}{\"a\": 4, \"b\": 5, \"c\": 6}";
