@@ -8,29 +8,20 @@
 
     namespace jsoncons
     {
-        void to_stream(std::ostream& os, 
-                       const matrix<double>& A,
-                       const output_format& format)
+        void serialize(json_out_stream& os, 
+                       const matrix<double>& A)
         {
-            os << '[';
+            os.begin_array();
             for (size_t i = 0; i < A.size1(); ++i)
             {
-                if (i > 0)
-                {
-                    os << ',';
-                }
-                os << '[';
+                os.begin_array();
                 for (size_t j = 0; j < A.size2(); ++j)
                 {
-                    if (j > 0)
-                    {
-                        os << ',';
-                    }
-                    os << A(i,j);
+                    os.value(A(i,j));
                 }
-                os << ']';
+                os.end_array();
             }
-            os << ']';
+            os.end_array();
         }
     }
 
@@ -43,7 +34,7 @@
 
     obj.set_custom("mydata",A);
 
-    std::cout << obj << std::endl;
+    std::cout << pretty_print(obj) << std::endl;
 
     matrix<double>& B = obj["mydata"].get_custom<matrix<double>>();
 
@@ -55,9 +46,16 @@
         }
     }
 
-    std::cout << obj << std::endl;
+    std::cout << pretty_print(obj) << std::endl;
 
 The output is
 
     {"mydata":[[1,2],[3,4]]}
-    {"mydata":[[2,3],[4,5]]}
+
+    {
+        "mydata":
+        [
+            [2,3],
+            [4,5]
+        ]
+    }
