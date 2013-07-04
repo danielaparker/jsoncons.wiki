@@ -14,7 +14,7 @@ The `json_serializer` class is an instantiation of the `basic_json_serializer` c
 Constructs a new serializer that writes to the specified output stream.
 
     basic_json_serializer(std::ostream& os, const output_format& format)
-Constructs a new serializer that writes to the specified output stream using the specified format.
+Constructs a new serializer that writes to the specified output stream using the specified [[output_format]].
 
 ### Destructor
 
