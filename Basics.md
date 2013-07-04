@@ -66,7 +66,6 @@ The output is
             }
         ]
     }
-
 Note that the parser accepts and ignores the single line comment that starts with the marker `//`.
 
 ### With code
@@ -98,17 +97,13 @@ Note that the parser accepts and ignores the single line comment that starts wit
 
 The output is
 
-    [
-        null,
-        true,
-        10.5,
+    [null,true,10.5,
         {
             "accept_waiver_of_liability":true,
             "events_attended":10,
             "first_name":"Jane",
             "last_name":"Roe"
-        }
-    ]
+        }]
 
 ### From containers such as std::vector or std::list
 
