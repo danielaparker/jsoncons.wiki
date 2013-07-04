@@ -6,6 +6,32 @@
 
 ### Storing and serializing a boost matrix
 
+You may want to store a custom data type such as a boost matrix in a `json` object, and then access it. You can do so with the `set_custom` and `get_custom` methods, like this:
+
+    json obj(json::an_object);
+
+    matrix<double> A(2,2);
+    A(0,0) = 1;
+    A(0,1) = 2;
+    A(1,0) = 3;
+    A(1,1) = 4;
+
+    obj.set_custom("mydata",A);
+
+    matrix<double>& B = obj["mydata"].get_custom<matrix<double>>();
+
+Note that `B` is a reference to the original matrix `A`, and changes to `B` will be reflected in `A`. 
+
+By default, if you write the json object to a stream
+
+    std::cout << obj << std::endl;
+
+the output is
+
+    {"mydata":null}
+
+You can, however, add a specialization to the free standing function `serialize` in the `jsoncons` namespace, like this:
+
     namespace jsoncons
     {
         void serialize(json_out_stream& os, 
@@ -25,37 +51,20 @@
         }
     }
 
-    json obj(json::an_object);
-    matrix<double> A(2,2);
-    A(0,0) = 1;
-    A(0,1) = 2;
-    A(1,0) = 3;
-    A(1,1) = 4;
-
-    obj.set_custom("mydata",A);
-
-    std::cout << pretty_print(obj) << std::endl;
-
-    matrix<double>& B = obj["mydata"].get_custom<matrix<double>>();
-
-    for (size_t i = 0; i < B.size1(); ++i)
-    {
-        for (size_t j = 0; j < B.size2(); ++j)
-        {
-            B(i,j) += 1;
-        }
-    }
-
-    std::cout << pretty_print(obj) << std::endl;
-
-The output is
+This time when you write the json object to the stream, the output is
 
     {"mydata":[[1,2],[3,4]]}
+
+or with pretty printing
+
+    std::cout << pretty_print(obj) << std::endl;
+
+the output becomes    
 
     {
         "mydata":
         [
-            [2,3],
-            [4,5]
+            [1,2],
+            [3,4]
         ]
     }
