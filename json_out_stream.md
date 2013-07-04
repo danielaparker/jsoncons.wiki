@@ -27,5 +27,3 @@ The `json_out_stream` class is an instantiation of the `basic_json_serializer` c
     virtual void value(bool value)
 
     virtual void null_value()
-
-    virtual void value(const custom_data& value)
