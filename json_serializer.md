@@ -41,11 +41,16 @@ Receive notification of the `name` of a name value pair
 Receive notification of a `string` value
 
     virtual void value(double value)
+Receive notification of a floating point number
 
     virtual void value(long long value)
+Receive notification of a negative integer
 
     virtual void value(unsigned long long value)
+Receive notification of a non-negative integer
 
     virtual void value(bool value)
+Receive notification of `true` or `false`
 
     virtual void null_value()
+Receive notification of `null`
