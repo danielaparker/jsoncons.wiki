@@ -51,7 +51,7 @@ You can, however, add a specialization to the free standing function `serialize`
         }
     }
 
-This time when you write the json object to the stream, the output is
+Now when you write the json object to the stream, the output is
 
     {"mydata":[[1,2],[3,4]]}
 
