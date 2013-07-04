@@ -144,6 +144,8 @@ Returns `true` if a json object or array has no elements, otherwise `false`.
 
     bool is_array() const
 
+    bool is_custom() const
+
     json& operator[](size_t i)
     const json& operator[](size_t i) const
 Returns a reference to the value at position i in a json object or array.
