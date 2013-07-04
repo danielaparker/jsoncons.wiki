@@ -20,7 +20,7 @@ You may want to store a custom data type such as a boost matrix in a `json` obje
 
     matrix<double>& B = obj["mydata"].get_custom<matrix<double>>();
 
-Note that `B` is a reference to the original matrix `A`, and changes to `B` will be reflected in `A`. 
+Note that `B` is a reference to the matrix data in the `json` object, and changes to `B` will be reflected in the `json` object (but not in `A`.)
 
 By default, if you write the json object to a stream
 
