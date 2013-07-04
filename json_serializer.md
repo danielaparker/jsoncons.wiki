@@ -1,4 +1,4 @@
-The `json_serializer` class is an instantiation of the `basic_json_serializer` class template that uses char as the character type.
+The `json_serializer` class is an instantiation of the `basic_json_serializer` class template that uses char as the character type. It implements [[json_out_stream]] supporting pretty serialization.
 
 ### Header
 
@@ -11,8 +11,10 @@ The `json_serializer` class is an instantiation of the `basic_json_serializer` c
 ### Constructors
 
     basic_json_serializer(std::ostream& os)
+Constructs a new serializer that writes to the specified output stream.
 
     basic_json_serializer(std::ostream& os, const output_format& format)
+Constructs a new serializer that writes to the specified output stream using the specified format.
 
 ### Destructor
 
@@ -21,16 +23,22 @@ The `json_serializer` class is an instantiation of the `basic_json_serializer` c
 ### Event handler methods
 
     virtual void begin_object()
+Receive notification of the start of a JSON object
 
     virtual void end_object()
+Receive notification of the end of a JSON object
 
     virtual void begin_array()
+Receive notification of the start of a JSON array
 
     virtual void end_array()
+Receive notification of the end of a JSON object
 
     virtual void name(const std::string& name)
+Receive notification of the `name` of a name value pair
 
     virtual void value(const std::string& value)
+Receive notification of a `string` value
 
     virtual void value(double value)
 
