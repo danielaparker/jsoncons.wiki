@@ -9,7 +9,7 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 ### Features
 
 * Implements parsing and serializing JSON text in UTF-8
-* Supports event based JSON parsing and serializing with user defined JSON in stream and out stream handlers
+* Supports event based JSON parsing and serializing with user defined in stream and out stream handlers
 * Uses the standard C++ input/output streams library
 * Accepts and ignores single line comments that start with `//`, and multi line comments that start with `/*` and end with `*/`
 * Supports optional escaping of the solidus (`/`) character
