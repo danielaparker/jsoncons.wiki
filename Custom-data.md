@@ -2,6 +2,7 @@
     #include <boost/numeric/ublas/matrix.hpp>
 
     using jsoncons::json;
+    using jsoncons::pretty_print;
     using boost::numeric::ublas::matrix;
 
 ### Storing and serializing a boost matrix
@@ -19,6 +20,7 @@ You may want to store a custom data type such as a boost matrix in a `json` obje
     obj.set_custom("mydata",A);
 
     matrix<double>& B = obj["mydata"].get_custom<matrix<double>>();
+    B(0,0) = 5;
 
 Note that `B` is a reference to the matrix data in the `json` object, and changes to `B` will be reflected in the `json` object (but not in `A`.)
 
@@ -53,7 +55,7 @@ You can, however, add a specialization to the free standing function `serialize`
 
 Now when you write the json object to the stream, the output is
 
-    {"mydata":[[1,2],[3,4]]}
+    {"mydata":[[5,2],[3,4]]}
 
 or with pretty printing
 
@@ -64,7 +66,7 @@ the output becomes
     {
         "mydata":
         [
-            [1,2],
+            [5,2],
             [3,4]
         ]
     }
