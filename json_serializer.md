@@ -50,7 +50,7 @@ Receive notification of a negative integer
 Receive notification of a non-negative integer
 
     virtual void value(bool value)
-Receive notification of `true` or `false`
+Receive notification of a `boolean` value
 
     virtual void null_value()
 Receive notification of `null`
