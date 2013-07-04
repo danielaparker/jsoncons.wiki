@@ -44,7 +44,7 @@ Receive notification of a `string` value
 Receive notification of a floating point number
 
     virtual void value(long long value)
-Receive notification of a negative integer
+Receive notification of a signed integer
 
     virtual void value(unsigned long long value)
 Receive notification of a non-negative integer
