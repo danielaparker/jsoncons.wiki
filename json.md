@@ -194,7 +194,7 @@ Returns a reference to the custom data belonging to this value
 ### Modifiers
 
     void clear()
-    Remove all elements from an array or object value, otherwise do nothing
+Remove all elements from an array or object value, otherwise do nothing
 
     void insert_member(const std::string& k, const json& val)
     void insert_member(std::string&& k, json&& val)
