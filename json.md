@@ -196,12 +196,12 @@ Returns a reference to the custom data belonging to this value
     void clear()
     Remove all elements from an array or object value, otherwise do nothing
 
-    void set_member(const std::string& k, const json& val)
-    void set_member(std::string&& k, json&& val)
+    void set(const std::string& k, const json& val)
+    void set(std::string&& k, json&& val)
 Inserts a new member into a json object.
 
-    void push_back(const json& val)
-    void push_back(json&& val)
+    void add(const json& val)
+    void add(json&& val)
 Adds a new element at the end of a json array. The content of `val` is copied (or moved) to the new element.
 
     template <class T>
@@ -271,9 +271,9 @@ The output is
 ### Example 3. Array
 
     json arr(json::an_array);
-    arr.push_back(10);
-    arr.push_back(20);
-    arr.push_back(30);
+    arr.add(10);
+    arr.add(20);
+    arr.add(30);
 
     std::cout << arr << std::endl;
 
@@ -317,9 +317,9 @@ The output is
 ### Example 6. Array iterator
 
     json arr(json::an_array);
-    arr.push_back("Toronto");
-    arr.push_back("Vancouver");
-    arr.push_back("Montreal");
+    arr.add("Toronto");
+    arr.add("Vancouver");
+    arr.add("Montreal");
 
     for (auto it = arr.begin_elements(); it != arr.end_elements(); ++it)
     {
@@ -349,7 +349,7 @@ The output is
     
     person["address"] = std::move(address);
 
-    root["persons"].push_back(std::move(person));
+    root["persons"].add(std::move(person));
 
     output_format format(true);
     root.to_stream(std::cout,format);
