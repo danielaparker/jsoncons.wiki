@@ -196,16 +196,19 @@ Returns a reference to the custom data belonging to this value
     void clear()
     Remove all elements from an array or object value, otherwise do nothing
 
-    void set(const std::string& k, const json& val)
-    void set(std::string&& k, json&& val)
+    void set_member(const std::string& k, const json& val)
+    void set_member(std::string&& k, json&& val)
 Inserts a new member into a json object.
-
-    void add(const json& val)
-    void add(json&& val)
-Adds a new element at the end of a json array. The content of `val` is copied (or moved) to the new element.
 
     template <class T>
     void set_custom(const std::string& name, const T& value)
+
+    void add_element(const json& val)
+    void add_element(json&& val)
+Adds a new element at the end of a json array. The content of `val` is copied (or moved) to the new element.
+
+    template <class T>
+    void add_custom(const T& value)
 
 ### Serialization
 
@@ -271,9 +274,9 @@ The output is
 ### Example 3. Array
 
     json arr(json::an_array);
-    arr.add(10);
-    arr.add(20);
-    arr.add(30);
+    arr.add_element(10);
+    arr.add_element(20);
+    arr.add_element(30);
 
     std::cout << arr << std::endl;
 
@@ -317,9 +320,9 @@ The output is
 ### Example 6. Array iterator
 
     json arr(json::an_array);
-    arr.add("Toronto");
-    arr.add("Vancouver");
-    arr.add("Montreal");
+    arr.add_element("Toronto");
+    arr.add_element("Vancouver");
+    arr.add_element("Montreal");
 
     for (auto it = arr.begin_elements(); it != arr.end_elements(); ++it)
     {
@@ -349,7 +352,7 @@ The output is
     
     person["address"] = std::move(address);
 
-    root["persons"].add(std::move(person));
+    root["persons"].add_element(std::move(person));
 
     output_format format(true);
     root.to_stream(std::cout,format);
