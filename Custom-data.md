@@ -7,7 +7,7 @@
 
 ### Storing and serializing a boost matrix
 
-You may want to store a custom data type such as a boost matrix in a `json` object, and then access it. You can do so with the `set_custom` and `get_custom` methods, like this:
+You may want to store a custom data type such as a boost matrix in a `json` object, and then access it. You can do so with the `set_custom` and `custom_cast` methods, like this:
 
     json obj(json::an_object);
 
@@ -19,7 +19,7 @@ You may want to store a custom data type such as a boost matrix in a `json` obje
 
     obj.set_custom("mydata",A);
 
-    matrix<double>& B = obj["mydata"].get_custom<matrix<double>>();
+    matrix<double>& B = obj["mydata"].custom_cast<matrix<double>>();
     B(0,0) = 5;
 
 Note that `B` is a reference to the matrix data in the `json` object, and changes to `B` will be reflected in the `json` object (but not in `A`.)
