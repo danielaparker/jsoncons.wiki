@@ -72,7 +72,9 @@ The output is
 
 ### Reading multiple JSON objects from a stream
 
-    std::string in = "{\"a\": 1, \"b\": 2, \"c\": 3}{\"a\": 4, \"b\": 5, \"c\": 6}";
+    std::string in="{\"a\":1,\"b\":2,\"c\":3}{\"a\":4,\"b\":5,\"c\":6}";
+    std::cout << in << std::endl;
+
     std::istringstream is(in);
 
     jsoncons::json_deserializer handler;
@@ -95,6 +97,8 @@ The output is
     }
 
 The output is
+
+    {"a":1,"b":2,"c":3}{"a":4,"b":5,"c":6}
 
     {"a":1,"b":2,"c":3}
     {"a":4,"b":5,"c":6}
