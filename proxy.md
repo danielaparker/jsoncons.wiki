@@ -85,12 +85,16 @@ Returns a reference to the custom data associated with `name` bound to proxy
     void set_member(std::string&& k, json&& val)
 Inserts a new member into a json object.
 
-    void add(const json& value)
-
-    void add(json&& value)
-
     template <class T>
     void set_custom(const std::string& name, const T& value)
+Inserts custom data of type `T` into a json object.
+
+    void add_element(const json& value)
+
+    void add_element(json&& value)
+
+    template <class T>
+    void add_custom(const T& value)
 
 ### Serialization
 
