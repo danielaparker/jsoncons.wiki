@@ -78,6 +78,9 @@ Returns a reference to the custom data associated with `name` bound to proxy
 
 ### Modifiers
 
+    void clear()
+    Remove all elements from an array or object value, otherwise do nothing
+
     void set_member(const std::string& k, const json& val)
     void set_member(std::string&& k, json&& val)
 Inserts a new member into a json object.
