@@ -88,10 +88,10 @@ Note that the parser accepts and ignores the single line comment that starts wit
 
     // An array value with four elements
     json arr(json::an_array);
-    arr.push_back(null_val);
-    arr.push_back(flag);
-    arr.push_back(number);
-    arr.push_back(obj);
+    arr.add_element(null_val);
+    arr.add_element(flag);
+    arr.add_element(number);
+    arr.add_element(obj);
 
     std::cout << pretty_print(arr) << std::endl;
 
@@ -200,10 +200,10 @@ The output is
 ### Iterating over the elements of an array
 
     json arr(json::an_array);
-    arr.push_back("Montreal");
-    arr.push_back("Toronto");
-    arr.push_back("Ottawa");
-    arr.push_back("Vancouver");
+    arr.add_element("Montreal");
+    arr.add_element("Toronto");
+    arr.add_element("Ottawa");
+    arr.add_element("Vancouver");
 
     for (auto it = arr.begin_elements(); it != arr.end_elements(); ++it)
     {
