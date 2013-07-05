@@ -95,6 +95,7 @@ Inserts custom data of type `T` into a json object.
 
     template <class T>
     void add_custom(const T& value)
+Adds custom data of type `T` into a json array
 
 ### Serialization
 
