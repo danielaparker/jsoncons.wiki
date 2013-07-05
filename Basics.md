@@ -103,8 +103,8 @@ The output is
             "events_attended":10,
             "first_name":"Jane",
             "last_name":"Roe"
-        }]
-
+        }
+    ]
 ### From containers such as std::vector or std::list
 
     std::vector<int> vec;
