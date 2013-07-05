@@ -5,9 +5,10 @@
     using jsoncons::pretty_print;
     using boost::numeric::ublas::matrix;
 
-### Storing and serializing a boost matrix
+### Inserting a boost matrix into a json object
 
-You may want to store a custom data type such as a boost matrix in a `json` object, and then access it. You can do so with the `insert_custom_member` and `get_custom` methods, like this:
+You may want to insert a custom data type such as a boost matrix into a `json` object, and later access it
+by name. You can do so with the `insert_custom_member` and `get_custom` methods, like this:
 
     json obj(json::an_object);
 
@@ -70,3 +71,38 @@ the output becomes
             [3,4]
         ]
     }
+
+
+### Adding a boost matrix to a json array
+
+You may also want to add a custom data type to a `json` array. You can do this with the `add_custom_element' method.
+
+    json arr(json::an_array);
+    matrix<double> A(2,2);
+    A(0,0) = 1;
+    A(0,1) = 2;
+    A(1,0) = 3;
+    A(1,1) = 4;
+    matrix<double> B(2,2);
+    B(0,0) = 5;
+    B(0,1) = 6;
+    B(1,0) = 7;
+    B(1,1) = 8;
+
+    arr.add_custom_element(A);
+    arr.add_custom_element(B);
+
+    std::cout << pretty_print(arr) << std::endl;
+
+The output is
+
+    [
+        [
+            [1,2],
+            [3,4]
+        ],
+        [
+            [5,6],
+            [7,8]
+        ]
+    ]
