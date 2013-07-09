@@ -61,11 +61,11 @@ If `name` matches the name of a member in the json object, returns a reference t
 If `name` matches the name of a member in the json object, returns a reference to the json object, otherwise returns `default_val`.
 
     template <class T>
-    const T& custom_value() const
+    const T& custom_data() const
 If the value is custom, returns a reference to the custom value, otherwise throws  
 
     template <class T>
-    T& custom_value() 
+    T& custom_data() 
 If the value is custom, returns a reference to the custom value, otherwise throws  
 
 ### Assignment
@@ -86,7 +86,7 @@ If the value is custom, returns a reference to the custom value, otherwise throw
 Inserts a new member into a json object.
 
     template <class T>
-    void set_custom_value(const std::string& name, const T& value)
+    void set_custom_data(const std::string& name, const T& value)
 Inserts custom data of type `T` into a json object.
 
     void add(const json& value)
@@ -94,7 +94,7 @@ Inserts custom data of type `T` into a json object.
     void add(json&& value)
 
     template <class T>
-    void add_custom_value(const T& value)
+    void add_custom_data(const T& value)
 Adds a custom value of type `T` into a json array
 
 ### Serialization
