@@ -19,7 +19,7 @@ A random access iterator to `json`
 A random access iterator to `const json`
 
     proxy
-A [proxy](proxy) object wraps a pair of references to a json object and a member name, returned by `operator[](const std::string& name)`.
+A [[proxy]] object wraps a pair of references to a json object and a member name, returned by `operator[](const std::string& name)`.
 
 ### Member constants
 
@@ -152,7 +152,7 @@ Returns a reference to the value at position i in a json object or array.
 
     proxy operator[](const std::string& name)
     const proxy operator[](const std::string& name) const
-If `name` matches the name of a member in the json object, returns a [proxy](proxy) object to its mapped value.
+If `name` matches the name of a member in the json object, returns a [[proxy]] object to its mapped value.
 
     json& at(size_t i)
     const json& at(size_t i) const
@@ -216,17 +216,17 @@ Adds a new element at the end of a json array. The content of `val` is copied (o
 Inserts json value into string.
 
     std::string to_string(const output_format& format) const
-Inserts json value into string using specified [output_format](output_format).
+Inserts json value into string using specified [[output_format]].
 
     std::ostream& to_stream(std::ostream& os) const
 Inserts json value into stream with default output format.
 
     std::ostream& to_stream(std::ostream<Char> os, const output_format& format) const
-Inserts json value into stream using specified [output_format](output_format).
+Inserts json value into stream using specified [[output_format]].
 
     template <class Serializer>
     void serialize(Serializer& serializer) const;
-Reports JSON related events for JSON objects, arrays, object members and array elements to a `serializer`, such as a [json_serializer](json_serializer).
+Reports JSON related events for JSON objects, arrays, object members and array elements to a `serializer`, such as a [[json_serializer]].
 
 ### Non-member functions
 
