@@ -184,12 +184,12 @@ If value is long long, returns value, if value is unsigned long long or double, 
 If value is string, returns value, otherwise returns result of `to_string`.
 
     template <class T>
-    const T& get_custom() const
-Returns a const reference to the custom data belonging to this value 
+    const T& custom_value() const
+If the value is custom, returns a reference to the custom value, otherwise throws  
 
     template <class T>
-    T& get_custom() 
-Returns a reference to the custom data belonging to this value
+    T& custom_value() 
+If the value is custom, returns a reference to the custom value, otherwise throws  
 
 ### Modifiers
 
