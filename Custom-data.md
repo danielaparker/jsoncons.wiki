@@ -8,7 +8,7 @@
 ### Inserting a boost matrix into a json object
 
 You may want to insert a custom data type such as a boost matrix into a `json` object, and later access it
-by name. You can do so with the `set_custom_value` and `custom_value` methods, like this:
+by name. You can do so with the `set_custom_data` and `custom_data` methods, like this:
 
     json obj(json::an_object);
 
@@ -18,9 +18,9 @@ by name. You can do so with the `set_custom_value` and `custom_value` methods, l
     A(1,0) = 3;
     A(1,1) = 4;
 
-    obj.set_custom_value("mydata",A);
+    obj.set_custom_data("mydata",A);
 
-    matrix<double>& B = obj["mydata"].custom_value<matrix<double>>();
+    matrix<double>& B = obj["mydata"].custom_data<matrix<double>>();
     B(0,0) = 5;
 
 Note that `B` is a reference to the matrix data in the `json` object, and changes to `B` will be reflected in the `json` object (but not in `A`.)
@@ -79,7 +79,7 @@ the output becomes
 
 ### Adding a boost matrix to a json array
 
-You may also want to add a custom data type to a `json` array. You can do this with the `add_custom_value' method.
+You may also want to add a custom data type to a `json` array. You can do this with the `add_custom_data' method.
 
     json arr(json::an_array);
     matrix<double> A(2,2);
@@ -93,8 +93,8 @@ You may also want to add a custom data type to a `json` array. You can do this w
     B(1,0) = 7;
     B(1,1) = 8;
 
-    arr.add_custom_value(A);
-    arr.add_custom_value(B);
+    arr.add_custom_data(A);
+    arr.add_custom_data(B);
 
     std::cout << pretty_print(arr) << std::endl;
 
