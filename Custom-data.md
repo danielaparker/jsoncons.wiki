@@ -33,12 +33,15 @@ the output is
 
     {"mydata":null}
 
-You can, however, add a specialization to the free standing function `serialize` in the `jsoncons` namespace, like this:
+You can, however, add a specialization to the template class `custom_serialization` in the `jsoncons` namespace, like this:
 
-    namespace jsoncons
+    namespace jsoncons {
+
+    template<>
+    struct custom_serialization<char, matrix<double>>
     {
-        void serialize(json_out_stream& os, 
-                       const matrix<double>& A)
+        static void serialize(json_out_stream& os,
+                              const matrix<double>& A)
         {
             os.begin_array();
             for (size_t i = 0; i < A.size1(); ++i)
@@ -46,12 +49,14 @@ You can, however, add a specialization to the free standing function `serialize`
                 os.begin_array();
                 for (size_t j = 0; j < A.size2(); ++j)
                 {
-                    os.value(A(i,j));
+                    os.value(A(i, j));
                 }
                 os.end_array();
             }
             os.end_array();
         }
+    };
+
     }
 
 Now when you write the json object to the stream, the output is
@@ -71,7 +76,6 @@ the output becomes
             [3,4]
         ]
     }
-
 
 ### Adding a boost matrix to a json array
 
