@@ -61,12 +61,12 @@ If `name` matches the name of a member in the json object, returns a reference t
 If `name` matches the name of a member in the json object, returns a reference to the json object, otherwise returns `default_val`.
 
     template <class T>
-    const T& get_custom() const
-Returns a const reference to the custom data associated with `name` bound to proxy
+    const T& custom_value() const
+If the value is custom, returns a reference to the custom value, otherwise throws  
 
     template <class T>
-    T& get_custom() 
-Returns a reference to the custom data associated with `name` bound to proxy
+    T& custom_value() 
+If the value is custom, returns a reference to the custom value, otherwise throws  
 
 ### Assignment
 
@@ -81,21 +81,21 @@ Returns a reference to the custom data associated with `name` bound to proxy
     void clear()
     Remove all elements from an array or object value, otherwise do nothing
 
-    void set_member(const std::string& k, const json& val)
-    void set_member(std::string&& k, json&& val)
+    void set(const std::string& k, const json& val)
+    void set(std::string&& k, json&& val)
 Inserts a new member into a json object.
 
     template <class T>
-    void set_custom(const std::string& name, const T& value)
+    void set_custom_value(const std::string& name, const T& value)
 Inserts custom data of type `T` into a json object.
 
-    void add_element(const json& value)
+    void add(const json& value)
 
-    void add_element(json&& value)
+    void add(json&& value)
 
     template <class T>
-    void add_custom(const T& value)
-Adds custom data of type `T` into a json array
+    void add_custom_value(const T& value)
+Adds a custom value of type `T` into a json array
 
 ### Serialization
 
