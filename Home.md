@@ -20,7 +20,7 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 
 ### Tutorial
 
-[[basics]]
+[Basics](Basics)
 
 [[Custom data]]
 
