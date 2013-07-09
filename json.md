@@ -184,11 +184,11 @@ If value is long long, returns value, if value is unsigned long long or double, 
 If value is string, returns value, otherwise returns result of `to_string`.
 
     template <class T>
-    const T& custom_value() const
+    const T& custom_data() const
 If the value is custom, returns a reference to the custom value, otherwise throws  
 
     template <class T>
-    T& custom_value() 
+    T& custom_data() 
 If the value is custom, returns a reference to the custom value, otherwise throws  
 
 ### Modifiers
@@ -201,14 +201,14 @@ Remove all elements from an array or object value, otherwise do nothing
 Inserts a new member into a json object.
 
     template <class T>
-    void set_custom_value(const std::string& name, const T& value)
+    void set_custom_data(const std::string& name, const T& value)
 
     void add(const json& val)
     void add(json&& val)
 Adds a new element at the end of a json array. The content of `val` is copied (or moved) to the new element.
 
     template <class T>
-    void add_custom_value(const T& value)
+    void add_custom_data(const T& value)
 
 ### Serialization
 
