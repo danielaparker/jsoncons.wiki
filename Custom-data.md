@@ -33,12 +33,20 @@ the output is
 
     {"mydata":null}
 
-You can, however, add a function template specialization of `serialize` in the `jsoncons` namespace, like this:
+You can, however, implement a function template specialization of `serialize` in the `jsoncons` namespace, 
+in a header file, like this:
+
+    #ifndef MY_CUSTOM_DATA_HPP
+    #define MY_CUSTOM_DATA_HPP
+
+    #include "jsoncons/json.hpp"
+    #include <boost/numeric/ublas/matrix.hpp>
 
     namespace jsoncons {
 
-    template<> inline
-    void serialize(json_out_stream& os, const matrix<double>& A)
+    template<> 
+    inline void serialize(json_out_stream& os, 
+                          const boost::numeric::ublas::matrix<double>& A)
     {
         os.begin_array();
         for (size_t i = 0; i < A.size1(); ++i)
@@ -54,6 +62,11 @@ You can, however, add a function template specialization of `serialize` in the `
     }
 
     }
+
+    #endif
+
+You'll need to include this header file in any file that inserts a boost matrix 
+into a `json` value.
 
 Now when you write the json object to the stream, the output is
 
