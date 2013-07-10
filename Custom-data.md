@@ -25,6 +25,8 @@ by name. You can do so with the `set_custom_data` and `custom_data` methods, lik
 
 Note that `B` is a reference to the matrix data in the `json` object, and changes to `B` will be reflected in the `json` object (but not in `A`.)
 
+### Serializing custom data
+
 By default, if you write the json object to a stream
 
     std::cout << obj << std::endl;
