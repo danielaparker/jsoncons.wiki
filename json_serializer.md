@@ -88,6 +88,8 @@ Receive notification of `null`
             os.end_array();
         }
         os.end_array();
+
+        return 0;
     }
 
 The output is
