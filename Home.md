@@ -91,7 +91,7 @@ The output is
         else
         {
             json val;
-            handler.swap_root(val);
+            handler.root().swap(val);
             std::cout << val << std::endl;
         }
     }
