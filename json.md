@@ -238,7 +238,7 @@ Inserts json value into stream.
 
 ### Examples
 
-### Example 1. Accessors and defaults
+### Accessors and defaults
 
     json obj(json::an_object);
 
