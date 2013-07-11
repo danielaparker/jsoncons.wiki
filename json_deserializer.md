@@ -51,4 +51,5 @@ Receive notification of a null value
 
 ### Accessors
 
-    void swap_root(json& val)
+    json& root()
+Returns a reference to the root of the json value read from the stream
