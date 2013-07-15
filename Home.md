@@ -80,15 +80,10 @@ The output is
     jsoncons::json_deserializer handler;
     json_reader reader(is,handler);
 
-    bool done = false;
-    while (!done)
+    while (!reader.eof())
     {
         reader.read();
-        if (reader.eof())
-        {
-            done = true;
-        }
-        else
+        if (!reader.eof())
         {
             json val;
             handler.root().swap(val);
@@ -99,7 +94,6 @@ The output is
 The output is
 
     {"a":1,"b":2,"c":3}{"a":4,"b":5,"c":6}
-
     {"a":1,"b":2,"c":3}
     {"a":4,"b":5,"c":6}
 
