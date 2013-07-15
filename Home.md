@@ -20,21 +20,21 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 
 ### Tutorial
 
-[Basics](Basics)
+[[Basics]]
 
-[Custom data](Custom data)
+[[Custom data]]
 
 ### Classes
 
-[json](json)
+[[json]]
 
-[json_serializer](json_serializer)
+[[json_serializer]]
 
-[output_format](output_format)
+[[output_format]]
 
-[json_reader](json_reader)
+[[json_reader]]
 
-[json_deserializer](json_deserializer)
+[[json_deserializer]]
 
 ## Examples
 
