@@ -8,11 +8,16 @@
 
 ### Member functions
 
-    virtual void warning(const json_parse_exception& e) throw (json_parse_exception)
+    virtual void warning(const std::string& message,
+                         const parsing_context& context) throw (json_parse_exception)
 Does nothing
 
-    virtual void content_error(const json_parse_exception& e) throw (json_parse_exception)
-Throws a json_parse_exception
+    virtual void content_error(const std::string& message,
+                               const parsing_context& context) throw (json_parse_exception)
+Throws a [[json_parse_exception]] with the message and the line 
+number and column number from the [[parsing_context]]
     
-    virtual void fatal_error(const json_parse_exception& e) throw (json_parse_exception)
-Throws a json_parse_exception
+    virtual void fatal_error(const std::string& message,
+                             const parsing_context& context) throw (json_parse_exception)
+Throws a [[json_parse_exception]] with the message and the line 
+number and column number from the [[parsing_context]]
