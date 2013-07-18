@@ -8,8 +8,9 @@ This information may be used for error reporting.
 ### Member functions
 
     virtual unsigned long line_number() const = 0
-Returns the line number. Line numbers start at 1.
+Returns the line number to the end of the text being parsed.
+Line numbers start at 1.
 
     virtual unsigned long column_number() const = 0
-Returns the column number. Column numbers start at 1.
-
+Returns the column number to the end of the text being parsed.
+Column numbers start at 1.
