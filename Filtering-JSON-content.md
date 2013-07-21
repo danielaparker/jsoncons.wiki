@@ -146,7 +146,6 @@ and an address book file with the required change
             },
             {
                 "first-name":"John",
-                "last-name":"Doe",
                 "email":"john.doe@example.com"
             }
         ]
