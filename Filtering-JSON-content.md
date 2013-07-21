@@ -17,7 +17,7 @@ Suppose you have a JSON address book that looks like this
 
 Now suppose you want to break the name into a first name and last name, and report a warning when name does not contain a space or tab separator.
 
-You can achieve this by writing a custom [[json_in_stream]]
+You can achieve this by writing a custom [[json_in_stream]] class
 
     class my_json_filter : public json_in_stream
     {
@@ -79,6 +79,10 @@ You can achieve this by writing a custom [[json_in_stream]]
                     std::string last = value.substr(start_last);
                     serializer_.value(last);
                 }
+                else 
+                {
+                    std::cerr << "Incomplete name \"" << value << "\" at line " << context.line_number() << " and column " << context.column_number() << std::endl;
+                }
             }
             else
             {
@@ -128,7 +132,6 @@ In your code you will pass `my_json_filter` to the constructor of [[json_reader]
 
 The output is
 
-
     {
         "address-book":
         [
@@ -148,3 +151,4 @@ The output is
 `address-book-new.json`
 
     Incomplete name "John" at line 9 and column 27
+
