@@ -15,9 +15,9 @@ Does nothing
     virtual void content_error(const std::string& message,
                                const parsing_context& context) throw (json_parse_exception)
 Throws a [[json_parse_exception]] with the message and the line 
-number and column number from the [[parsing_context]]
+number and column number from the [[parsing_context]] parameter.
     
     virtual void fatal_error(const std::string& message,
                              const parsing_context& context) throw (json_parse_exception)
 Throws a [[json_parse_exception]] with the message and the line 
-number and column number from the [[parsing_context]]
+number and column number from the [[parsing_context]] parameter.
