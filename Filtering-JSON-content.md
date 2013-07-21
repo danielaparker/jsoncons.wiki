@@ -15,9 +15,9 @@ Suppose you have a JSON address book that looks like this
     }
 `address-book.json`
 
-Now suppose you want to break the name into a first name and last name, and report a warning when name does not contain a space or tab separator.
+Now suppose you want to break the name into a first name and last name, and report a warning when `name` does not contain a space or tab separator. Pretend that the file `address-book.json` is too large to hold in memory.
 
-You can achieve this by writing a custom [[json_in_stream]] class
+You can achieve the desired result by writing a custom [[json_in_stream]] class
 
     class my_json_filter : public json_in_stream
     {
@@ -130,7 +130,11 @@ In your code you will pass `my_json_filter` to the constructor of [[json_reader]
     json_reader reader(is,filter);
     reader.read();
 
-The output is
+The output is a warning written to the console
+
+    Incomplete name "John" at line 9 and column 27
+
+and an address book file with the required change
 
     {
         "address-book":
@@ -149,6 +153,3 @@ The output is
     }
 
 `address-book-new.json`
-
-    Incomplete name "John" at line 9 and column 27
-
