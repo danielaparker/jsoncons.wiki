@@ -8,33 +8,14 @@ Suppose you have a JSON address book that looks like this
                 "email":"jane.roe@example.com"
             },
             {
-                 "name":"John Doe",
+                 "name":"John",
                  "email" : "john.doe@example.com"
              }
         ]
     }
-
 `address-book.json`
 
-Now suppose you want to break the name into a first name and last name, producing an address book like this:
-
-    {
-        "address-book":
-        [
-            {
-                "first-name":"Jane",
-                "last-name":"Roe",
-                "email":"jane.roe@example.com"
-            },
-            {
-                "first-name":"John",
-                "last-name":"Doe",
-                "email":"john.doe@example.com"
-            }
-        ]
-    }
-
-`address-book-new.json`
+Now suppose you want to break the name into a first name and last name, and report a warning when name does not contain a space or tab separator.
 
 You can achieve this by writing a custom [[json_in_stream]]
 
@@ -144,3 +125,26 @@ In your code you will pass `my_json_filter` to the constructor of [[json_reader]
     my_json_filter filter(os);
     json_reader reader(is,filter);
     reader.read();
+
+The output is
+
+
+    {
+        "address-book":
+        [
+            {
+                "first-name":"Jane",
+                "last-name":"Roe",
+                "email":"jane.roe@example.com"
+            },
+            {
+                "first-name":"John",
+                "last-name":"Doe",
+                "email":"john.doe@example.com"
+            }
+        ]
+    }
+
+`address-book-new.json`
+
+    Incomplete name "John" at line 9 and column 27
