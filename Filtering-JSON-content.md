@@ -130,7 +130,7 @@ In your code you will pass `my_json_filter` to the constructor of [[json_reader]
     json_reader reader(is,filter);
     reader.read();
 
-The output is a warning written to the console
+The output is a warning message written to the console
 
     Incomplete name "John" at line 9 and column 27
 
