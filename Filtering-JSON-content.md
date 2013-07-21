@@ -1,4 +1,4 @@
-### Input
+### Input file
 
     {
         "address-book" : 
@@ -123,7 +123,7 @@
     json_reader reader(is,filter);
     reader.read();
 
-### Output
+### Output file
     {
         "address-book":
         [
