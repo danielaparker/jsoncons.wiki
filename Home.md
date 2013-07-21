@@ -24,6 +24,8 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 
 [[Custom data]]
 
+[[Filtering JSON content]]
+
 ### Classes
 
 [[json]]
