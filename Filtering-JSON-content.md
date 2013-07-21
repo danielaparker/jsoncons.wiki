@@ -1,0 +1,143 @@
+### Input
+
+    {
+        "address-book" : 
+        [
+            {
+                "name":"Jane Roe",
+                "email":"jane.roe@example.com"
+            },
+            {
+                 "name":"John Doe",
+                 "email" : "john.doe@example.com"
+             }
+        ]
+    }
+
+### Filter
+
+'address-book.json'
+
+    class my_json_filter : public json_in_stream
+    {
+    public:
+        my_json_filter(std::ostream& os)
+            : serializer_(os, output_format(true))
+        {
+        }
+
+        virtual void begin_json() 
+        {
+        }
+
+        virtual void end_json() 
+        {
+        }
+
+        virtual void begin_object(const parsing_context& context)
+        {
+            serializer_.begin_object();
+        }
+
+        virtual void end_object(const parsing_context& context) 
+        {
+            serializer_.end_object();
+        }
+
+        virtual void begin_array(const parsing_context& context) 
+        {
+            serializer_.begin_array();
+        }
+
+        virtual void end_array(const parsing_context& context) 
+        {
+            serializer_.end_array();
+        }
+
+        virtual void name(const std::string& name, const parsing_context& context) 
+        {
+            name_ = name;
+            if (name != "name")
+            {
+                serializer_.name(name);
+            }
+        }
+
+        virtual void value(const std::string& value, const parsing_context& context) 
+        {
+            if (name_ == "name")
+            {
+                size_t end_first = value.find_first_of(" \t");
+                size_t start_last = value.find_first_not_of(" \t",end_first);
+                serializer_.name("first-name");
+                std::string first = value.substr(0,end_first);
+                serializer_.value(first);
+                if (start_last != std::string::npos)
+                {
+                    serializer_.name("last-name");
+                    std::string last = value.substr(start_last);
+                    serializer_.value(last);
+                }
+            }
+            else
+            {
+                serializer_.value(value);
+            }
+        }
+
+        virtual void value(double value, const parsing_context& context) 
+        {
+            serializer_.value(value);
+        }
+
+        virtual void value(long long value, const parsing_context& context) 
+        {
+            serializer_.value(value);
+        }
+
+        virtual void value(unsigned long long value, const parsing_context& context) 
+        {
+            serializer_.value(value);
+        }
+
+        virtual void value(bool value, const parsing_context& context) 
+        {
+            serializer_.value(value);
+        }
+
+        virtual void null_value(const parsing_context& context)
+        {
+            serializer_.null_value();
+        }
+    private:
+        json_serializer serializer_;
+        std::string name_;
+    };
+
+    std::string in_file = "address-book.json";
+    std::string out_file = "address-book-new.json";
+    std::ifstream is(in_file,std::ofstream::binary);
+    std::ofstream os(out_file);
+
+    my_json_filter filter(os);
+    json_reader reader(is,filter);
+    reader.read();
+
+### Output
+    {
+        "address-book":
+        [
+            {
+                "first-name":"Jane",
+                "last-name":"Roe",
+                "email":"jane.roe@example.com"
+            },
+            {
+                "first-name":"John",
+                "last-name":"Doe",
+                "email":"john.doe@example.com"
+            }
+        ]
+    }
+
+`address-book-new.json'
