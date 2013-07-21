@@ -14,9 +14,9 @@
         ]
     }
 
-### Filter
-
 'address-book.json'
+
+### Implementing a filter
 
     class my_json_filter : public json_in_stream
     {
