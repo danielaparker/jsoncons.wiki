@@ -1,4 +1,4 @@
-### Input file
+Suppose you have a JSON address book that looks like this
 
     {
         "address-book" : 
@@ -16,7 +16,27 @@
 
 `address-book.json`
 
-### Implementing a filter
+Now suppose you want to break the name into a first name and last name, producing an address book like this:
+
+    {
+        "address-book":
+        [
+            {
+                "first-name":"Jane",
+                "last-name":"Roe",
+                "email":"jane.roe@example.com"
+            },
+            {
+                "first-name":"John",
+                "last-name":"Doe",
+                "email":"john.doe@example.com"
+            }
+        ]
+    }
+
+`address-book-new.json`
+
+You can achieve this by writing a custom [[json_in_stream]]
 
     class my_json_filter : public json_in_stream
     {
@@ -114,6 +134,8 @@
         std::string name_;
     };
 
+In your code you will pass `my_json_filter` to the constructor of [[json_reader]], and call read
+
     std::string in_file = "address-book.json";
     std::string out_file = "address-book-new.json";
     std::ifstream is(in_file,std::ofstream::binary);
@@ -122,22 +144,3 @@
     my_json_filter filter(os);
     json_reader reader(is,filter);
     reader.read();
-
-### Output file
-    {
-        "address-book":
-        [
-            {
-                "first-name":"Jane",
-                "last-name":"Roe",
-                "email":"jane.roe@example.com"
-            },
-            {
-                "first-name":"John",
-                "last-name":"Doe",
-                "email":"john.doe@example.com"
-            }
-        ]
-    }
-
-`address-book-new.json`
