@@ -19,6 +19,15 @@ Now suppose you want to break the name into a first name and last name, and repo
 
 You can achieve the desired result by writing a custom [[json_in_stream]] class
 
+    #include "jsoncons/json_serializer.hpp"
+    #include "jsoncons/json_reader.hpp"
+
+    using jsoncons::parsing_context;
+    using jsoncons::json_serializer;
+    using jsoncons::output_format;
+    using jsoncons::json_reader;
+    using jsoncons::json_in_stream;
+
     class my_json_filter : public json_in_stream
     {
     public:
