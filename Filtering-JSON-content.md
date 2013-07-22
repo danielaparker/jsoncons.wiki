@@ -81,7 +81,9 @@ You can achieve the desired result by writing a custom [[json_in_stream]] class
                 }
                 else 
                 {
-                    std::cerr << "Incomplete name \"" << value << "\" at line " << context.line_number() << " and column " << context.column_number() << std::endl;
+                    std::cerr << "Incomplete name \"" << value 
+                              << "\" at line " << context.line_number() 
+                              << " and column " << context.column_number() << std::endl;
                 }
             }
             else
