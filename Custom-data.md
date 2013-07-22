@@ -7,8 +7,9 @@
 
 ### Inserting a boost matrix into a json object
 
-You may want to insert a custom data type such as a boost matrix into a `json` object, and later access it
-by name. You can do so with the `set_custom_data` and `custom_data` methods, like this:
+You may want to insert a custom data type such as a boost matrix into a `json` object, 
+and later access it by name. You can do so with the `set_custom_data` and `custom_data` 
+methods, like this:
 
     json obj(json::an_object);
 
@@ -23,11 +24,12 @@ by name. You can do so with the `set_custom_data` and `custom_data` methods, lik
     matrix<double>& B = obj["mydata"].custom_data<matrix<double>>();
     B(0,0) = 5;
 
-Note that `B` is a reference to the matrix data in the `json` object, and changes to `B` will be reflected in the `json` object (but not in `A`.)
+Note that `B` is a reference to the matrix data in the `json` object, and changes to `B` 
+will be reflected in the `json` object (but not in `A`.)
 
 ### Serializing the custom data
-
-By default, if you write the json object to a stream
+ 
+By default, if you write the json object containing your boost matrix to a stream
 
     std::cout << obj << std::endl;
 
@@ -35,8 +37,8 @@ the output is
 
     {"mydata":null}
 
-You can, however, implement a function template specialization of `serialize` in the `jsoncons` namespace, 
-in a header file, like this:
+You can, however, implement a function template specialization of `serialize` in 
+the `jsoncons` namespace, in a header file, like this:
 
     #ifndef MY_CUSTOM_DATA_HPP
     #define MY_CUSTOM_DATA_HPP
@@ -47,7 +49,7 @@ in a header file, like this:
     namespace jsoncons {
 
     template<> 
-    inline void serialize(json_out_stream& os, 
+    inline void serialize(json_writer& os, 
                           const boost::numeric::ublas::matrix<double>& A)
     {
         os.begin_array();
@@ -67,8 +69,7 @@ in a header file, like this:
 
     #endif
 
-You'll need to include this header file in any file that inserts a boost matrix 
-into a `json` value.
+You'll need to include this header file in every file that inserts a boost matrix into a `json` value.
 
 Now when you write the json object to the stream, the output is
 
@@ -90,7 +91,8 @@ the output becomes
 
 ### Adding a boost matrix to a json array
 
-You may also want to add a custom data type to a `json` array. You can do this with the `add_custom_data' method.
+You may also want to add a custom data type to a `json` array. You can do this with 
+the `add_custom_data' method.
 
     json arr(json::an_array);
     matrix<double> A(2,2);
