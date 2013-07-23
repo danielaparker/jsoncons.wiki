@@ -16,7 +16,7 @@ will then report all warnings and errors through this interface.
     virtual void warning(const std::string& error_code,
                          const std::string& message,
                          const parsing_context& context) throw (json_parse_exception) = 0
-Receive notification of a warning. A [[JSON parsing error code]] indicates the type of error. Contextual information including
+Receive notification of a warning. A [JSON parsing error code](JSON parsing error codes) indicates the type of error. Contextual information including
 line and column information is provided in the [[parsing_context]] parameter.
 
     virtual void content_error(const std::string& error_code,
