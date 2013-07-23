@@ -1,5 +1,3 @@
-###JSON parser error codes
-
 `JPE001` Informational
 
 `JPE101` Unexpected end of file
