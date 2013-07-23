@@ -14,3 +14,6 @@ Line numbers start at 1.
     virtual unsigned long column_number() const = 0
 Returns the column number to the end of the text being parsed.
 Column numbers start at 1.
+
+    virtual const std::string& buffer() const = 0;
+Returns a reference to a string buffer of text 
