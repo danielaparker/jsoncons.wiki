@@ -1,6 +1,7 @@
 ###JSON parser error codes
 
 `JPE001` Informational
+
 `JPE101` Unexpected end of file
 `JPE102` Unexpected value separator
 `JPE103` Unexpected end of object
