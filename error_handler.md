@@ -13,17 +13,20 @@ will then report all warnings and errors through this interface.
 
 ### Member functions
 
-    virtual void warning(const std::string& message,
+    virtual void warning(const std::string& error_code,
+                         const std::string& message,
                          const parsing_context& context) throw (json_parse_exception) = 0
 Receive notification of a warning. Contextual information including
 line and column information is provided in the [[parsing_context]] parameter.
 
-    virtual void content_error(const std::string& message,
+    virtual void content_error(const std::string& error_code,
+                               const std::string& message,
                                const parsing_context& context) throw (json_parse_exception) = 0
 Receive notification of a content error, possibly recoverable. Contextual information including
 line and column information is provided in the [[parsing_context]] parameter. 
     
-    virtual void fatal_error(const std::string& message,
+    virtual void fatal_error(const std::string& error_code,
+                             const std::string& message,
                              const parsing_context& context) throw (json_parse_exception) = 0
 Receive notification of a well-formedness error, never recoverable. Contextual information including
 line and column information is provided in the [[parsing_context]] parameter. 
