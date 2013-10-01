@@ -79,7 +79,7 @@ If the value is custom, returns a reference to the custom value, otherwise throw
 ### Modifiers
 
     void clear()
-    Remove all elements from an array or object value, otherwise do nothing
+Remove all elements from an array or object value, otherwise do nothing
 
     void remove_range(size_t from_index, size_t to_index)
 Removes all elements from an array value whose index is between from_index, inclusive, and to_index, exclusive.
