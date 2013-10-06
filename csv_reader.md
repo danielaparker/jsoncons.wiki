@@ -9,7 +9,7 @@
                const json& params)
 Constructs a `csv_reader` that is associated with an input stream
 `is` of JSON text, a [[json_listener]] handler that receives
-notification of JSON events, and a [[default_error_handler]]
+notification of JSON events, [[csv formatting parameters]], and a [[default_error_handler]]
 
     csv_reader(std::istream& is,
                json_listener& handler,
@@ -17,7 +17,8 @@ notification of JSON events, and a [[default_error_handler]]
                const json& params)
 Constructs a `csv_reader` that is associated with an input stream
 `is` of JSON text, a [[json_listener]] handler that receives
-notification of JSON events, and the specified [[error_handler]].
+notification of JSON events, the specified [[error_handler]],
+, and [[csv formatting parameters]].
 
 ### Member functions
 
