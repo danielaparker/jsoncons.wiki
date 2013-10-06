@@ -1,7 +1,4 @@
------------------- ------
-Parameter         | Default
------------------- ------
-assume_header     | true
-field_delimiter   | ,
-quote_char        | "
-quote_escape_char | "
+First Header  | Second Header
+  ------------- | -------------
+  Content Cell  | Content Cell
+  Content Cell  | Content Cell
