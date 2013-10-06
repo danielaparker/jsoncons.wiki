@@ -35,13 +35,15 @@ Reports JSON related events for JSON objects, arrays, object members and array e
 
 ### Reading a comma delimted file into an array of json values
 
-#### Input file 
+#### Comma delimited input file 
 
     country_code,name
     ABW,ARUBA
     ATF,"FRENCH SOUTHERN TERRITORIES, D.R. OF"
     VUT,VANUATU
     WLF,WALLIS & FUTUNA ISLANDS
+
+#### Reading the comma delimited file with csv_reader
 
     std::string in_file = "countries.csv";
     std::ifstream is(in_file);
@@ -50,13 +52,13 @@ Reports JSON related events for JSON objects, arrays, object members and array e
     json params(json::an_object);
     params["field_separator"] = ",";
 
-    csv_reader reader(params,is,handler);
+    csv_reader reader(is,handler,params);
     reader.read();
     json countries = std::move(handler.root());
 
     std::cout << countries << std::endl;
 
-The output is
+#### Output 
 
     [
         ["country_code","name"],
@@ -68,13 +70,15 @@ The output is
 
 ### Reading a tab delimted file into an array of json objects
 
-The input file is
+#### Tab delimited input file
 
     employee-no	employee-name	dept	salary
     00000001	Smith, Matthew	sales	150,000.00
     00000002	Brown, Sarah	sales	89,000.00
     00000003	Oberc, Scott	finance	110,000.00
     00000004	Scott, Colette	sales	75,000.00
+
+#### Reading the tab delimited file with csv_reader
 
     std::string in_file = "employees.txt";
     std::ifstream is(in_file);
@@ -84,13 +88,13 @@ The input file is
     params["field_separator"] = "\t";
     params["assume_header"] = true;
 
-    csv_reader reader(params,is,handler);
+    csv_reader reader(is,handler,params);
     reader.read();
     json employees = std::move(handler.root());
 
     std::cout << employees << std::endl;
 
-The output is
+#### Output
 
     [
         {
