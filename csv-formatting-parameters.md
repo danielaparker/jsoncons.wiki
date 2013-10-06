@@ -4,4 +4,4 @@ Parameter          | Description        | Default
 assume_header      | Assume first row in file is header | false         
 field_delimiter    | Field delimiter              | ,             
 quote_char         | Quote character              | "             
-quote_escape_char  | Character to escape quote character (defaults to double quoted sequence)| "             
+quote_escape_char  | Character to escape quote character (by default the quote character is doubled)| "             
