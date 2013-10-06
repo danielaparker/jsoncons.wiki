@@ -1,4 +1,4 @@
-The `csv_reader` class is an instantiation of the `basic_csv_reader` class template that uses char as the character type. It supports reading [CSV files](http://tools.ietf.org/html/rfc4180) into json values.
+The `csv_reader` class is an instantiation of the `basic_csv_reader` class template that uses char as the character type. It reads a [CSV file](http://tools.ietf.org/html/rfc4180) and produces JSON parse events.
 
 ### Header
 
