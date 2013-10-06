@@ -1,7 +1,7 @@
 
-Parameter     | Default
-------------- | -------------
-assume_header  | true
-field_delimiter  | ,
-quote_char  | "
-quote_escape_char  | "
+Parameter          | Description        | Default       
+-------------      | -------------  | ------------- 
+assume_header      | Assume first row in file is header | false         
+field_delimiter    | Field delimiter              | ,             
+quote_char         | Quote character              | "             
+quote_escape_char  | Character to escape quote character | "             
