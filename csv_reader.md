@@ -60,6 +60,10 @@ Reports JSON related events for JSON objects, arrays, object members and array e
     VUT,VANUATU
     WLF,WALLIS & FUTUNA ISLANDS
 
+Note 
+
+- The third row has a field value that contains an embedded comma so this value needs to be quoted.
+
 #### Reading the comma delimited file with csv_reader
 
     std::string in_file = "countries.csv";
@@ -93,6 +97,11 @@ Reports JSON related events for JSON objects, arrays, object members and array e
     00000003	Oberc, Scott	finance	110,000.00	
     00000004	Scott, Colette	sales	75,000.00	"""Exemplary"" employee
     Dependable, trustworthy"
+
+Note 
+
+- The first row is a header line, which will be used to associate data values with names
+- The fifth row has a field value that contains embedded quotes and a new line character, so this value must be quoted and the embedded quotes escaped.
 
 #### Reading the tab delimited file with csv_reader
 
