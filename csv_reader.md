@@ -66,10 +66,8 @@ Reports JSON related events for JSON objects, arrays, object members and array e
     std::ifstream is(in_file);
 
     json_deserializer handler;
-    json params(json::an_object);
-    params["field_delimiter"] = ",";
 
-    csv_reader reader(is,handler,params);
+    csv_reader reader(is,handler);
     reader.read();
     json countries = std::move(handler.root());
 
@@ -89,11 +87,12 @@ Reports JSON related events for JSON objects, arrays, object members and array e
 
 #### Tab delimited input file
 
-    employee-no	employee-name	dept	salary
-    00000001	Smith, Matthew	sales	150,000.00
-    00000002	Brown, Sarah	sales	89,000.00
-    00000003	Oberc, Scott	finance	110,000.00
-    00000004	Scott, Colette	sales	75,000.00
+    employee-no	employee-name	dept	salary	note
+    00000001	Smith, Matthew	sales	150,000.00	
+    00000002	Brown, Sarah	sales	89,000.00	
+    00000003	Oberc, Scott	finance	110,000.00	
+    00000004	Scott, Colette	sales	75,000.00	"""Exemplary"" employee
+    Dependable, trustworthy"
 
 #### Reading the tab delimited file with csv_reader
 
@@ -103,7 +102,7 @@ Reports JSON related events for JSON objects, arrays, object members and array e
     json_deserializer handler;
     json params(json::an_object);
     params["field_delimiter"] = "\t";
-    params["assume_header"] = true;
+    params["has_header"] = true;
 
     csv_reader reader(is,handler,params);
     reader.read();
@@ -113,29 +112,33 @@ Reports JSON related events for JSON objects, arrays, object members and array e
 
 #### Output
 
-    [
-        {
-            "dept":"sales",
-            "employee-name":"Smith, Matthew",
-            "employee-no":"00000001",
-            "salary":"150,000.00"
-        },
-        {
-            "dept":"sales",
-            "employee-name":"Brown, Sarah",
-            "employee-no":"00000002",
-            "salary":"89,000.00"
-        },
-        {
-            "dept":"finance",
-            "employee-name":"Oberc, Scott",
-            "employee-no":"00000003",
-            "salary":"110,000.00"
-        },
-        {
-            "dept":"sales",
-            "employee-name":"Scott, Colette",
-            "employee-no":"00000004",
-            "salary":"75,000.00"
-        }
-    ]
+[
+    {
+        "dept":"sales",
+        "employee-name":"Smith, Matthew",
+        "employee-no":"00000001",
+        "note":"",
+        "salary":"150,000.00"
+    },
+    {
+        "dept":"sales",
+        "employee-name":"Brown, Sarah",
+        "employee-no":"00000002",
+        "note":"",
+        "salary":"89,000.00"
+    },
+    {
+        "dept":"finance",
+        "employee-name":"Oberc, Scott",
+        "employee-no":"00000003",
+        "note":"",
+        "salary":"110,000.00"
+    },
+    {
+        "dept":"sales",
+        "employee-name":"Scott, Colette",
+        "employee-no":"00000004",
+        "note":"\"Exemplary\" employee\nDependable, trustworthy",
+        "salary":"75,000.00"
+    }
+]
