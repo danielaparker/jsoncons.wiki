@@ -1,3 +1,3 @@
     assume_header
-    field_separator
+    field_delimiter
     quote_char
