@@ -51,7 +51,7 @@ Reports JSON related events for JSON objects, arrays, object members and array e
 
     json_deserializer handler;
     json params(json::an_object);
-    params["field_separator"] = ",";
+    params["field_delimiter"] = ",";
 
     csv_reader reader(is,handler,params);
     reader.read();
@@ -86,7 +86,7 @@ Reports JSON related events for JSON objects, arrays, object members and array e
 
     json_deserializer handler;
     json params(json::an_object);
-    params["field_separator"] = "\t";
+    params["field_delimiter"] = "\t";
     params["assume_header"] = true;
 
     csv_reader reader(is,handler,params);
