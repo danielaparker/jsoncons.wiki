@@ -62,7 +62,8 @@ Reports JSON related events for JSON objects, arrays, object members and array e
 
 Note 
 
-- The third row has a field value that contains an embedded comma so this value needs to be quoted.
+- The first row contains a header line, but we're going to ignore that and read the entire file as an array of arrays.
+- The third row has a field value that contains an embedded comma, so it must be quoted.
 
 #### Reading the comma delimited file with csv_reader
 
@@ -101,7 +102,7 @@ Note
 Note 
 
 - The first row is a header line, which will be used to associate data values with names
-- The fifth row has a field value that contains embedded quotes and a new line character, so this value must be quoted and the embedded quotes escaped.
+- The fifth row has a field value that contains embedded quotes and a new line character, so it must be quoted and the embedded quotes escaped.
 
 #### Reading the tab delimited file with csv_reader
 
