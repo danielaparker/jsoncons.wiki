@@ -4,20 +4,20 @@
 
 ### Constructors
 
-    csv_reader(const json& params,
-               std::istream& is,
+    csv_reader(std::istream& is,
                json_listener& handler,
-               error_handler& err_handler)
-Constructs a `csv_reader` that is associated with an input stream
-`is` of JSON text, a [[json_listener]] handler that receives
-notification of JSON events, and the specified [[error_handler]].
-
-    csv_reader(const json& params,
-               std::istream& is,
-               json_listener& handler)
+               const json& params)
 Constructs a `csv_reader` that is associated with an input stream
 `is` of JSON text, a [[json_listener]] handler that receives
 notification of JSON events, and a [[default_error_handler]]
+
+    csv_reader(std::istream& is,
+               json_listener& handler,
+               error_handler& err_handler,
+               const json& params)
+Constructs a `csv_reader` that is associated with an input stream
+`is` of JSON text, a [[json_listener]] handler that receives
+notification of JSON events, and the specified [[error_handler]].
 
 ### Member functions
 
