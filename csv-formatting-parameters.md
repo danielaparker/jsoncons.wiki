@@ -1,4 +1,6 @@
-  First Header  | Second Header
+  Parameter     | Default
   ------------- | -------------
-  Content Cell  | Content Cell
-  Content Cell  | Content Cell
+  assume_header  | true
+  field_delimiter  | ,
+  quote_char  | "
+  quote_escape_char  | "
