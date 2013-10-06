@@ -1,3 +1,5 @@
+The `csv_reader` class is an instantiation of the `basic_csv_reader` class template that uses char as the character type. It supports reading [CSV files](http://tools.ietf.org/html/rfc4180) into json values.
+
 ### Header
 
     #include "jsoncons/csv_reader.hpp"
@@ -5,20 +7,34 @@
 ### Constructors
 
     csv_reader(std::istream& is,
+               json_listener& handler)
+Constructs a `csv_reader` that is associated with an input stream
+`is` of CSV text and a [[json_listener]] handler that receives
+notification of JSON events. Uses default [[csv formatting parameters]].
+
+    csv_reader(std::istream& is,
                json_listener& handler,
                const json& params)
 Constructs a `csv_reader` that is associated with an input stream
-`is` of JSON text, a [[json_listener]] handler that receives
-notification of JSON events, [[csv formatting parameters]], and a [[default_error_handler]]
+`is` of CSV text, a [[json_listener]] handler that receives
+notification of JSON events, and [[csv formatting parameters]].
+
+    csv_reader(std::istream& is,
+               json_listener& handler,
+               error_handler& err_handler)
+Constructs a `csv_reader` that is associated with an input stream
+`is` of CSV text, a [[json_listener]] handler that receives
+notification of JSON events and the specified [[error_handler]].
+Uses default [[csv formatting parameters]].
 
     csv_reader(std::istream& is,
                json_listener& handler,
                error_handler& err_handler,
                const json& params)
 Constructs a `csv_reader` that is associated with an input stream
-`is` of JSON text, a [[json_listener]] handler that receives
+`is` of CSV text, a [[json_listener]] handler that receives
 notification of JSON events, the specified [[error_handler]],
-, and [[csv formatting parameters]].
+and [[csv formatting parameters]].
 
 ### Member functions
 
