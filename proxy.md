@@ -34,6 +34,8 @@ Returns `true` if a json string, object or array has no elements, otherwise `fal
 
     std::string as_string() const
 
+    char as_char() const
+
     bool as_bool() const
 
     double as_double() const
@@ -59,7 +61,7 @@ If `name` matches the name of a member in the json object, returns a [proxy](pro
 If `name` matches the name of a member in the json object, returns a reference to the json object, otherwise throws.
 
     json get(const std::string& name, const json& default_val) const
-If `name` matches the name of a member in the json object, returns a reference to the json object, otherwise returns `default_val`.
+If `name` matches the name of a member in the json object, returns the json object, otherwise returns `default_val`.
 
     template <class T>
     const T& custom_data() const
