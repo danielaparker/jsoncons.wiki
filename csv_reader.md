@@ -1,8 +1,10 @@
+    jsoncons_ext::csv::csv_reader
+
 The `csv_reader` class is an instantiation of the `basic_csv_reader` class template that uses char as the character type. It reads a [CSV file](http://tools.ietf.org/html/rfc4180) and produces JSON parse events.
 
 ### Header
 
-    #include "jsoncons/csv_reader.hpp"
+    #include "jsoncons_ext/csv/csv_reader.hpp"
 
 ### Constructors
 
@@ -66,6 +68,13 @@ Note
 - The third record has a field value that contains an embedded comma, so it must be quoted.
 
 #### Reading the comma delimited file with csv_reader
+
+    #include "jsoncons/json_deserializer.hpp"
+    #include "jsoncons_ext/csv/csv_reader.hpp"
+
+    using jsoncons::json_deserializer;
+    using jsoncons_ext::csv::csv_reader;
+
 
     std::string in_file = "countries.csv";
     std::ifstream is(in_file);
