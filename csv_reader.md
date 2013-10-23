@@ -69,13 +69,6 @@ Note
 
 #### Reading the comma delimited file with csv_reader
 
-    #include "jsoncons/json_deserializer.hpp"
-    #include "jsoncons_ext/csv/csv_reader.hpp"
-
-    using jsoncons::json_deserializer;
-    using jsoncons_ext::csv::csv_reader;
-
-
     std::string in_file = "countries.csv";
     std::ifstream is(in_file);
 
