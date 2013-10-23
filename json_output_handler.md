@@ -1,3 +1,5 @@
+    jsoncons::json_output_handler
+
 The `json_output_handler` class is an instantiation of the `basic_json_output_handler` class template that uses char as the character type. It is a pure virtual class that defines an interface for a JSON writer.
 
 ### Header
@@ -5,6 +7,12 @@ The `json_output_handler` class is an instantiation of the `basic_json_output_ha
     #include "jsoncons/json_output_handler.hpp"
 
 ### Event handler methods
+
+    virtual void begin_json()
+Receive notification of the start of a JSON document
+
+    virtual void end_json()
+Receive notification of the end of a JSON document
 
     virtual void begin_object()
 Receive notification of the start of a JSON object
