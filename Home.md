@@ -2,9 +2,9 @@ The jsoncons library implements C++ classes for the construction of [JavaScript 
 
 The library is header-only: it consists solely of header files containing templates and inline functions, and requires no separately-compiled library binaries when linking. It has no dependence on other libraries.
 
-To install the jsoncons library, download the zip file, unpack the release, under `src` find the directory `jsoncons`, and copy it to your `include` directory.
+To install the jsoncons library, download the zip file, unpack the release, under `src` find the directory `jsoncons`, and copy it to your `include` directory. If you wish to use extensions, copy the `jsoncons_ext` directory as well. 
 
-All jsoncons classes and functions are in namespace `jsoncons`.
+All core jsoncons classes and functions are in namespace `jsoncons`. Extensions are in namespace `jsoncons_ext`.
 
 ### Features
 
@@ -18,6 +18,8 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 * Supports optional escaping of non-ascii UTF-8 octets
 * Supports storing custom data types in a json object, with specialized serialization
 * Supports reading JSON values from CSV files
+
+### Roadmap
 
 [[Roadmap]]
 
@@ -45,22 +47,89 @@ All jsoncons classes and functions are in namespace `jsoncons`.
 
 ### Extensions
 
+#### csv
+
 [[csv_reader]]
 
 ## Examples
 
 ### First example
 
-    #include <string>
-    #include "jsoncons/json.hpp"
+Here is a sample json file (`books.json`):
 
-    using jsoncons::json;
+    [
+        {
+            "title" : "Kafka on the Shore",
+            "author" : "Haruki Murakami",
+            "price" : 25.17
+        },
+        {
+            "title" : "Women: A Novel",
+            "author" : "Charles Bukowski",
+            "price" : 12.00
+        },
+        {
+            "title" : "Cutter's Way",
+            "author" : "Ivan Passer"
+        }
+    ]
 
-    std::string input = "{\"city\":\"Toronto\", \"number\":100.5}";
-    json o = json::parse_string(input);
+This is how to read the document with `jsoncons`: 
 
-    std::string city = o["city"].as_string();  
-    double num = o["number"].as_double();  
+    try
+    {
+        json books = json::parse_file("books.json");
+
+        for (size_t i = 0; i < books.size(); ++i)
+        {
+            json& book = books[i];
+            string author = book["author"].as_string();
+            string title = book["title"].as_string();
+            double price = book["price"].as_double();
+            std::cout << author << ", " << title << ", " << price << std::endl;
+        }
+    }
+    catch (const std::exception& e)
+    {
+        std::cerr << e.what() << std::endl;
+    }
+
+The output is
+
+    Haruki Murakami, Kafka on the Shore, 25.17
+    Charles Bukowski, Women: A Novel, 12
+    Member price not found.
+
+Note the following:
+
+- The assignment `json& book = books[i]` is to a reference, the reference identifies a json object owned by `books`. 
+- The book "Cutter's Way" has no price, so `book["price"]` throws a `json_exception` ("Member price not found")
+
+Instead of reporting an exception, let's print "N/A" in place of the missing price: 
+
+    try
+    {
+        json books = json::parse_file("input/books.json");
+
+        for (size_t i = 0; i < books.size(); ++i)
+        {
+            json& book = books[i];
+            string author = book["author"].as_string();
+            string title = book["title"].as_string();
+            string price = book.get("price","N/A").as_string();
+            std::cout << author << ", " << title << ", " << price << std::endl;
+        }
+    }
+    catch (const std::exception& e)
+    {
+        std::cerr << e.what() << std::endl;
+    }
+
+Now the output is
+
+    Haruki Murakami, Kafka on the Shore, 25.17
+    Charles Bukowski, Women: A Novel, 12
+    Ivan Passer, Cutter's Way, N/A
 
 ### User specified `Nan`, `Inf` and `-Inf` replacement
 
