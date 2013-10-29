@@ -76,9 +76,16 @@ Here is a sample json file (`books.json`):
 
 This is how to read the document with `jsoncons`: 
 
+    #include <string>
+    #include "jsoncons/json.hpp"
+
+    using jsoncons::json;
+    using jsoncons::output_format;
+    using std::string;
+
     try
     {
-        json books = json::parse_file("books.json");
+        json books = json::parse_file("input/books.json");
 
         for (size_t i = 0; i < books.size(); ++i)
         {
@@ -129,6 +136,38 @@ Now the output is
 
     Haruki Murakami, Kafka on the Shore, 25.17
     Charles Bukowski, Women: A Novel, 12
+    Ivan Passer, Cutter's Way, N/A
+
+Note the following:
+
+- By default, when expressing a floating-point value as a string with `as_string()`, `jsoncons` uses default floating-point notation and a precision of 16.
+
+Let's change the floating-point notation to 'fixed' and a precision of 2.
+
+    try
+    {
+        json books = json::parse_file("input/books.json");
+
+        output_format format;
+        format.fixed_decimal_places(2);
+        for (size_t i = 0; i < books.size(); ++i)
+        {
+            json& book = books[i];
+            string author = book["author"].as_string();
+            string title = book["title"].as_string();
+            string price = book.get("price","N/A").as_string(format);
+            std::cout << author << ", " << title << ", " << price << std::endl;
+        }
+    }
+    catch (const std::exception& e)
+    {
+        std::cerr << e.what() << std::endl;
+    }
+
+This time the output is
+
+    Haruki Murakami, Kafka on the Shore, 25.17
+    Charles Bukowski, Women: A Novel, 12.00
     Ivan Passer, Cutter's Way, N/A
 
 ### User specified `Nan`, `Inf` and `-Inf` replacement
