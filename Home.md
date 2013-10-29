@@ -109,8 +109,8 @@ The output is
 
 Note the following:
 
-- The assignment `json& book = books[i]` is to a reference, the reference identifies a json object owned by `books`. 
-- The book "Cutter's Way" has no price, so `book["price"]` throws a `json_exception` ("Member price not found")
+- The assignment `json& book = books[i]` is to a reference, the reference identifies a [[json]] object owned by `books`. 
+- The book "Cutter's Way" has no price, so `book["price"]` throws a [[json_exception]] ("Member price not found")
 
 Instead of having the exception, let's use an accessor that evaluates to a string and substitutes "N/A" for the missing price: 
 
