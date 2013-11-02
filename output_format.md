@@ -19,6 +19,7 @@ The default indent is 4
 ### Constructors
 
     output_format()
+Constructs an `output_format` with default values. 
 
     output_format(bool indenting)
 Deprecated. Instead use `pretty_print` on [[json]] values, or use `indenting' parameter in [[json_serializer]] constructor 
