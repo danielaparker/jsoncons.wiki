@@ -33,6 +33,8 @@ Returns the level of indentation, the default is 4
     size_t precision() const 
 Returns the floating-point decimal precision, the default is 16 for the `least_trailing_zeros` floating point format, and 17 for `fixed` and `scientific`.
 
+    bool remove_trailing_zeros() const
+
     std::ios_base::fmtflags set_format_flags() const
 
     std::ios_base::fmtflags unset_format_flags() const
