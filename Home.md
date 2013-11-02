@@ -139,7 +139,7 @@ Now the output is
     Charles Bukowski, Women: A Novel, 12.0
     Ivan Passer, Cutter's Way, N/A
 
-By default, when expressing a floating-point value as a string with `as_string()`, `jsoncons` removes trailing zeros (leaving one if it follows the decimal point) and uses a precision of 16. Let's change the floating-point notation to 'fixed' and a precision of 2.
+By default, when expressing a floating-point value as a string with `as_string()`, `jsoncons` removes trailing zeros except if only zeros follow the decimal point it leaves one. Let's change the floating-point notation to 'fixed' and a precision of 2.
 
     try
     {
