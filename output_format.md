@@ -21,11 +21,12 @@ The default indent is 4
     output_format()
 
     output_format(bool indenting)
+Deprecated. Instead use `pretty_print` on [[json]] values, or use `indenting' parameter in [[json_serializer]] constructor 
 
 ### Accessors
 
     bool indenting() const
-Returns `true` if indenting is turned on, the default is `false`.
+Deprecated. 
 
     size_t indent() const
 Returns the level of indentation, the default is 4
@@ -66,6 +67,7 @@ The default is "null"
 ### Modifiers
 
     void indenting(bool value)
+Deprecated.
 
     void indent(size_t value)
 
