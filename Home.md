@@ -136,14 +136,10 @@ Instead of having the exception, let's use an accessor that evaluates to a strin
 Now the output is
 
     Haruki Murakami, Kafka on the Shore, 25.17
-    Charles Bukowski, Women: A Novel, 12
+    Charles Bukowski, Women: A Novel, 12.0
     Ivan Passer, Cutter's Way, N/A
 
-Note the following:
-
-- By default, when expressing a floating-point value as a string with `as_string()`, `jsoncons` uses default floating-point notation and a precision of 16.
-
-Let's change the floating-point notation to 'fixed' and a precision of 2.
+By default, when expressing a floating-point value as a string with `as_string()`, `jsoncons` removes trailing zeros (leaving one if it follows the decimal point) and uses a precision of 16. Let's change the floating-point notation to 'fixed' and a precision of 2.
 
     try
     {
