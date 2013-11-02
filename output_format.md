@@ -11,7 +11,7 @@ The output_format class is an instantiation of the basic_output_format class tem
     least_trailing_zeros
     fixed
     scientific
-Floating point formats.
+Floating point formats. The default format is `least_trailing_zeros`
 
     default_indent
 The default indent is 4
