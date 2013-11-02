@@ -26,9 +26,6 @@ Deprecated. Instead use `pretty_print` on [[json]] values, or use `indenting' pa
 
 ### Accessors
 
-    bool indenting() const
-Deprecated. 
-
     size_t indent() const
 Returns the level of indentation, the default is 4
 
@@ -65,10 +62,10 @@ The default is "null"
     std::string neg_inf_replacement() const 
 The default is "null"
 
-### Modifiers
+    bool indenting() const
+Deprecated. 
 
-    void indenting(bool value)
-Deprecated.
+### Modifiers
 
     void indent(size_t value)
 
@@ -99,3 +96,7 @@ Sets the floating point format and the specified precision. Valid values for for
     void pos_inf_replacement(const std::string& replacement)
 
     void neg_inf_replacement(const std::string& replacement)
+Sets replacement text for negative infinity.
+
+    void indenting(bool value)
+Deprecated.
