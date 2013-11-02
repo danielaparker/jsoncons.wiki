@@ -30,7 +30,7 @@ Returns `true` if indenting is turned on, the default is `false`.
     size_t indent() const
 Returns the level of indentation, the default is 4
 
-    std::streamsize precision() const 
+    size_t precision() const 
 Returns the floating-point decimal precision, the default is 16 for the `least_trailing_zeros` floating point format, and 17 for `fixed` and `scientific`.
 
     std::ios_base::fmtflags set_format_flags() const
