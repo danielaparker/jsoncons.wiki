@@ -1,3 +1,5 @@
+    jsoncons::output_format
+
 The output_format class is an instantiation of the basic_output_format class template that uses char as the character type.
 
 ### Header
@@ -5,6 +7,11 @@ The output_format class is an instantiation of the basic_output_format class tem
     #include "jsoncons/output_format.hpp"
 
 ### Member constants
+
+    least_trailing_zeros
+    fixed
+    scientific
+Floating point formats.
 
     default_indent
 The default indent is 4
@@ -60,11 +67,11 @@ The default is "null"
 
     void indent(size_t value)
 
-    void precision(std::streamsize prec)
-Sets the floating point decimal precision
+    void set_floating_point_format(fp_format format)
+Sets the floating point format using the default precision. Valid values for format are `output_format::least_trailing_zeros`, `output_format::fixed` and `output_format::scientific`.
 
-    void fixed_decimal_places(std::streamsize prec)
-Sets the `std::ios::fixed` bit of the format flags and sets `precision` to `prec`.
+    void set_floating_point_format(fp_format format, size_t prec)
+Sets the floating point format and the specified precision. Valid values for format are `output_format::least_trailing_zeros`, `output_format::fixed` and `output_format::scientific`.
 
     void set_format_flags(std::ios_base::fmtflags flags)
 
