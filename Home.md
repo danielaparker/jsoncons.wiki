@@ -169,7 +169,7 @@ This time the output is
 
 ### Second example
 
-Here is an example of creating the `books.json` file in code.
+This example shows how to create the `books.json` file in code.
 
     json books(json::an_array);
 
