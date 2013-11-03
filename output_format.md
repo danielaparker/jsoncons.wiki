@@ -1,8 +1,3 @@
-    jsoncons::output_format
-
-The output_format class is an instantiation of the basic_output_format class template that uses char as the character type.
-
-### Header
 
     #include "jsoncons/output_format.hpp"
 
@@ -14,7 +9,7 @@ truncate_trailing_zeros      | Truncate trailing zeros but keep one if immediate
 fixed | Write floating point values in fixed-point notation. Precision means the number of digits to appear after the decimal point. | 6 | 0 is written as 0.000000 under the default precision
 scientific | Write floating-point values in scientific notation. Precision means the number of digits to appear after the decimal point. | 6 | |             
 
-Floating point formats. The default format is `truncate_trailing_zeros`
+Floating point formats. The default format is `truncate_trailing_zeros`. This is the preferred format for json serializiation. 
 
     default_indent
 The default indent is 4
