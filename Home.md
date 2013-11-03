@@ -167,6 +167,56 @@ This time the output is
     Charles Bukowski, Women: A Novel, 12.00
     Ivan Passer, Cutter's Way, N/A
 
+### Second example
+
+Here is an example of creating the `books.json` file in code.
+
+    json books(json::an_array);
+
+    {
+        json book(json::an_object);
+        book["title"] = "Kafka on the Shore";
+        book["author"] = "Haruki Murakami";
+        book["price"] = 25.17;
+        books.add(std::move(book));
+    }
+
+    {
+        json book(json::an_object);
+        book["title"] = "Women: A Novel";
+        book["author"] = "Charles Bukowski";
+        book["price"] = 12.00;
+        books.add(std::move(book));
+    }
+
+    {
+        json book(json::an_object);
+        book["title"] = "Cutter's Way";
+        book["author"] = "Ivan Passer";
+        books.add(std::move(book));
+    }
+
+    std::cout << pretty_print(books) << std::endl;
+
+The output is
+
+    [
+        {
+            "author":"Haruki Murakami",
+            "price":25.17,
+            "title":"Kafka on the Shore"
+        },
+        {
+            "author":"Charles Bukowski",
+            "price":12.0,
+            "title":"Women: A Novel"
+        },
+        {
+            "author":"Ivan Passer",
+            "title":"Cutter's Way"
+        }
+    ]
+
 ### User specified `Nan`, `Inf` and `-Inf` replacement
 
     json obj(json::an_object);
