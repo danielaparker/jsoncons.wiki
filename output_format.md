@@ -8,11 +8,11 @@ The output_format class is an instantiation of the basic_output_format class tem
 
 ### Member constants
 
-Floating point format | Description | Example       
--------------      | -------------  | ------------- 
-truncate_trailing_zeros      | Truncate trailing zeros but keep one if immediately after a decimal point | 0 is written as 0.0         
-fixed | Write floating point values in fixed-point notation | 0 is written as 0.00000000000000000 under the default precision
-scientific | Write floating-point values in scientific notation. |             
+Floating point format | Description | Default precision | Example
+-------------  | -------------  | ------------- | --------------- 
+truncate_trailing_zeros      | Truncate trailing zeros but keep one if immediately after a decimal point | 16 | 0 is written as 0.0         
+fixed | Write floating point values in fixed-point notation | 17 | 0 is written as 0.00000000000000000 under the default precision
+scientific | Write floating-point values in scientific notation | 17 | |             
 
 Floating point formats. The default format is `truncate_trailing_zeros`
 
