@@ -10,7 +10,7 @@ The output_format class is an instantiation of the basic_output_format class tem
 
 Floating point format | Description | Default precision | Example
 -------------      | -------------  | ------------- | ------------- 
-truncate_trailing_zeros      | Truncate trailing zeros but keep one if immediately after a decimal point. Precsion means the maximum number of significant digits. | 16 | 0 is written as 0.0         
+truncate_trailing_zeros      | Truncate trailing zeros but keep one if immediately after a decimal point. Precision means the maximum number of significant digits. | 16 | 0 is written as 0.0         
 fixed | Write floating point values in fixed-point notation. Precision means the number of digits to appear after the decimal point. | 6 | 0 is written as 0.000000 under the default precision
 scientific | Write floating-point values in scientific notation. Precision means the number of digits to appear after the decimal point. | 6 | |             
 
