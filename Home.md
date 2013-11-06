@@ -146,7 +146,7 @@ By default, when formatting a floating-point value with `as_string()`, `jsoncons
         json books = json::parse_file("input/books.json");
 
         output_format format;
-        format.fixed_decimal_places(2);
+        format.set_floating_point_format(output_format::fixed,2);
         for (size_t i = 0; i < books.size(); ++i)
         {
             json& book = books[i];
@@ -174,7 +174,7 @@ This example shows how to create the `books.json` file in code.
     json books(json::an_array);
 
     {
-        json book(json::an_object);
+        json book;
         book["title"] = "Kafka on the Shore";
         book["author"] = "Haruki Murakami";
         book["price"] = 25.17;
@@ -182,7 +182,7 @@ This example shows how to create the `books.json` file in code.
     }
 
     {
-        json book(json::an_object);
+        json book;
         book["title"] = "Women: A Novel";
         book["author"] = "Charles Bukowski";
         book["price"] = 12.00;
@@ -190,7 +190,7 @@ This example shows how to create the `books.json` file in code.
     }
 
     {
-        json book(json::an_object);
+        json book;
         book["title"] = "Cutter's Way";
         book["author"] = "Ivan Passer";
         books.add(std::move(book));
@@ -219,7 +219,7 @@ The output is
 
 ### User specified `Nan`, `Inf` and `-Inf` replacement
 
-    json obj(json::an_object);
+    json obj;
     obj["field1"] = std::sqrt(-1.0);
     obj["field2"] = 1.79e308*1000;
     obj["field3"] = -1.79e308*1000;
