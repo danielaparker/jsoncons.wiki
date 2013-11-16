@@ -52,6 +52,8 @@ All core jsoncons classes and functions are in namespace `jsoncons`. Extensions 
 
 [[csv_reader]]
 
+[[csv_serializer]]
+
 ## Examples
 
 ### First example
@@ -251,8 +253,7 @@ The output is
         reader.read();
         if (!reader.eof())
         {
-            json val;
-            handler.root().swap(val);
+            json val = std::move(handler.root());
             std::cout << val << std::endl;
         }
     }
