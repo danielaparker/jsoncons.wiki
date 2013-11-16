@@ -93,10 +93,10 @@ Constructs a `integer` value
     json(unsigned long val);
 Constructs a `unsigned integer` value
 
-    json(long long val);
+    json(long_long_type val);
 Constructs a `integer` value
 
-    json(unsigned long long val);
+    json(ulong_long_type val);
 Constructs a `unsigned integer` value
 
     json(const std::string& val);
@@ -205,10 +205,10 @@ If value is double, returns value, if value is signed or unsigned integer, casts
 
     unsigned int as_uint() const
 
-    long long as_longlong() const
-If value is long long, returns value, if value is unsigned long long or double, casts to long long, if value is bool, returns 1 if true and 0 if false, otherwise throws.
+    long_long_type as_longlong() const
+If value is long_long_type, returns value, if value is ulong_long_type or double, casts to long_long_type, if value is bool, returns 1 if true and 0 if false, otherwise throws.
 
-    unsigned long long as_ulonglong() const
+    ulong_long_type as_ulonglong() const
 
     std::string as_string() const
 If value is string, returns value, otherwise returns result of `to_string`.
@@ -241,6 +241,7 @@ Inserts a new member into a json object.
 
     template <class T>
     void set_custom_data(const std::string& name, const T& value)
+Inserts custom data of type `T` into a json object.
 
     void add(const json& val)
     void add(json&& val)
@@ -248,6 +249,10 @@ Adds a new element at the end of a json array. The content of `val` is copied (o
 
     template <class T>
     void add_custom_data(const T& value)
+Adds custom data of type `T` into a json array
+
+    void swap(json& val)
+Exchanges the content of the `json` value with the content of `val`, which is another `json` value.
 
 ### Relational operators
 
@@ -286,7 +291,7 @@ Exchanges the values of `a` and `b`
 
 ### Accessors and defaults
 
-    json obj(json::an_object);
+    json objjson();
 
     obj["field1"] = 1;
     obj["field3"] = "Toronto";
@@ -311,7 +316,7 @@ The output is
 
 ### Nulls
 
-    json obj(json::an_object);
+    json objjson();
     obj["field1"] = json::null;
     obj["field2"] = json();
     std::cout << obj << std::endl;
@@ -350,7 +355,7 @@ The output is
 
 ### Object iterator
 
-    json obj(json::an_object);
+    json objjson();
     obj["city"] = "Toronto";
     obj["province"] = "Ontario";
     obj["country"] = "Canada";
@@ -386,16 +391,16 @@ The output is
 
 ### Constructing json structures
 
-	json root = json(json::an_object);
+	json root;
 
     root["persons"] = json(json::an_array);
 
-    json person(json::an_object);
+    json person;
     person["first_name"] = "John";
     person["last_name"] = "Smith";
     person["birth_date"] = "1972-01-30";
     
-    json address(json::an_object);
+    json address;
     address["city"] = "Toronto";
     address["country"] = "Canada";
     
@@ -403,9 +408,7 @@ The output is
 
     root["persons"].add(std::move(person));
 
-    output_format format(true);
-    root.to_stream(std::cout,format);
-    std::cout << std::endl;
+    std::cout << pretty_print(root) << std::endl;
 
 The output is
 
@@ -427,7 +430,7 @@ The output is
 
 ### Default NaN, inf and -inf replacement
 
-    json obj(json::an_object);
+    json obj;
     obj["field1"] = std::sqrt(-1.0);
     obj["field2"] = 1.79e308*1000;
     obj["field3"] = -1.79e308*1000;
@@ -439,7 +442,7 @@ The output is
 
 ### Custom NaN, inf and -inf replacement
 
-    json obj(json::an_object);
+    json obj;
     obj["field1"] = std::sqrt(-1.0);
     obj["field2"] = 1.79e308*1000;
     obj["field3"] = -1.79e308*1000;
@@ -458,7 +461,7 @@ The output is
 
 ### Suppressing NaN, inf and -inf replacement
 
-    json obj(json::an_object);
+    json obj;
     obj["field1"] = std::sqrt(-1.0);
     obj["field2"] = 1.79e308*1000;
     obj["field3"] = -1.79e308*1000;
