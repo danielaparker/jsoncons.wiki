@@ -46,9 +46,9 @@ Returns `true` if a json string, object or array has no elements, otherwise `fal
 
     unsigned int as_uint() const
 
-    long long as_longlong() const
+    long_long_type as_longlong() const
 
-    unsigned long long as_ulonglong() const
+    ulong_long_type as_ulonglong() const
 
     json& operator[](size_t i)
 
@@ -98,12 +98,15 @@ Inserts a new member into a json object.
 Inserts custom data of type `T` into a json object.
 
     void add(const json& value)
-
     void add(json&& value)
+Adds a new element at the end of a json array. The content of `val` is copied (or moved) to the new element.
 
     template <class T>
     void add_custom_data(const T& value)
-Adds a custom value of type `T` into a json array
+Adds custom data of type `T` into a json array
+
+    void swap(json& val)
+Exchanges the content of the `json` value with the content of `val`, which is another `json` value.
 
 ### Relational operators
 
