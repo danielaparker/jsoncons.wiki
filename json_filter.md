@@ -1,3 +1,5 @@
+    jsoncons::json_filter
+
 The `json_filter` class is an instantiation of the `basic_json_filter` class template that uses char as the character type.
 
 ### Header
