@@ -70,7 +70,7 @@ Each element is a copy of the json value `val`.
 ### Constructors
 
     explicit json()
-Constructs a `null` value
+Constructs an `undefined` value. The type will be fixed to an object or array with the first operation that sets an object member or adds an array element. Values left undefined are excluded during serialization.
 
     json(const json& val);
 Constructs a copy of val
@@ -93,10 +93,10 @@ Constructs a `integer` value
     json(unsigned long val);
 Constructs a `unsigned integer` value
 
-    json(long_long_type val);
+    json(long long val);
 Constructs a `integer` value
 
-    json(ulong_long_type val);
+    json(unsigned long long val);
 Constructs a `unsigned integer` value
 
     json(const std::string& val);
@@ -150,8 +150,11 @@ Returns the number of elements in a json array, or the number of members in a js
     bool is_empty() const
 Returns `true` if a json string, object or array has no elements, otherwise `false`.
 
+    size_t capacity() const
+Returns the size of the storage space currently allocated for a json object or array, or that will be allocated for an undefined value.
+
     void reserve(size_t n)
-Increases the capacity of a json object or array to allow at least `n` members or elements.
+Increases the capacity of a json object or array to allow at least `n` members or elements. 
 
 ### Accessors
 
@@ -205,10 +208,10 @@ If value is double, returns value, if value is signed or unsigned integer, casts
 
     unsigned int as_uint() const
 
-    long_long_type as_longlong() const
-If value is long_long_type, returns value, if value is ulong_long_type or double, casts to long_long_type, if value is bool, returns 1 if true and 0 if false, otherwise throws.
+    long long as_longlong() const
+If value is long long, returns value, if value is unsigned long long or double, casts to long long, if value is bool, returns 1 if true and 0 if false, otherwise throws.
 
-    ulong_long_type as_ulonglong() const
+    unsigned long long as_ulonglong() const
 
     std::string as_string() const
 If value is string, returns value, otherwise returns result of `to_string`.
