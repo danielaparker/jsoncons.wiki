@@ -3,7 +3,7 @@
     using jsoncons::json;
     using jsoncons::pretty_print;
 
-## Creating an array of elements (initial value is undefined)
+### Creating an array of elements (initial value is undefined)
 
     json cities;  // undefined
     std::cout << cities << std::endl;  // no output 
@@ -19,7 +19,7 @@ The output is
 
     ["Montreal","Toronto","Vancouver"]
 
-## Creating an array of elements (initial value is a json array)
+### Creating an array of elements (initial value is a json array)
 
     json cities(json::an_array);  // an array
     std::cout << cities << std::endl;  // output is "[]"
@@ -35,7 +35,7 @@ The output is
     []
     ["Montreal","Toronto","Vancouver"]
 
-## Making a one dimensional array of size 10 initialized with zeros
+### Making a one dimensional array of size 10 initialized with zeros
 
     json a = json::make_array(10,0);
 	a[1] = 1;
@@ -46,7 +46,7 @@ The output is
 
     [0,1,2,0,0,0,0,0,0,0]
 
-## Making a two dimensional array of size 10x8 initialized with zeros
+### Making a two dimensional array of size 10x8 initialized with zeros
 
     json a = json::make_2d_array(10,8,0);
     a[0][0] = "Tenor";
@@ -72,7 +72,7 @@ The output is
         ["2Y",0.18,0.009,-0.005]
     ]
 
-## Making a three dimensional array of size 4x3x2 initialized with zeros
+### Making a three dimensional array of size 4x3x2 initialized with zeros
 
     json a = json::make_3d_array(4,3,2,0);
     a[0][2][0] = 2;
