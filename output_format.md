@@ -29,8 +29,6 @@ Returns the level of indentation, the default is 4
     size_t precision() const 
 Returns the maximum number of significant digits.
 
-    bool truncate_trailing_zeros_notation() const
-
     std::ios_base::fmtflags set_format_flags() const
 
     std::ios_base::fmtflags unset_format_flags() const
@@ -101,3 +99,5 @@ Use the `indenting` parameter on one of the `json_serializer` constructors.
 
     void set_floating_point_format(fp_format format, size_t prec)
 Use `precision(prec)` to set the maximum number of significant digits.
+
+    bool truncate_trailing_zeros_notation() const
