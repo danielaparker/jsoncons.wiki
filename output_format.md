@@ -1,3 +1,10 @@
+    jsoncons::output_format
+
+The output_format class is an instantiation of the basic_output_format class template that uses char as the character type.
+
+Floating point serialization attempts to produce digits in decimal format. If it cannot, it produces digits in exponential format. By default trailing zeros are removed, except the one immediately after a decimal point. The period character (‘.’) is always used as the decimal point, non English locales are ignored.
+
+### Header
 
     #include "jsoncons/output_format.hpp"
 
@@ -18,9 +25,6 @@ The default indent is 4
 
     output_format()
 Constructs an `output_format` with default values. 
-
-    output_format(bool indenting)
-Deprecated. Instead use `pretty_print` on [[json]] values, or use `indenting' parameter in [[json_serializer]] constructor 
 
 ### Accessors
 
