@@ -27,7 +27,7 @@ Constructs an `output_format` with default values.
 Returns the level of indentation, the default is 4
 
     size_t precision() const 
-Returns the floating-point decimal precision, the default is 16 for the `truncate_trailing_zeros` floating point format, and 17 for `fixed` and `scientific`.
+Returns the maximum number of significant digits.
 
     bool truncate_trailing_zeros_notation() const
 
@@ -59,18 +59,9 @@ The default is "null"
     std::string neg_inf_replacement() const 
 The default is "null"
 
-    bool indenting() const
-Deprecated. 
-
 ### Modifiers
 
     void indent(size_t value)
-
-    void set_floating_point_format(fp_format format)
-Sets the floating point format using the default precision. Valid values for format are `output_format::truncate_trailing_zeros`, `output_format::fixed` and `output_format::scientific`.
-
-    void set_floating_point_format(fp_format format, size_t prec)
-Sets the floating point format and the specified precision. Valid values for format are `output_format::truncate_trailing_zeros`, `output_format::fixed` and `output_format::scientific`.
 
     void set_format_flags(std::ios_base::fmtflags flags)
 
@@ -95,10 +86,18 @@ Sets the floating point format and the specified precision. Valid values for for
     void neg_inf_replacement(const std::string& replacement)
 Sets replacement text for negative infinity.
 
-    void indenting(bool value)
-Deprecated.
-
     void precision(size_t prec)
 
+### Deprecated
+
+    bool indenting() const
+Use the `indenting` parameter on one of the `json_serializer` constructors.
+
     void void fixed_decimal_places(size_t prec)
-Deprecated
+
+    void indenting(bool value)
+
+    void set_floating_point_format(fp_format format)
+
+    void set_floating_point_format(fp_format format, size_t prec)
+Use `precision(prec)` to set the maximum number of significant digits.
