@@ -1,7 +1,3 @@
-Enhancements
+- Add support for `basic_json<wchar_t>` (`wjson`), `basic_json_reader<wchar_t>` (`wjson_reader`) etc., initially assuming `utf16`
 
-- Complete support for legacy compilers without move semantics 
-
-- Add support for `basic_json<wchar_t>` (`wjson`), `basic_json_reader<wchar_t>` (`wjson_reader`) etc., initially for 16 bit `wchar_t`
-
-- Add extension for reading from and serializing to binary formats (bson,bjson,ubjson) 
+- Add extensions for reading from and serializing to binary formats (bson,bjson,ubjson) 
