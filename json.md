@@ -70,7 +70,7 @@ Each element is a copy of the json value `val`.
 ### Constructors
 
     explicit json()
-Constructs an `undefined` value. The type will be fixed to an object or array with the first operation that sets an object member or adds an array element. Values left undefined are excluded during serialization.
+Constructs a `null` value. 
 
     json(const json& val);
 Constructs a copy of val
@@ -151,7 +151,7 @@ Returns the number of elements in a json array, or the number of members in a js
 Returns `true` if a json string, object or array has no elements, otherwise `false`.
 
     size_t capacity() const
-Returns the size of the storage space currently allocated for a json object or array, or that will be allocated for an undefined value.
+Returns the size of the storage space currently allocated for a json object or array.
 
     void reserve(size_t n)
 Increases the capacity of a json object or array to allow at least `n` members or elements. 
@@ -221,6 +221,10 @@ If value is string, returns value, otherwise returns result of `to_string(format
 
     char as_char() const
 If value is string, returns first character of string or null char if zero length, otherwise evaluates `to_string` and returns first char or null char.
+
+    template <class T>
+    std::vector<T> as_vector() const
+If value is array and conversion is possible to the template type, returns a `std::vector` of that type, otherwise throws an `std::exception`. Specializations are provided for `std::string`, `bool`, `char`, `int`, `unsigned int`, `long`, `unsigned long`, `long long`, `unsigned long long`, and `double`.
 
     template <class T>
     const T& custom_data() const
