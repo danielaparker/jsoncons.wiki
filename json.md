@@ -412,7 +412,7 @@ The output is
 
 ### Constructing json structures
 
-	json root(json::an_array);
+	json root(json::an_object);
 
     root["persons"] = json(json::an_array);
 
