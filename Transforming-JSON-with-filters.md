@@ -25,7 +25,6 @@ You can achieve the desired result by subclassing the [[json_filter]] class, ove
 
     using jsoncons::parsing_context;
     using jsoncons::json_serializer;
-    using jsoncons::output_format;
     using jsoncons::json_reader;
     using jsoncons::json_input_handler;
     using jsoncons::json_output_handler;
@@ -85,7 +84,7 @@ In your code you will pass `my_json_filter` to the constructor of [[json_reader]
     std::ifstream is(in_file,std::ofstream::binary);
     std::ofstream os(out_file);
 
-    json_serializer serializer(os, output_format(true));
+    json_serializer serializer(os, true);
     my_json_filter filter(serializer);
     json_reader reader(is,filter);
 	reader.read();
