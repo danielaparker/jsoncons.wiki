@@ -45,15 +45,18 @@ Parses a string of JSON text and returns a json object or array value
     static json parse_file(const std::string& filename)
 Parses JSON text from a file opened as a binary stream, and returns a json object or array value.
 
+    static json make_array()
+Makes an empty array.
+
     static json make_array(size_t n)
-Makes an array of n elements. Each element is a json null value.
+Makes an array of n elements. Each element is an empty json object.
 
     static json make_array(size_t n, const json& val)
 Makes an array of n elements. Each element is a copy of `val`.
 
     static json make_2d_array(size_t m, size_t n)
 Makes an m dimensional array of n dimensional arrays of elements. 
-Each element is a json null value.
+Each element is an empty json object.
 
     static json make_2d_array(size_t m, size_t n, const json& val)
 Makes an m dimensional array of n dimensional arrays of elements. 
@@ -61,7 +64,7 @@ Each element is a copy of the json value `val`.
 
     static json make_3d_array(size_t m, size_t n, size_t k)
 Makes an m dimensional array of n dimensional arrays of k dimensional arrays of elements. 
-Each element is a json null value.
+Each element is an empty json object.
 
     static json make_3d_array(size_t m, size_t n, size_t k, const json& val)
 Makes an m dimensional array of n dimensional arrays of k dimensional arrays of elements. 
@@ -314,7 +317,7 @@ Exchanges the values of `a` and `b`
 
 ### Accessors and defaults
 
-    json obj(json::an_object);
+    json obj;
 
     obj["field1"] = 1;
     obj["field3"] = "Toronto";
@@ -339,7 +342,7 @@ The output is
 
 ### Nulls
 
-    json obj(json::an_object);
+    json obj;
     obj["field1"] = json::null;
     obj["field2"] = json();
     std::cout << obj << std::endl;
@@ -378,7 +381,7 @@ The output is
 
 ### Object iterator
 
-    json obj(json::an_object);
+    json obj;
     obj["city"] = "Toronto";
     obj["province"] = "Ontario";
     obj["country"] = "Canada";
@@ -414,16 +417,16 @@ The output is
 
 ### Constructing json structures
 
-	json root(json::an_object);
+	json root;
 
     root["persons"] = json(json::an_array);
 
-    json person(json::an_object);
+    json person;
     person["first_name"] = "John";
     person["last_name"] = "Smith";
     person["birth_date"] = "1972-01-30";
     
-    json address(json::an_object);
+    json address;
     address["city"] = "Toronto";
     address["country"] = "Canada";
     
@@ -453,7 +456,7 @@ The output is
 
 ### Default NaN, inf and -inf replacement
 
-    json obj(json::an_object);
+    json obj;
     obj["field1"] = std::sqrt(-1.0);
     obj["field2"] = 1.79e308*1000;
     obj["field3"] = -1.79e308*1000;
@@ -465,7 +468,7 @@ The output is
 
 ### Custom NaN, inf and -inf replacement
 
-    json obj(json::an_object);
+    json obj;
     obj["field1"] = std::sqrt(-1.0);
     obj["field2"] = 1.79e308*1000;
     obj["field3"] = -1.79e308*1000;
@@ -484,7 +487,7 @@ The output is
 
 ### Suppressing NaN, inf and -inf replacement
 
-    json obj(json::an_object);
+    json obj;
     obj["field1"] = std::sqrt(-1.0);
     obj["field2"] = 1.79e308*1000;
     obj["field3"] = -1.79e308*1000;
