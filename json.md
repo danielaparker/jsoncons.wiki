@@ -20,9 +20,6 @@ A random access iterator to `json`
     const_array_iterator
 A random access iterator to `const json`
 
-    proxy
-A [[proxy]] object wraps a pair of references to a json object and a member name, returned by `operator[](const std::string& name)`.
-
 ### Member constants
 
     an_object
@@ -193,20 +190,25 @@ Resizes a json array so that it contains `n` elements that are initialized to `v
     const json& operator[](size_t i) const
 Returns a reference to the value at position i in a json object or array.
 
-    proxy operator[](const std::string& name)
-    const proxy operator[](const std::string& name) const
-If `name` matches the name of a member in the json object, returns a [proxy](proxy) object to its mapped value.
+    json& operator[](const std::string& name)
+Returns a proxy to a keyed value. If written to, inserts or updates with the new value. If read, evaluates to a reference to the keyed value, if it exists, otherwise throws. 
+
+    const json& operator[](const std::string& name) const
+If `name` matches the name of a member in the json object, returns a reference to the json object, otherwise throws.
+
+    json& at(const std::string& name)
+    const json& at(const std::string& name) const
+If `name` matches the name of a member in the json object, returns a reference to the json object, otherwise throws.  These have the same behavior as the corresponding `operator[]` functions, but the non-const `at` is more efficient (doesn't have to return a proxy.)
 
     json& at(size_t i)
     const json& at(size_t i) const
-Returns a reference to the element at position `i` in a json array.
+Returns a reference to the element at position `i` in a json array.  These have the same behavior as the corresponding `operator[]` functions.
 
-    json& get(const std::string& name)
     const json& get(const std::string& name) const
-If `name` matches the name of a member in the json object, returns a reference to the json object, otherwise throws.
+If `name` matches the name of a member in the json object, returns a const reference to the json object, otherwise returns a const reference to `json::null`.
 
-    json get(const std::string& name, const json& default_val) const
-If `name` matches the name of a member in the json object, returns the json object, otherwise returns `default_val`.
+    const json get(const std::string& name, const json& default_val) const
+If `name` matches the name of a member in the json object, returns a copy of the json object, otherwise returns a copy of `default_val`.
 
     bool as_bool() const
 
@@ -254,9 +256,9 @@ Removes all elements from an array value whose index is between `from_index`, th
     void remove_member(const std::string& name)
 Remove a member from a `json` object
 
-    void set(const std::string& k, const json& val)
-    void set(std::string&& k, json&& val)
-Inserts a new member into a json object.
+    void set(const std::string& name, const json& val)
+    void set(std::string&& name, json&& val)
+Inserts a new member or replaces an existing member in a json object.
 
     template <class T>
     void set_custom_data(const std::string& name, const T& value)
@@ -347,12 +349,11 @@ The output is
 
     json obj;
     obj["field1"] = json::null;
-    obj["field2"] = json();
     std::cout << obj << std::endl;
 
 The output is 
 
-    {"field1":null,"field2":null}
+    {"field1":null}
 
 ### Array
 
