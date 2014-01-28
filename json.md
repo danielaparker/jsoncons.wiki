@@ -30,12 +30,6 @@ A random access iterator to `const json`
 
 ### Member constants
 
-    an_object
-Empty constant json object value
-
-    an_array
-Empty constant json array value
-
     null
 Constant json null value
 
