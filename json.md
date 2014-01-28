@@ -171,7 +171,7 @@ Resizes a json array so that it contains `n` elements that are initialized to `v
     template <typename T>
     bool is() const
 Returns `true` if `json` value is of type `T`, `false` otherwise. 
-`is<short>`, `is<unsigned short>`, `is<int>`, `is<unsigned int>`, `is<long>`, `is<unsigned long>`, `is<long long>`, `is<unsigned long long>` all return `true` if `json` value is of integral type and within the range of the respective type, `false` otherwise. 
+`is<short>`, `is<unsigned short>`, `is<int>`, `is<unsigned int>`, `is<long>`, `is<unsigned long>`, `is<long long>`, `is<unsigned long long>` all return `true` if `json` value is of integral type and within the range of the respective type, `false` otherwise.
 `is<float>` and `is<double>` returns true if the `json` value is of floating point type and within the range of the respective type, `false` otherwise.  
 `is<std::string>` returns `true` if the `json` value is of string type, `false` otherwise.
 `is<bool>` returns `true` if the `json` value is of boolean type, `false` otherwise.
