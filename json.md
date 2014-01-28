@@ -14,7 +14,7 @@ The `json` class is an instantiation of the `basic_json` class template that use
 
     array
 
-    custom_data_type
+    custom_type
 
     object_iterator
 A random access iterator to `std::pair<std::string,json>`
@@ -179,7 +179,7 @@ Returns `true` if json value is of type `T`, `false` otherwise.
 `is<json::null_type>` returns `true` if the json value is null, `false` otherwise.  
 `is<json::object>` returns `true` if the json value is an object, `false` otherwise.  
 `is<json::array>` returns `true` if the json value is an array, `false` otherwise.  
-`is<json::custom_data_type>` returns `true` if the json value is a custom type, `false` otherwise.
+`is<json::custom_type>` returns `true` if the json value is a custom type, `false` otherwise.
 
     bool is_null() const
 
