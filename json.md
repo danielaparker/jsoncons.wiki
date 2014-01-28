@@ -170,15 +170,15 @@ Resizes a json array so that it contains `n` elements that are initialized to `v
 
     template <typename T>
     bool is() const
-    Returns `true` if `json` value is of type `T`, `false` otherwise. 
-    `is<short>`, `is<unsigned short>`, `is<int>`, `is<unsigned int>`, `is<long>`, `is<unsigned long>`, `is<long long>`, `is<unsigned long long>` all return `true` if `json` value is of integral type and within the range of the respective type, `false` otherwise. 
-    `is<float>` and `is<double>` returns true if the `json` value is of floating point type and within the range of the respective type, `false` otherwise.  
-    `is<std::string> returns `true` if the `json` value is of string type.
-    `is<bool>` returns `true` if the `json` value is of boolean type.
-    `is<json::object_type>` returns `true` if the `json` value is an object.
-    `is<json::array_type>` returns `true` if the `json` value is an array.
-    `is<json::null_type>` returns `true` if the `json` value is a null value.
-    `is<json::custom_type>` returns `true` if the `json` value is a custom type.
+Returns `true` if `json` value is of type `T`, `false` otherwise. 
+`is<short>`, `is<unsigned short>`, `is<int>`, `is<unsigned int>`, `is<long>`, `is<unsigned long>`, `is<long long>`, `is<unsigned long long>` all return `true` if `json` value is of integral type and within the range of the respective type, `false` otherwise. 
+`is<float>` and `is<double>` returns true if the `json` value is of floating point type and within the range of the respective type, `false` otherwise.  
+`is<std::string> returns `true` if the `json` value is of string type.
+`is<bool>` returns `true` if the `json` value is of boolean type.
+`is<json::object_type>` returns `true` if the `json` value is an object.
+`is<json::array_type>` returns `true` if the `json` value is an array.
+`is<json::null_type>` returns `true` if the `json` value is a null value.
+`is<json::custom_type>` returns `true` if the `json` value is a custom type.
 
     bool is_string() const
 
