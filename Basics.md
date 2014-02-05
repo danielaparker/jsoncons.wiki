@@ -136,7 +136,7 @@ The output is
     obj["accept_waiver_of_liability"] = true;
 
     std::string first_name = obj["first_name"].as_string();
-    std::string last_name = obj.get("last_name").as_string();
+    std::string last_name = obj.at("last_name").as_string();
     int events_attended = obj["events_attended"].as_int();
     bool accept_waiver_of_liability = obj["accept_waiver_of_liability"].as_bool();
 
@@ -184,7 +184,7 @@ The output is
 
     for (auto it = obj.begin_members(); it != obj.end_members(); ++it)
     {
-        std::cout << "name=" << it->first << ", value=" << it->second.as_string() << std::endl;
+        std::cout << "name=" << it->name << ", value=" << it->second.as_string() << std::endl;
     }
 
 The output is
