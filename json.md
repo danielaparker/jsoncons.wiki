@@ -322,7 +322,7 @@ Inserts json value into stream.
     void swap(json& a, json& b)
 Exchanges the values of `a` and `b`
 
-Deprecated methods
+### Deprecated methods
 
     static json make_2d_array(size_t m, size_t n)
 Use make_multi_array<2>(m,n) instead
