@@ -46,6 +46,7 @@ You can achieve the desired result by subclassing the [[json_filter]] class, ove
             }
         }
 
+    protected:
         virtual void value_string(const std::string& value, const parsing_context& context)
         {
             if (name_ == "name")
