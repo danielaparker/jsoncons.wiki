@@ -8,9 +8,9 @@ The `json` class is an instantiation of the `basic_json` class template that use
 
 ### Member types
 
-    [[name_value_pair]]
+    name_value_pair
 
-`name_value_pair` stores a name and a json value
+[[name_value_pair]] stores a name and a json value
 
     null_type
 
