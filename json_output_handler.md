@@ -12,25 +12,25 @@ The `json_output_handler` class is an instantiation of the `basic_json_output_ha
 Send notification of a `string` value
 
     virtual void value(double value)
-Send notification of a floating point number
+Send notification of a double number
 
     virtual void value(int value)
-Send notification of a signed int value
+Send notification of a signed int number
 
     virtual void value(unsigned int value)
-Send notification of an unsigned int value
+Send notification of an unsigned int number
 
     virtual void value(long value)
-Send notification of a signed long value
+Send notification of a signed long number
 
     virtual void value(unsigned long value)
-Send notification of an unsigned long value
+Send notification of an unsigned long number
 
     virtual void value(long long value)
-Send notification of a signed long long value
+Send notification of a signed long long number
 
     virtual void value(unsigned long long value)
-Send notification of an unsigned long long value
+Send notification of an unsigned long long number
 
     virtual void value(bool value)
 Send notification of a boolean value
