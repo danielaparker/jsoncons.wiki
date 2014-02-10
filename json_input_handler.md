@@ -12,32 +12,36 @@ The `json_input_handler` class is an instantiation of the `basic_json_input_hand
 Send notification of a string value. Contextual information including
 line and column information is provided in the [parsing_context](parsing_context) parameter. 
 
+    void value(float value, const parsing_context& context)
+Send notification of a float number. Contextual information including
+line and column information is provided in the [parsing_context](parsing_context) parameter. 
+
     void value(double value, const parsing_context& context)
-Send notification of a double value. Contextual information including
+Send notification of a double number. Contextual information including
 line and column information is provided in the [parsing_context](parsing_context) parameter. 
 
     void value(int value, const parsing_context& context)
-Send notification of an int value. Contextual information including
+Send notification of an int number. Contextual information including
 line and column information is provided in the [parsing_context](parsing_context) parameter. 
 
     void value(unsigned int value, const parsing_context& context)
-Send notification of a non-negative int value. Contextual information including
+Send notification of an unsigned int number. Contextual information including
 line and column information is provided in the [parsing_context](parsing_context) parameter. 
 
     void value(long value, const parsing_context& context)
-Send notification of a long value. Contextual information including
+Send notification of a long number. Contextual information including
 line and column information is provided in the [parsing_context](parsing_context) parameter. 
 
     void value(unsigned long value, const parsing_context& context)
-Send notification of a non-negative long value. Contextual information including
+Send notification of an unsigned long number. Contextual information including
 line and column information is provided in the [parsing_context](parsing_context) parameter. 
 
     void value(long long value, const parsing_context& context)
-Send notification of a long long value. Contextual information including
+Send notification of a long long number. Contextual information including
 line and column information is provided in the [parsing_context](parsing_context) parameter. 
 
     void value(unsigned long long value, const parsing_context& context)
-Send notification of a non-negative long long value. Contextual information including
+Send notification of an unsigned long long number. Contextual information including
 line and column information is provided in the [parsing_context](parsing_context) parameter. 
 
     void value(bool value, const parsing_context& context)
@@ -79,8 +83,6 @@ line and column information is provided in the [parsing_context](parsing_context
     virtual void null_value(const parsing_context& context)
 Receive notification of a null value. Contextual information including
 line and column information is provided in the [parsing_context](parsing_context) parameter. 
-
-### Protected implementing methods
 
     virtual void value_string(const std::string& value, const parsing_context& context)
 Receive notification of a string value. Contextual information including
