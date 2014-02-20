@@ -1,4 +1,4 @@
-If you want to use the json methods `is<T>`, `as<T>`, `add`, `set` and `operator=` to access or modify a json value through a new type, you need to show json how to interact with that type, by extending `value_adapter`.
+If you want to use the json methods `is<T>`, `as<T>`, `add`, `set` and `operator=` to access or modify with a new type, you need to show json how to interact with that type, by extending `value_adapter`.
 
 Below is an example for extending `value_adapter` to access and modify boost::gregorian::date values.
 
