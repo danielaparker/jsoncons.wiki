@@ -1,6 +1,6 @@
 If you want to use the json methods `is<T>`, `as<T>`, `add`, `set` and `operator=` to access or modify with a new type, you need to show json how to interact with that type, by extending `value_adapter`.
 
-Below is an example for extending `value_adapter` to access and modify with boost::gregorian::date values.
+Below is an example for extending `value_adapter` to access and modify with `boost::gregorian::date` values.
 
 First, you need to specialize value_adapter in namespace `jsoncons`
 
@@ -51,7 +51,7 @@ You can now access and modify json members and elements with boost dates.
         using boost::gregorian::date;
 
         json deal;
-        deal["maturity"] = date(2014,10,14);
+        deal["Maturity"] = date(2014,10,14);
 
         json observation_dates(json::an_array);
         observation_dates.add(date(2014,2,14));
@@ -59,7 +59,7 @@ You can now access and modify json members and elements with boost dates.
 
 		deal["ObservationDates"] = std::move(observation_dates);
 
-        date maturity = deal["maturity"].as<date>();
+        date maturity = deal["Maturity"].as<date>();
         std::cout << "Maturity: " << maturity << std::endl << std::endl;
 
         std::cout << "Observation dates: " << std::endl << std::endl;
@@ -71,4 +71,22 @@ You can now access and modify json members and elements with boost dates.
             std::cout << *it << std::endl;
 			++it;
         }
+        std::cout << std::endl;
+
+        std::cout << pretty_print(deal) << std::endl;
+    }
+
+The output is
+
+    Maturity: 2014-Oct-14
+
+    Observation dates:
+
+    "2014-02-14"
+    "2014-02-21"
+
+    {
+        "Maturity":"2014-10-14",
+        "ObservationDates":
+        ["2014-02-14","2014-02-21"]
     }
