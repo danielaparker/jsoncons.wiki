@@ -115,6 +115,9 @@ Destroys all values and deletes all memory allocated for strings, arrays, and ob
 
 ### Assignment operator
 
+    template <class T>
+    json& operator=(T rhs);
+
     json& operator=(json rhs);
 Supports copy and move assignment
 
@@ -261,6 +264,9 @@ Removes all elements from an array value whose index is between `from_index`, th
     void remove_member(const std::string& name)
 Remove a member from a `json` object
 
+    template <typename T>
+    void set(const std::string& name, T val)
+
     void set(const std::string& name, const json& val)
     void set(std::string&& name, json&& val)
 Inserts a new member or replaces an existing member in a json object.
@@ -268,6 +274,9 @@ Inserts a new member or replaces an existing member in a json object.
     template <class T>
     void set_custom_data(const std::string& name, const T& value)
 Inserts custom data of type `T` into a json object.
+
+    template <typename T>
+    void add(T val)
 
     void add(const json& val)
     void add(json&& val)
