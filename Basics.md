@@ -204,7 +204,7 @@ The output is
 
     for (auto it = arr.begin_elements(); it != arr.end_elements(); ++it)
     {
-        std::cout << it->as_string() << std::endl;
+        std::cout << it->as<std::string>() << std::endl;
     }
 
 The output is
