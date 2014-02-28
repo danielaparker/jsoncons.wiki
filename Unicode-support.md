@@ -43,4 +43,28 @@ The output is
     Output:   ["?\u07FF\u0800"]
     Hex dump: [0x7f 0xdf 0xbf 0xe0 0xa0 0x80]
 
+### Reading escaped unicode into utf8 encodings and writing back escaped unicode
+
+    string input = "[\"\\u8A73\\u7D30\\u95B2\\u89A7\\uD800\\uDC01\\u4E00\"]";
+    json value = json::parse_string(input);
+    output_format format;
+    format.escape_all_non_ascii(true);
+    string output = value.to_string(format);
+
+    std::cout << "Input:" << std::endl;
+    std::cout << input << std::endl;
+    std::cout << std::endl;
+    std::cout << "Output:" << std::endl;
+    std::cout << output << std::endl;
+
+Note that we get the same text as what we started with.
+
+    Input:
+    ["\u8A73\u7D30\u95B2\u89A7\uD800\uDC01\u4E00"]
+
+    Output:
+    ["\u8A73\u7D30\u95B2\u89A7\uD800\uDC01\u4E00"]
+
 ## Wide character support for UTF16 and UTF32 encodings
+
+jsoncons supports wide character strings and streams with wjson and wjson_reader. It assumes `UTF16` encoding if `wchar_t` has size 2 and `UTF32` encoding if `wchar_t` has size 4.
