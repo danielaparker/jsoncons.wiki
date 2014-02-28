@@ -1,6 +1,6 @@
 ## Narrow character support for UTF8 encoding
 
-### Reading escaped unicode into utf8 encodings and writing back escaped unicode (I)
+### Reading escaped unicode into utf8 encodings and writing back escaped unicode
 
     string inputStr("[\"\\u007F\\u07FF\\u0800\"]");
     std::cout << "Input:    " << inputStr << std::endl;
@@ -45,7 +45,7 @@ The output is
 
 Since the escaped unicode consists of a control character (0x7f) and non-ascii, we get back the same text as what we started with.
 
-### Reading escaped unicode into utf8 encodings and writing back escaped unicode (II)
+### Reading escaped unicode into utf8 encodings and writing back escaped unicode (with continuations)
 
     string input = "[\"\\u8A73\\u7D30\\u95B2\\u89A7\\uD800\\uDC01\\u4E00\"]";
     json value = json::parse_string(input);
