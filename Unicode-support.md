@@ -69,7 +69,7 @@ Since all of the escaped unicode is non-ascii, we get back the same text as what
 
 ## Wide character support for UTF16 and UTF32 encodings
 
-jsoncons supports wide character strings and streams with wjson and wjson_reader. It assumes `UTF16` encoding if `wchar_t` has size 2 and `UTF32` encoding if `wchar_t` has size 4.
+jsoncons supports wide character strings and streams with `wjson` and `wjson_reader`. It assumes `UTF16` encoding if `wchar_t` has size 2 and `UTF32` encoding if `wchar_t` has size 4.
 
     using jsoncons::wjson;
 
@@ -82,3 +82,39 @@ jsoncons supports wide character strings and streams with wjson and wjson_reader
 The output is
 
     {"field1":"test","field2":3.9,"field3":true}
+
+### Escaped unicode
+
+    wstring input = L"[\"\\u007F\\u07FF\\u0800\"]";
+    std::wistringstream is(input);
+
+    wjson val = wjson::parse(is);
+
+    wstring s = val[0].as<wstring>();
+    std::cout << "length=" << s.length() << std::endl;
+    std::cout << "Hex dump: [";
+    for (size_t i = 0; i < s.size(); ++i)
+    {
+        if (i != 0)
+            std::cout << " ";
+        uint32_t u(s[i] >= 0 ? s[i] : 256 + s[i] );
+        std::cout << "0x"  << std::hex<< std::setfill('0') << std::setw(2) << u;
+    }
+    std::cout << "]" << std::endl;
+
+    std::wofstream os("output/xxx.txt");
+    os.imbue(std::locale(os.getloc(), new std::codecvt_utf8_utf16<wchar_t>));
+    
+    woutput_format format;
+    format.escape_all_non_ascii(true);
+
+    os << pretty_print(val,format) << L"\n";
+
+The output is
+
+    length=3
+    Hex dump: [0x7f 0x7ff 0x800]
+
+and the file `xxx.txt` contains
+    
+    ["\u007F\u07FF\u0800"]    
