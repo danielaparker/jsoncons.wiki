@@ -57,7 +57,7 @@ The output is
     std::cout << "Output:" << std::endl;
     std::cout << output << std::endl;
 
-Note that since all of the escaped unicode is non-ascii, we get back the same text as what we started with.
+In this case since all of the escaped unicode is non-ascii, we get back the same text as what we started with.
 
     Input:
     ["\u8A73\u7D30\u95B2\u89A7\uD800\uDC01\u4E00"]
