@@ -43,4 +43,4 @@ The output is
     Output:   ["?\u07FF\u0800"]
     Hex dump: [0x7f 0xdf 0xbf 0xe0 0xa0 0x80]
 
-## Wide character support for UTF8 encoding
+## Wide character support for UTF16 and UTF32 encodings
