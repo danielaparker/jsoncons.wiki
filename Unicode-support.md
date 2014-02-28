@@ -2,7 +2,7 @@
 
 In the Linux and web worlds, `UTF-8` is the dominant character encoding.
 
-Note that (at least in MSVC) you cannot open a Windows file with a Unicode name using the standard 
+Note that (at least in MSVS) you cannot open a Windows file with a Unicode name using the standard 
 
     std::fstream fs(const char* filename).
 
@@ -116,7 +116,7 @@ It is necessary to deal with UTF-16 character encoding in the Windows world beca
 
 Even if you choose to use wide character streams and strings to interact with the Windows API, you can still read and write to files in the more widely supported, endiness independent, UTF-8 format. To handle that you need to imbue your streams with the facet `std::codecvt_utf8_utf16`, which encapsulates the conversion between `UTF-8` and `UTF-16`.
 
-Note that (at least in MSVC) you cannot open a Windows file with a Unicode name using the standard 
+Note that (at least in MSVS) you cannot open a Windows file with a Unicode name using the standard 
 
     std::wfstream fs(const char* filename)
 
