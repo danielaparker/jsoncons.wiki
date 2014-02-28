@@ -1,5 +1,7 @@
 ## Narrow character support for UTF8 encoding
 
+In the Linux and web worlds, `UTF-8` is the dominant character encoding.
+
 ### Unicode escaping
 
     string inputStr("[\"\\u0040\\u0040\\u0000\\u0011\"]");
@@ -100,7 +102,11 @@ Since all of the escaped unicode is non-ascii, we get back the same text as what
 
 ## Wide character support for UTF16 and UTF32 encodings
 
-jsoncons supports wide character strings and streams with `wjson` and `wjson_reader`. It assumes `UTF16` encoding if `wchar_t` has size 2 and `UTF32` encoding if `wchar_t` has size 4.
+It is necessary to deal with UTF-16 character encoding in the Windows world because of lack of UTF-8 support in the Windows system API. 
+
+jsoncons supports wide character strings and streams with `wjson` and `wjson_reader`. It assumes `UTF16` encoding if `wchar_t` has size 2 (Windows) and `UTF32` encoding if `wchar_t` has size 4.
+
+Even if you choose to use wide character streams and strings to interact with the Windows API, you can still read and write to files in the more widely supported, endiness independent, UTF-8 format. You simply need to imbue your stream with a facet that handles the conversion between a UTF-8 encoded byte string and UTF-16 encoded character string, i.e. `std::codecvt_utf8_utf16`.
 
     using jsoncons::wjson;
 
