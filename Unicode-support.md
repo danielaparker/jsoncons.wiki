@@ -57,7 +57,7 @@ The output is
     std::cout << "Output:" << std::endl;
     std::cout << output << std::endl;
 
-Note that we get the same text as what we started with.
+Note that since all of the escaped unicode is non-ascii, we get back the same text as what we started with.
 
     Input:
     ["\u8A73\u7D30\u95B2\u89A7\uD800\uDC01\u4E00"]
@@ -68,3 +68,15 @@ Note that we get the same text as what we started with.
 ## Wide character support for UTF16 and UTF32 encodings
 
 jsoncons supports wide character strings and streams with wjson and wjson_reader. It assumes `UTF16` encoding if `wchar_t` has size 2 and `UTF32` encoding if `wchar_t` has size 4.
+
+    using jsoncons::wjson;
+
+    wjson root;
+    root[L"field1"] = L"test";
+    root[L"field2"] = 3.9;
+    root[L"field3"] = true;
+    std::wcout << root << L"\n";
+
+The output is
+
+    {"field1":"test","field2":3.9,"field3":true}
