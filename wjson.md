@@ -336,14 +336,14 @@ Exchanges the values of `a` and `b`
 
     wjson obj;
 
-    obj["field1"] = 1;
-    obj["field3"] = "Toronto";
+    obj[L"field1"] = 1;
+    obj[L"field3"] = L"Toronto";
 
-    double x1 = obj.has_member("field1") ? obj["field1"].as<double>() : 10.0;
-    double x2 = obj.has_member("field2") ? obj["field2"].as<double>() : 20.0;
+    double x1 = obj.has_member(L"field1") ? obj[L"field1"].as<double>() : 10.0;
+    double x2 = obj.has_member(L"field2") ? obj[L"field2"].as<double>() : 20.0;
 
-    std::wstring x3 = obj.get("field3","Montreal").as<std::wstring>();
-    std::wstring x4 = obj.get("field4","San Francisco").as<std::wstring>();
+    std::wstring x3 = obj.get(L"field3",L"Montreal").as<std::wstring>();
+    std::wstring x4 = obj.get(L"field4",L"San Francisco").as<std::wstring>();
 
     std::wcout << "x1=" << x1 << L"\n";
     std::wcout << "x2=" << x2 << L"\n";
@@ -360,12 +360,12 @@ The output is
 ### Nulls
 
     wjson obj;
-    obj["field1"] = wjson::null;
+    obj[L"field1"] = json::null;
     std::wcout << obj << L"\n";
 
 The output is 
 
-    {"field1":null}
+    {L"field1"L:null}
 
 ### Array
 
@@ -398,9 +398,9 @@ The output is
 ### Object iterator
 
     wjson obj;
-    obj["city"] = "Toronto";
-    obj["province"] = "Ontario";
-    obj["country"] = "Canada";
+    obj[L"city"] = L"Toronto";
+    obj[L"province"] = L"Ontario";
+    obj[L"country"] = L"Canada";
 
     for (auto it = obj.begin_members(); it != obj.end_members(); ++it)
     {
@@ -416,9 +416,9 @@ The output is
 ### Array iterator
 
     wjson arr(wjson::an_array);
-    arr.add("Toronto");
-    arr.add("Vancouver");
-    arr.add("Montreal");
+    arr.add(L"Toronto");
+    arr.add(L"Vancouver");
+    arr.add(L"Montreal");
 
     for (auto it = arr.begin_elements(); it != arr.end_elements(); ++it)
     {
@@ -438,13 +438,13 @@ The output is
     root["persons"] = wjson::an_array;
 
     wjson person;
-    person["first_name"] = "John";
-    person["last_name"] = "Smith";
-    person["birth_date"] = "1972-01-30";
+    person[L"first_name"] = L"John";
+    person[L"last_name"] = L"Smith";
+    person[L"birth_date"] = L"1972-01-30";
     
     wjson address;
-    address["city"] = "Toronto";
-    address["country"] = "Canada";
+    address[L"city"] = L"Toronto";
+    address[L"country"] = L"Canada";
     
     person["address"] = std::move(address);
 
@@ -490,9 +490,9 @@ The output is
     obj["field3"] = -1.79e308*1000;
 
     woutput_format format;
-    format.nan_replacement("null");
-    format.pos_inf_replacement("1e9999");
-    format.neg_inf_replacement("-1e9999");
+    format.nan_replacement(L"null");
+    format.pos_inf_replacement(L"1e9999");
+    format.neg_inf_replacement(L"-1e9999");
 
     obj.to_stream(std::wcout,format);
     std::wcout << L"\n";
