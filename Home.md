@@ -128,7 +128,7 @@ Note the following:
 - The assignment `json& book = books[i]` is to a reference, the reference identifies a [[json]] object owned by `books`. 
 - The book "Cutter's Way" has no price, so `book["price"]` throws a [[json_exception]] ("Member price not found")
 
-Instead of handling the missing price with an catch clause, let's use an accessor that evaluates to a string and substitutes "N/A" for the missing price: 
+Instead of handling the missing price in a catch clause, let's use an accessor that evaluates to a string and substitutes "N/A" for the missing price: 
 
     json books = json::parse_file("input/books.json");
 
