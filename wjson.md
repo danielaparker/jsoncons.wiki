@@ -310,14 +310,14 @@ Returns `true` if two wjson objects do not compare equal, `false` otherwise.
     std::wstring to_string() const
 Inserts wjson value into string.
 
-    std::wstring to_string(const output_format& format) const
-Inserts wjson value into string using specified [output_format](output_format).
+    std::wstring to_string(const woutput_format& format) const
+Inserts wjson value into string using specified [woutput_format](woutput_format).
 
     std::wostream& to_stream(std::wostream& os) const
 Inserts wjson value into stream with default output format.
 
-    std::wostream& to_stream(std::wostream<Char> os, const output_format& format) const
-Inserts wjson value into stream using specified [output_format](output_format).
+    std::wostream& to_stream(std::wostream<Char> os, const woutput_format& format) const
+Inserts wjson value into stream using specified [woutput_format](woutput_format).
 
     void to_stream(json_output_handler& handler) const
 Reports JSON related events for JSON objects, arrays, object members and array elements to a [json_output_handler](json_output_handler), such as a [json_serializer](json_serializer).
@@ -345,10 +345,10 @@ Exchanges the values of `a` and `b`
     std::wstring x3 = obj.get("field3","Montreal").as<std::wstring>();
     std::wstring x4 = obj.get("field4","San Francisco").as<std::wstring>();
 
-    std::cout << "x1=" << x1 << std::endl;
-    std::cout << "x2=" << x2 << std::endl;
-    std::cout << "x3=" << x3 << std::endl;
-    std::cout << "x4=" << x4 << std::endl;
+    std::wcout << "x1=" << x1 << L"\n";
+    std::wcout << "x2=" << x2 << L"\n";
+    std::wcout << "x3=" << x3 << L"\n";
+    std::wcout << "x4=" << x4 << L"\n";
 
 The output is
 
@@ -361,7 +361,7 @@ The output is
 
     wjson obj;
     obj["field1"] = wjson::null;
-    std::cout << obj << std::endl;
+    std::wcout << obj << L"\n";
 
 The output is 
 
@@ -374,7 +374,7 @@ The output is
     arr.add(20);
     arr.add(30);
 
-    std::cout << arr << std::endl;
+    std::wcout << arr << L"\n";
 
 The output is 
 
@@ -389,7 +389,7 @@ The output is
 
     wjson arr(v.begin(),v.end());
 
-    std::cout << arr << std::endl;
+    std::wcout << arr << L"\n";
 
 The output is 
 
@@ -404,7 +404,7 @@ The output is
 
     for (auto it = obj.begin_members(); it != obj.end_members(); ++it)
     {
-        std::cout << it->name() << "=" << it->value().as<std::wstring>() << std::endl;
+        std::wcout << it->name() << "=" << it->value().as<std::wstring>() << L"\n";
     }
 
 The output is
@@ -422,7 +422,7 @@ The output is
 
     for (auto it = arr.begin_elements(); it != arr.end_elements(); ++it)
     {
-        std::cout << it->as<std::wstring>() << std::endl;
+        std::wcout << it->as<std::wstring>() << L"\n";
     }
 
 The output is
@@ -450,7 +450,7 @@ The output is
 
     root["persons"].add(std::move(person));
 
-    std::cout << pretty_print(root) << std::endl;
+    std::wcout << pretty_print(root) << L"\n";
 
 The output is
 
@@ -476,7 +476,7 @@ The output is
     obj["field1"] = std::sqrt(-1.0);
     obj["field2"] = 1.79e308*1000;
     obj["field3"] = -1.79e308*1000;
-    std::cout << obj << std::endl;
+    std::wcout << obj << L"\n";
 
 The output is
 
@@ -489,13 +489,13 @@ The output is
     obj["field2"] = 1.79e308*1000;
     obj["field3"] = -1.79e308*1000;
 
-    output_format format;
+    woutput_format format;
     format.nan_replacement("null");
     format.pos_inf_replacement("1e9999");
     format.neg_inf_replacement("-1e9999");
 
-    obj.to_stream(std::cout,format);
-    std::cout << std::endl;
+    obj.to_stream(std::wcout,format);
+    std::wcout << L"\n";
 
 The output is
 
@@ -508,12 +508,12 @@ The output is
     obj["field2"] = 1.79e308*1000;
     obj["field3"] = -1.79e308*1000;
 
-    output_format format;
+    woutput_format format;
     format.replace_nan(false);
     format.replace_inf(false);
 
-    obj.to_stream(std::cout,format);
-    std::cout << std::endl;
+    obj.to_stream(std::wcout,format);
+    std::wcout << L"\n";
 
 The (illegal) wjson output produced by Visual Studio 2010 is
 
