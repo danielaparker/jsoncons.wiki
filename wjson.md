@@ -324,7 +324,7 @@ Reports JSON related events for JSON objects, arrays, object members and array e
 
 ### Non-member overloads
 
-    ostream& operator<< (ostream& os, const wjson& val)
+    std::wostream& operator<< (std::wostream& os, const wjson& val)
 Inserts wjson value into stream.
 
     void swap(wjson& a, wjson& b)
