@@ -12,8 +12,6 @@ The `json` class is an instantiation of the `basic_json` class template that use
 
 [[member_type]] stores a name and a json value
 
-    null_type
-
     object
 
     array
@@ -67,44 +65,47 @@ Makes a multidimensional array with the number of dimensions specified as a temp
     explicit json()
 Constructs an empty json object. 
 
-    json(const json& val);
+    json(const json& val)
 Constructs a copy of val
 
-    json(json&& val);
+    json(json&& val)
 Acquires the contents of val, leaving val a `null` value
 
-    json(double val);
+    json(double val)
 Constructs a `double` value
 
-    json(int val);
+    json(int val)
 Constructs a `integer` value
 
-    json(unsigned int val);
+    json(unsigned int val)
 Constructs a `unsigned integer` value
 
-    json(long val);
+    json(long val)
 Constructs a `integer` value
 
-    json(unsigned long val);
+    json(unsigned long val)
 Constructs a `unsigned integer` value
 
-    json(long long val);
+    json(long long val)
 Constructs a `integer` value
 
-    json(unsigned long long val);
+    json(unsigned long long val)
 Constructs a `unsigned integer` value
 
-    json(const std::string& val);
+    json(const std::string& val)
 Constructs a `string` value
 
-    json(char val);
+    json(char val)
 Constructs a `string` value that has one character
 
-    json(bool val);
+    json(bool val)
 Constructs a `true` or `false` value
 
+    json(jsoncons::null_type)
+Constructs a `null` value
+
     template <class InputIterator>
-    json(InputIterator first, InputIterator last);
+    json(InputIterator first, InputIterator last)
 
 Constructs a json array with the elements in the range [first,last).
 
@@ -116,9 +117,9 @@ Destroys all values and deletes all memory allocated for strings, arrays, and ob
 ### Assignment operator
 
     template <class T>
-    json& operator=(T rhs);
+    json& operator=(T rhs)
 
-    json& operator=(json rhs);
+    json& operator=(json rhs)
 Supports copy and move assignment
 
 ### Iterators
@@ -175,7 +176,7 @@ Returns `true` if json value is of type `T`, `false` otherwise.
 `is<float>` and `is<double>` returns true if the json value is of floating point type and within the range of the template type, `false` otherwise.  
 `is<std::string>` returns `true` if the json value is of string type, `false` otherwise.  
 `is<bool>` returns `true` if the json value is of boolean type, `false` otherwise.  
-`is<json::null_type>` returns `true` if the json value is null, `false` otherwise.  
+`is<jsoncons::null_type>` returns `true` if the json value is null, `false` otherwise.  
 `is<json::object>` returns `true` if the json value is an object, `false` otherwise.  
 `is<json::array>` returns `true` if the json value is an array, `false` otherwise.  
 `is<json::custom_type>` returns `true` if the json value is a custom type, `false` otherwise.
@@ -318,7 +319,7 @@ Inserts json value into stream with default output format.
     std::ostream& to_stream(std::ostream<Char> os, const output_format& format) const
 Inserts json value into stream using specified [output_format](output_format).
 
-    void to_stream(json_output_handler& handler) const;
+    void to_stream(json_output_handler& handler) const
 Reports JSON related events for JSON objects, arrays, object members and array elements to a [json_output_handler](json_output_handler), such as a [json_serializer](json_serializer).
 
 ### Non-member overloads
@@ -328,6 +329,11 @@ Inserts json value into stream.
 
     void swap(json& a, json& b)
 Exchanges the values of `a` and `b`
+
+### Deprecated member types
+
+    null_type
+typedefed to `jsoncons::null_type` for backwards compatability, use `jsoncons::null_type` instead
 
 ### Deprecated methods
 
@@ -554,75 +560,3 @@ The output is
 The (illegal) json output produced by Visual Studio 2010 is
 
     {"field1":-1.#IND,"field2":1.#INF,"field3":-1.#INF}
-
-### Unicode escaping
-
-    string inputStr("[\"\\u0040\\u0040\\u0000\\u0011\"]");
-    std::cout << "Input:    " << inputStr << std::endl;
-
-    json arr = json::parse_string(inputStr);
-    std::string str = arr[0].as<std::string>();
-    std::cout << "Hex dump: [";
-    for (size_t i = 0; i < str.size(); ++i)
-    {
-        unsigned int val = static_cast<unsigned int>(str[i]);
-        if (i != 0)
-        {
-            std::cout << " ";
-        }
-        std::cout << "0x" << std::setfill('0') << std::setw(2) << std::hex << val;
-    }
-    std::cout << "]" << std::endl;
-
-    std::ostringstream os;
-    os << arr;
-    std::cout << "Output:   " << os.str() << std::endl;
-
-The output is
-
-    Input:    ["\u0040\u0040\u0000\u0011"]
-    Hex dump: [0x40 0x40 0x00 0x11]
-    Output:   ["@@\u0000\u0011"]
-
-### Output escaping of non-ASCII UTF8 octets (optional)
-
-    string inputStr("[\"\\u007F\\u07FF\\u0800\"]");
-    std::cout << "Input:    " << inputStr << std::endl;
-
-    json arr = json::parse_string(inputStr);
-    std::string s = arr[0].as<std::string>();
-    std::cout << "Hex dump: [";
-    for (size_t i = 0; i < s.size(); ++i)
-    {
-        if (i != 0)
-            std::cout << " ";
-        unsigned int u(s[i] >= 0 ? s[i] : 256 + s[i] );
-        std::cout << "0x"  << std::hex<< std::setfill('0') << std::setw(2) << u;
-    }
-    std::cout << "]" << std::endl;
-    
-    std::ostringstream os;
-    output_format format;
-    format.escape_all_non_ascii(true);
-    arr.to_stream(os,format);
-    std::string outputStr = os.str();
-    std::cout << "Output:   " << os.str() << std::endl;
-
-    json arr2 = json::parse_string(outputStr);
-    std::string s2 = arr2[0].as<std::string>();
-    std::cout << "Hex dump: [";
-    for (size_t i = 0; i < s2.size(); ++i)
-    {
-        if (i != 0)
-            std::cout << " ";
-        unsigned int u(s2[i] >= 0 ? s2[i] : 256 + s2[i] );
-        std::cout << "0x"  << std::hex<< std::setfill('0') << std::setw(2) << u;
-    }
-    std::cout << "]" << std::endl;
-
-The output is
-
-    Input:    ["\u007F\u07FF\u0800"]
-    Hex dump: [0x7f 0xdf 0xbf 0xe0 0xa0 0x80]
-    Output:   ["?\u07FF\u0800"]
-    Hex dump: [0x7f 0xdf 0xbf 0xe0 0xa0 0x80]
