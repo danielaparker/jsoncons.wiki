@@ -28,23 +28,23 @@ All core jsoncons classes and functions are in namespace `jsoncons`. Extensions 
 
 ### Roadmap
 
-[[Roadmap]]
+[Roadmap](Roadmap)
 
 ### Tutorial
 
-[[Basics]]
+[Basics](Basics)
 
-[[Unicode support]]
+[Unicode support](Unicode support)
 
-[[Arrays]]
+[Arrays](Arrays)
 
-[[Introspection]]
+[Introspection](Introspection)
 
-[[Extensibility]]
+[Extensibility](Extensibility)
 
-[[Custom data]]
+[Custom data](Custom data)
 
-[[Transforming JSON with filters]]
+[Transforming JSON with filters](Transforming JSON with filters)
 
 ### Classes
 
@@ -54,19 +54,22 @@ All core jsoncons classes and functions are in namespace `jsoncons`. Extensions 
 [json_serializer](json_serializer)  
 [wjson_serializer](wjson_serializer)
 
-[[output_format]]
+[output_format](output_format)
+[woutput_format](woutput_format)
 
-[[json_reader]]
+[json_reader](json_reader)
+[wjson_reader](wjson_reader)
 
-[[json_deserializer]]
+[json_deserializer](json_deserializer)
+[wjson_deserializer](wjson_deserializer)
 
 ### Extensions
 
 #### csv
 
-[[csv_reader]]
+[csv_reader](csv_reader)
 
-[[csv_serializer]]
+[csv_serializer](csv_serializer)
 
 ## Examples
 
@@ -126,8 +129,8 @@ The output is
 
 Note the following:
 
-- The assignment `json& book = books[i]` is to a reference, the reference identifies a [[json]] object owned by `books`. 
-- The book "Cutter's Way" has no price, so `book["price"]` throws a [[json_exception]] ("Member price not found")
+- The assignment `json& book = books[i]` is to a reference, the reference identifies a [json](json) object owned by `books`. 
+- The book "Cutter's Way" has no price, so `book["price"]` throws a [json_exception](json_exception) ("Member price not found")
 
 Instead of handling the missing price in a catch clause, let's use an accessor that evaluates to a string and substitutes "N/A" for the missing price: 
 
