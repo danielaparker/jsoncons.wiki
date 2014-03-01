@@ -1,6 +1,9 @@
     template <typename Char>
     jsoncons::basic_parsing_context<Char>
 
+    typedef basic_parsing_context<Char> parsing_context;
+    typedef wbasic_parsing_context<Char> wparsing_context;
+
 Provides contextual information for the element being parsed. This information may be used for error reporting.
 
 ### Header
