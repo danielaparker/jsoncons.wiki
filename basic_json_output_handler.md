@@ -1,4 +1,4 @@
-    jsoncons::json_output_handler
+    jsoncons::basic_json_output_handler
 
     template <typename Char>
     class basic_json_output_handler
