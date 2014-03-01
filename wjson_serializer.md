@@ -1,6 +1,6 @@
     jsoncons::wjson_serializer
 
-The `wjson_serializer` class is an instantiation of the `basic_json_serializer` class template that uses wchar_t as the character type. It implements [json_output_handler](basic_json_output_handler) and supports pretty print serialization.
+The `wjson_serializer` class is an instantiation of the `basic_json_serializer` class template that uses wchar_t as the character type. It implements [wjson_output_handler](basic_json_output_handler) and supports pretty print serialization.
 
 ### Header
 
@@ -8,7 +8,7 @@ The `wjson_serializer` class is an instantiation of the `basic_json_serializer` 
 
 ### Implemented interfaces
 
-[json_output_handler](basic_json_output_handler)
+[wjson_output_handler](basic_json_output_handler)
 
 ### Constructors
 
