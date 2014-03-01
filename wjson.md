@@ -1,5 +1,7 @@
     jsoncons::wjson
 
+    typedef basic_json<wchar_t,storage<wchar_t>> wjson;
+
 The `wjson` class is an instantiation of the `basic_json` class template that uses `wchar_t` as the character type.
 
 ### Header
