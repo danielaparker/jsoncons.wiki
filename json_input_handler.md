@@ -1,80 +1,108 @@
-    jsoncons::json_output_handler
-
-The `json_output_handler` class is an instantiation of the `basic_json_output_handler` class template that uses char as the character type. It is a pure virtual class that defines an interface for a JSON writer.
+    template <typename Char>
+    jsoncons::basic_json_input_handler
 
 ### Header
 
-    #include "jsoncons/json_output_handler.hpp"
+    #include "jsoncons/json_input_handler.hpp"
 
 ### Overloaded methods
 
-    void value(const std::string& value)
-Send notification of a `string` value
+    void value(const std::basic_string<Char>& value, const basic_parsing_context<Char>& context)
+Send notification of a string value. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    void value(float value)
-Send notification of a float number
+    void value(null_type, const basic_parsing_context<Char>& context)
+Send notification of a null value. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    void value(double value)
-Send notification of a double number
+    void value(float value, const basic_parsing_context<Char>& context)
+Send notification of a float number. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    void value(int value)
-Send notification of an int number
+    void value(double value, const basic_parsing_context<Char>& context)
+Send notification of a double number. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    void value(unsigned int value)
-Send notification of an unsigned int number
+    void value(int value, const basic_parsing_context<Char>& context)
+Send notification of an int number. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    void value(long value)
-Send notification of a long number
+    void value(unsigned int value, const basic_parsing_context<Char>& context)
+Send notification of an unsigned int number. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    void value(unsigned long value)
-Send notification of an unsigned long number
+    void value(long value, const basic_parsing_context<Char>& context)
+Send notification of a long number. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    void value(long long value)
-Send notification of a long long number
+    void value(unsigned long value, const basic_parsing_context<Char>& context)
+Send notification of an unsigned long number. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    void value(unsigned long long value)
-Send notification of an unsigned long long number
+    void value(long long value, const basic_parsing_context<Char>& context)
+Send notification of a long long number. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    void value(bool value)
-Send notification of a boolean value
+    void value(unsigned long long value, const basic_parsing_context<Char>& context)
+Send notification of an unsigned long long number. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
+
+    void value(bool value, const basic_parsing_context<Char>& context)
+Send notification of a boolean value. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
 ### Implementing methods
 
     virtual void begin_json()
-Receive notification of the start of a JSON document
+Receive notification of the start of JSON text
 
     virtual void end_json()
-Receive notification of the end of a JSON document
+Receive notification of the end of JSON text
 
-    virtual void begin_object()
-Receive notification of the start of a JSON object
+    virtual void begin_object(const basic_parsing_context<Char>& context)
+Receive notification of the start of a JSON object. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    virtual void end_object()
-Receive notification of the end of a JSON object
+    virtual void end_object(const basic_parsing_context<Char>& context)
+Receive notification of the end of a JSON object. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    virtual void begin_array()
-Receive notification of the start of a JSON array
+    virtual void begin_array(const basic_parsing_context<Char>& context)
+Receive notification of the start of a JSON array. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    virtual void end_array()
-Receive notification of the end of a JSON object
+    virtual void end_array(const basic_parsing_context<Char>& context)
+Receive notification of the end of a JSON array. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    virtual void name(const std::string& name)
-Receive notification of the `name` of a name value pair
+    virtual void name(const std::basic_string<Char>& name, const basic_parsing_context<Char>& context)
+Receive notification of the `name` part of a name-value pair. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter.  
 
-    virtual void null_value()
-Receive notification of `null`
+    virtual void null_value(const basic_parsing_context<Char>& context)
+Receive notification of a null value. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    virtual void string_value(const std::string& value)
-Receive notification of a `string` value
+    virtual void null_value(const basic_parsing_context<Char>& context)
+Receive notification of a null value. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    virtual void double_value(double value)
-Receive notification of a floating point number
+    virtual void string_value(const std::basic_string<Char>& value, const basic_parsing_context<Char>& context)
+Receive notification of a string value. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    virtual void longlong_value(long long value)
-Receive notification of a signed integer
+    virtual void double_value(double value, const basic_parsing_context<Char>& context)
+Receive notification of a floating point number. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    virtual void ulonglong_value(unsigned long long value)
-Receive notification of a non-negative integer
+    virtual void longlong_value(long long value, const basic_parsing_context<Char>& context)
+Receive notification of a signed integer. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-    virtual void bool_value(bool value)
-Receive notification of a boolean value
+    virtual void ulonglong_value(unsigned long long value, const basic_parsing_context<Char>& context)
+Receive notification of a non-negative integer. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
+
+    virtual void bool_value(bool value, const basic_parsing_context<Char>& context)
+Receive notification of a boolean value. Contextual information including
+line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
