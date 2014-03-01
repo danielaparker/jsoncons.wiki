@@ -8,7 +8,7 @@ The `wjson_deserializer` class is an instantiation of the `basic_json_deserializ
 
 ### Base classes
 
-[wjson_input_handler](wjson_input_handler)
+[wjson_input_handler](json_input_handler)
 
 ### Constructors
 
