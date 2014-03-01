@@ -1,6 +1,9 @@
     template <typename Char>
     jsoncons::basic_json_input_handler
 
+    typedef basic_json_input_handler<char> json_input_handler
+    typedef basic_json_input_handler<wchar_t> wjson_input_handler
+
 ### Header
 
     #include "jsoncons/json_input_handler.hpp"
@@ -51,7 +54,7 @@ line and column information is provided in the [basic_parsing_context<Char>](par
 Send notification of a boolean value. Contextual information including
 line and column information is provided in the [basic_parsing_context<Char>](parsing_context) parameter. 
 
-### Implementing methods
+### Virtual methods
 
     virtual void begin_json()
 Receive notification of the start of JSON text
