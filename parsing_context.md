@@ -1,4 +1,5 @@
-    jsoncons::parsing_context
+    template <typename Char>
+    jsoncons::basic_parsing_context<Char>
 
 Provides contextual information for the element being parsed. This information may be used for error reporting.
 
@@ -19,5 +20,5 @@ Column numbers start at 1.
     virtual size_t minimum_structure_capacity() const = 0
 Provides a hint to the [[json_output_handler]] for how many elements to reserve for a json array or object
 
-    virtual const std::string& buffer() const = 0;
+    virtual const std::basic_string<Char>& buffer() const = 0;
 Returns a reference to a string buffer of text 
