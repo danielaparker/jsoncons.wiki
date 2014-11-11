@@ -52,7 +52,7 @@ The output is
         ["2014-02-14","2014-02-21"]
     }
 
-You can look in the header file `jsoncons_ext/boost/type_extensions.hpp`,
+You can look in the header file `jsoncons_ext/boost/type_extensions.hpp`
 to see the specializations of `value_adapter` that support
 the conversions. In this implementation the `boost` date values are stored in the `json` values as strings.
 
