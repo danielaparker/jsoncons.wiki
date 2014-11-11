@@ -1,6 +1,6 @@
 If you want to use the json methods `is<T>`, `as<T>`, `add`, `set` and `operator=` to access or modify with a new type, you need to show json how to interact with that type, by extending `value_adapter` in the `jsoncons` namespace.
 
-For example, by including the header file `jsoncons_ext/boost/type_extensions.hpp`, you can access and modify `json` values with `boost::gregorian::date` values.
+For example, by including the header file `jsoncons_ext/boost/type_extensions.hpp`, you can access and modify `json` values with `boost::gregorian` dates.
 
     #include "jsoncons/json.hpp"
     #include "jsoncons_ext/boost/type_extensions.hpp"
