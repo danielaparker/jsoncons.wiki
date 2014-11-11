@@ -53,8 +53,8 @@ The output is
     }
 
 You can look in the header file `jsoncons_ext/boost/type_extensions.hpp`
-to see the specializations of `value_adapter` that support
-the conversions. In this implementation the `boost` date values are stored in the `json` values as strings.
+to see how the specializations of `value_adapter` that support
+the conversions work. In this implementation the `boost` date values are stored in the `json` values as strings.
 
     namespace jsoncons
     {
