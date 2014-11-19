@@ -1,5 +1,3 @@
-# X
-
 Suppose you have a JSON address book that looks like this
 
     {
