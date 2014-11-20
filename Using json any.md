@@ -1,3 +1,7 @@
+jsoncons provides a class json::any that can contain a value of 
+any type as long as that type supports copy construction and 
+assignment.
+
     #include "jsoncons/json.hpp"
     #include <boost/numeric/ublas/matrix.hpp>
 
@@ -7,9 +11,9 @@
 
 ### Inserting a boost matrix into a json object
 
-You may want to insert a custom data type such as a boost matrix into a `json` object, 
-and later access it by name. You can do so with the `set_custom_data` and `custom_data` 
-methods, like this:
+You may want to insert say a boost matrix into a `json` object, 
+and later access it by name. You can do so by wrapping it in
+a json::any value, like this:
 
     json obj;
 
@@ -19,15 +23,11 @@ methods, like this:
     A(1,0) = 3;
     A(1,1) = 4;
 
-    obj.set_custom_data("mydata",A);
+    obj.set("mydata",json::any(A));
 
-    matrix<double>& B = obj["mydata"].custom_data<matrix<double>>();
-    B(0,0) = 5;
+    matrix<double> B = obj["mydata"].as<json::any>.cast<matrix<double>>();
 
-Note that `B` is a reference to the matrix data in the `json` object, and changes to `B` 
-will be reflected in the `json` object (but not in `A`.)
-
-### Serializing the custom data
+### Serializing a json `any` value
  
 By default, if you write the json object containing your boost matrix to a stream
 
@@ -73,7 +73,7 @@ You'll need to include this header file in every file that inserts a boost matri
 
 Now when you write the json object to the stream, the output is
 
-    {"mydata":[[5,2],[3,4]]}
+    {"mydata":[[1,2],[3,4]]}
 
 or with pretty printing
 
@@ -84,14 +84,14 @@ the output becomes
     {
         "mydata":
         [
-            [5,2],
+            [1,2],
             [3,4]
         ]
     }
 
 ### Adding a boost matrix to a json array
 
-You may also want to add a custom data type to a `json` array. You can do this with 
+You may also want to add a json `any` value to a `json` array. You can do this with 
 the `add_custom_data' method.
 
     json arr(json::an_array);
@@ -106,8 +106,8 @@ the `add_custom_data' method.
     B(1,0) = 7;
     B(1,1) = 8;
 
-    arr.add_custom_data(A);
-    arr.add_custom_data(B);
+    arr.add(json::any(A));
+    arr.add(json::any(B));
 
     std::cout << pretty_print(arr) << std::endl;
 
