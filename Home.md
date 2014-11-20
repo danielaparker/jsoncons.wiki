@@ -24,7 +24,7 @@ All core jsoncons classes and functions are in namespace `jsoncons`. Extensions 
 - Supports reading multiple json objects from a stream
 - Supports optional escaping of non-ascii UTF-8 octets
 - Allows extensions to the types accepted by the <code>json</code> class accessors and modifiers
-- Supports storing custom data types in a json object, with specialized serialization
+- Supports storing "any" values in a json object or array, with specialized serialization
 - Supports reading (writing) JSON values from (to) CSV files
 
 ### Roadmap
@@ -35,15 +35,15 @@ All core jsoncons classes and functions are in namespace `jsoncons`. Extensions 
 
 [Basics](Basics)
 
-[Unicode support](Unicode support)
+[Unicode support](Unicode%20support)
 
 [Arrays](Arrays)
 
 [Introspection](Introspection)
 
-[Extensibility](Extensibility)
+[Type Extensibility](Type%20Extensibility)
 
-[Custom data](Custom data)
+[Using json any](Using%20json%20any)
 
 [Transforming JSON with filters](Transforming%20JSON%20with%20filters)
 
@@ -295,3 +295,4 @@ The output is
 Thanks to Marc Chevrier for contributing implementations for the json `is<T>` and `as<T>` methods, and the `make_array<N>` template implementation.
 
 I'm grateful to Marc Chevrier and Pedro Larroy for keeping a watchful eye that all continues to go well in GCC and clang environments, and contributing bug fixes. 
+
