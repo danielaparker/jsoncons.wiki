@@ -15,7 +15,7 @@ The `json` class is an instantiation of the `basic_json` class template that use
 [member_type](json_member_type) stores a name and a json value
 
     any
-[any](json any) can contain any value that supports copy construction and assignment.
+[any](json%20any) can contain any value that supports copy construction and assignment.
 
     object
 
@@ -229,6 +229,7 @@ Returns `true` if the json value is an array and each element is of type `T`, `f
     bool is_object() const
     bool is_array() const
     bool is_any() const
+Non-generic 'is' methods
 
     json& operator[](size_t i)
     const json& operator[](size_t i) const
