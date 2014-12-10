@@ -17,7 +17,7 @@ Suppose you have a JSON address book that looks like this
 
 Now suppose you want to break the name into a first name and last name, and report a warning when `name` does not contain a space or tab separator. Pretend that the file `address-book.json` is too large to hold in memory.
 
-You can achieve the desired result by subclassing the [json_filter](basic_json_filter) class, overriding the default methods for name and string value event notifications, and delegating modified event notifications to the parent [json_input_handler](json_input_handler) (which in this example will forward them to a [json_serializer](json_serializer).) 
+You can achieve the desired result by subclassing the [json_filter](json_filter) class, overriding the default methods for name and string value event notifications, and delegating modified event notifications to the parent [json_input_handler](json_input_handler) (which in this example will forward them to a [json_serializer](json_serializer).) 
 
     #include "jsoncons/json_serializer.hpp"
     #include "jsoncons/json_filter.hpp"
@@ -37,42 +37,44 @@ You can achieve the desired result by subclassing the [json_filter](basic_json_f
         {
         }
 
-        virtual void name(const std::string& name, const parsing_context& context)
+    virtual void write_name(const char* p, int length, const parsing_context& context)
+    {
+        string name(p,length);
+        name_ = name;
+        if (name != "name")
         {
-            name_ = name;
-            if (name != "name")
-            {
-                parent().name(name,context);
-            }
+            parent().write_name(p, length, context);
         }
+    }
 
-        virtual void string_value(const std::string& value, const parsing_context& context)
+    virtual void write_string(const char* p, int length, const parsing_context& context)
+    {
+		string value(p,length);
+        if (name_ == "name")
         {
-            if (name_ == "name")
+            size_t end_first = value.find_first_of(" \t");
+            size_t start_last = value.find_first_not_of(" \t", end_first);
+            parent().name("first-name", context);
+            std::string first = value.substr(0, end_first);
+            parent().value(first, context); // use convenience overload
+            if (start_last != std::string::npos)
             {
-                size_t end_first = value.find_first_of(" \t");
-                size_t start_last = value.find_first_not_of(" \t",end_first);
-                parent().name("first-name",context);
-                std::string first = value.substr(0,end_first);
-                parent().value(first,context);
-                if (start_last != std::string::npos)
-                {
-                    parent().name("last-name",context);
-                    std::string last = value.substr(start_last);
-                    parent().value(last,context);
-                }
-                else
-                {
-                    std::cerr << "Incomplete name \"" << value
-                              << "\" at line " << context.line_number()
-                              << " and column " << context.column_number() << std::endl;
-                }
+                parent().name("last-name", context);
+                std::string last = value.substr(start_last);
+                parent().value(last, context); // use convenience overload
             }
             else
             {
-                parent().value(value,context);
+                std::cerr << "Incomplete name \"" << value
+                   << "\" at line " << context.line_number()
+                   << " and column " << context.column_number() << std::endl;
             }
         }
+        else
+        {
+            parent().write_string(p, length, context);
+        }
+    }
     private:
         std::string name_;
     };
