@@ -1,6 +1,6 @@
     jsoncons_ext::csv::csv_serializer
 
-The `csv_serializer` class is an instantiation of the `basic_csv_serializer` class template that uses char as the character type.  It implements [[json_output_handler]] and supports formatting a JSON value as a [CSV file](http://tools.ietf.org/html/rfc4180).
+The `csv_serializer` class is an instantiation of the `basic_csv_serializer` class template that uses `char` as the character type.  It implements [json_output_handler](json_output_handler) and supports formatting a JSON value as a [CSV file](http://tools.ietf.org/html/rfc4180).
 
 ### Header
 
@@ -10,12 +10,12 @@ The `csv_serializer` class is an instantiation of the `basic_csv_serializer` cla
 
     csv_serializer(std::ostream& os)
 Constructs a `csv_serializer` that is associated with an output stream
-`os`. Uses default [[csv formatting parameters]].
+`os`. Uses default [csv formatting parameters](csv formatting parameters).
 
     csv_serializer(std::ostream& os,
                    const json& params)
 Constructs a `csv_serializer` that is associated with an output stream
-`os` and [[csv formatting parameters]].
+`os` and [csv formatting parameters](csv formatting parameters).
 
 ### Member functions
 
@@ -38,7 +38,7 @@ Receive notification of the start of a JSON array
     virtual void end_array()
 Receive notification of the end of a JSON object
 
-    virtual void name(const std::string& name)
+    virtual void write_name(const char* p, size_t length)
 Receive notification of the `name` of a name value pair
 
     virtual void value(const std::string& val)
@@ -56,7 +56,7 @@ Receive notification of a non-negative integer
     virtual void value(bool val)
 Receive notification of a boolean value
 
-    virtual void null_value()
+    virtual void write_null()
 Receive notification of `null`
 
 ### Examples
