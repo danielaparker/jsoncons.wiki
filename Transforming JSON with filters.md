@@ -37,7 +37,8 @@ You can achieve the desired result by subclassing the [json_filter](json_filter)
         {
         }
 
-    virtual void write_name(const char* p, int length, const parsing_context& context)
+    virtual void write_name(const char* p, int length, 
+                            const parsing_context& context)
     {
         string name(p,length);
         name_ = name;
@@ -47,7 +48,8 @@ You can achieve the desired result by subclassing the [json_filter](json_filter)
         }
     }
 
-    virtual void write_string(const char* p, int length, const parsing_context& context)
+    virtual void write_string(const char* p, int length, 
+                              const parsing_context& context)
     {
         if (name_ == "name")
         {
