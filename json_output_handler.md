@@ -8,68 +8,87 @@ The `json_output_handler` class is an instantiation of the `basic_json_output_ha
 
     #include "jsoncons/json_output_handler.hpp"
 
-### Overloaded methods
+### Public interface methods
 
-    void name(const std::string& name)
-Send name event for a name value pair
+    void begin_json()
+Output begin JSON document event. Uses `do_begin_json`.
 
-    void value(const std::string& value)
-Send character data event
+    void end_json()
+Output end JSON document event. Uses `do_end_json`.
 
-    void value(null_type)
-Send `null` value event
+    void begin_object()
+Output begin JSON object event. Uses `do_begin_object`.
 
-    void value(int value)
-    void value(long value)
-    void value(long long value)
-Send signed integer value event
+    void end_object()
+Output end JSON object event. Uses `do_end_object`.
 
-    void value(unsigned int value)
-    void value(unsigned long value)
-    void value(unsigned long long value)
-Send unsigned integer value event
+    void begin_array()
+Output begin JSON array event. Uses `do_begin_array`.
 
-    void value(float value)
-    void value(double value)
-Send floating point value event
+    void end_array()
+Output end JSON array event. Uses `do_end_array`.
 
-    void value(bool value)
-Send boolean value event
+    void name(const std::string& value)
+Output name event for a name-value pair. Uses `do_name`.
 
-### Implementing methods
+    void name(const Char* p, size_t length, const basic_parsing_context<Char>& context)
+Output name event for a name-value pair. Uses `do_name`.
 
-    virtual void begin_json()
+    void string_value(const std::string& value)
+Output character data event. Uses `do_string_value`.
+
+    void string_value(const Char* p, size_t length, const basic_parsing_context<Char>& context)
+Output character data event. Uses `do_string_value`.
+
+    void longlong_value(long long value)
+Output signed integer event. Uses `do_longlong_value`.
+
+    void ulonglong_value(unsigned long long value)
+Output non-negative integer event. Uses `do_ulonglong_value`.
+
+    void double_value(double value)
+Output floating point value event. Uses `do_double_value`.
+
+    void bool_value(bool value)
+Output boolean value event. Uses `do_bool_value`.
+
+    void null_value()
+Output null value event. Uses `do_null_value`.
+
+### Private implementation methods
+
+    virtual void do_begin_json()
 Receive begin JSON document event
 
-    virtual void end_json()
+    virtual void do_end_json()
 Receive end JSON document event
 
-    virtual void end_object()
+    virtual void do_end_object()
 Receive end JSON object event
 
-    virtual void begin_array()
+    virtual void do_begin_array()
 Receive begin JSON array event
 
-    virtual void end_array()
+    virtual void do_end_array()
 Receive end JSON array event
 
-    virtual void write_name(const char* p, size_t length)
+    virtual void do_name(const char* p, size_t length)
 Receive name event for name-value pair
 
-    virtual void write_string(const char* p, size_t length)
+    virtual void do_string_value(const char* p, size_t length)
 Receive character data event
 
-    virtual void write_longlong(long long value)
+    virtual void do_longlong_value(long long value)
 Receive signed integer value event
 
-    virtual void write_ulonglong(unsigned long long value)
+    virtual void do_ulonglong_value(unsigned long long value)
 Receive non-negative integer value event
 
-    virtual void write_double(double value)
+    virtual void do_double_value(double value)
 Receive floating point value event
 
-    virtual void write_bool(bool value)
+    virtual void do_bool_value(bool value)
 Receive a boolean value event
 
-    virtual void write_null()
+    virtual void do_null_value()
 Receive a `null` value event
