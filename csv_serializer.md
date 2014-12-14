@@ -24,41 +24,6 @@ Constructs a `csv_serializer` that is associated with an output stream
 
     virtual ~json_serializer()
 
-### Event handler methods
-
-    virtual void begin_object()
-Receive begin JSON object event
-
-    virtual void end_object()
-Receive end JSON object event
-
-    virtual void begin_array()
-Receive begin JSON array event
-
-    virtual void end_array()
-Receive end JSON object event
-
-    virtual void write_name(const char* p, size_t length)
-Receive name event for name-value pair
-
-    virtual void write_string(const std::string& val)
-Receive character data event
-
-    virtual void write_longlong(long long val)
-Receive signed integer value event
-
-    virtual void write_ulonglong(unsigned long long val)
-Receive non-negative integer value event
-
-    virtual void write_double(double val)
-Receive floating point value event
-
-    virtual void write_bool(bool val)
-Receive a boolean value event
-
-    virtual void write_null()
-Receive a `null` value event
-
 ### Examples
 
 ### Serializing an array of json values to a comma delimted file
