@@ -92,4 +92,3 @@ Receive a boolean value event
 
     virtual void do_null_value()
 Receive a `null` value event
-
