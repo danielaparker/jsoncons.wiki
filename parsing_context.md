@@ -1,4 +1,4 @@
-    jsoncons::parsing_context
+   jsoncons::parsing_context
 
     typedef basic_parsing_context<char> parsing_context
 
@@ -19,7 +19,7 @@ Returns the column number to the end of the text being parsed.
 Column numbers start at 1.
 
     size_t minimum_structure_capacity() const 
-Provides a hint to the [json_output_handler](json_output_handler) for how many elements to reserve for a json array or object
+Provides a hint to the [json_input_handler](json_input_handler) for how many elements to reserve for a json array or object
 
     char last_char() const 
 Returns the last character consumed by the parser
@@ -39,3 +39,5 @@ Returns `true` if the parser has reached end-of-file
 
     virtual char do_last_char() const = 0
     
+
+
