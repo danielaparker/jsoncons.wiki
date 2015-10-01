@@ -1,4 +1,4 @@
-   jsoncons::parsing_context
+    jsoncons::parsing_context
 
     typedef basic_parsing_context<char> parsing_context
 
@@ -6,12 +6,12 @@ Provides contextual information for the element being parsed. This information m
 
 ### Header
 
-    #include "jsoncons/parse_error_handler.hpp"
+    #include "jsoncons/json_error_handler.hpp"
 
 ### Public interface methods
 
     unsigned long line_number() const
-Returns the line number to the end of the text being parsed.
+Returns the line number for the text being parsed.
 Line numbers start at 1.
 
     unsigned long column_number() const 
@@ -23,9 +23,6 @@ Provides a hint to the [json_input_handler](json_input_handler) for how many ele
 
     char last_char() const 
 Returns the last character consumed by the parser
- 
-    bool eof() const
-Returns `true` if the parser has reached end-of-file 
     
 ### Private virtual implementation methods
     
@@ -33,11 +30,10 @@ Returns `true` if the parser has reached end-of-file
 
     virtual unsigned long do_column_number() const = 0
 
-    virtual bool do_eof() const = 0
-
     virtual size_t do_minimum_structure_capacity() const = 0
 
     virtual char do_last_char() const = 0
+    
     
 
 
