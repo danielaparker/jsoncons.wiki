@@ -4,7 +4,7 @@ The enumeration values scoped by `jsoncons::json_parser_errc` define the values 
 
 ### Header
 
-    #include "jsoncons/parse_error_handler.hpp"
+    #include "jsoncons/json_error_handler.hpp"
 
 ### Member constants
 
@@ -31,3 +31,5 @@ constant                            |Description
 `invalid_unicode_escape_sequence`   |Invalid codepoint, expected four hexadecimal digits.
 `invalid_number`                    |Invalid number
 `leading_zero`                    |A number cannot have a leading zero
+
+
