@@ -1,6 +1,6 @@
-    jsoncons::json_error_handler
+    jsoncons::parse_error_handler
 
-    typedef basic_json_error_handler<char> json_error_handler
+    typedef basic_parse_error_handler<char> parse_error_handler
 
 When parsing JSON text with [json_reader](json_reader), if you need to implement
 customized error handling, you must implement this abstract class
@@ -19,23 +19,23 @@ will then report all warnings and errors through this interface.
 
     void warning(std::error_code ec,
                  const parsing_context& context) throw (json_parse_exception) = 0
-Send a warning event. An [error_code](json_parser_errc) indicates the type of error. Contextual information including
+Send a warning event. An [error_code](json_text_error_category) indicates the type of error. Contextual information including
 line and column information is provided in the [context](parsing_context) parameter. Uses `do_warning`.
 
     void error(std::error_code ec,
                const parsing_context& context) throw (json_parse_exception) = 0
-Send an error event, possibly recoverable. An [error_code](json_parser_errc) indicates the type of error. Contextual information including
+Send an error event, possibly recoverable. An [error_code](json_text_error_category) indicates the type of error. Contextual information including
 line and column information is provided in the [context](parsing_context) parameter.  Uses `do_error`.
 
 ### Private virtual implementation methods
 
     virtual void do_warning(std::error_code ec,
                             const parsing_context& context) throw (json_parse_exception) = 0
-Receive a warning event. An [error_code](json_parser_errc) indicates the type of error. Contextual information including
+Receive a warning event. An [error_code](json_text_error_category) indicates the type of error. Contextual information including
 line and column information is provided in the [context](parsing_context) parameter.
 
     virtual void do_error(std::error_code ec,
                           const parsing_context& context) throw (json_parse_exception) = 0
-Receive an error event, possibly recoverable. An [error_code](json_parser_errc) indicates the type of error. Contextual information including
+Receive an error event, possibly recoverable. An [error_code](json_text_error_category) indicates the type of error. Contextual information including
 line and column information is provided in the [context](parsing_context) parameter. 
     
