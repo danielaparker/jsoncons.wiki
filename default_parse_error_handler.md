@@ -1,19 +1,19 @@
-    jsoncons::default_json_error_handler
+    jsoncons::default_parse_error_handler
 
-    typedef default_basic_json_error_handler<char> default_json_error_handler
+    typedef default_basic_parse_error_handler<char> default_parse_error_handler
 
 ### Header
 
-    #include "jsoncons/json_error_handler.hpp"
+    #include "jsoncons/parse_error_handler.hpp"
 
 ### Base class
 
-[json_error_handler](json_error_handler)  
+[parse_error_handler](parse_error_handler)  
   
 ### Static memebr functions
   
-    static json_error_handler& instance()   
-Returns a singleton instance of a `default_json_error_handler`       
+    static parse_error_handler& instance()   
+Returns a singleton instance of a `default_parse_error_handler`       
 
 ### Private virtual implementation methods
 
