@@ -12,15 +12,15 @@ The `csv_reader` class is an instantiation of the `basic_csv_reader` class templ
                json_input_handler& handler)
 Constructs a `csv_reader` that is associated with an input stream
 `is` of CSV text and a [json_input_handler](json_input_handler) that receives
-JSON events. Uses default [csv formatting parameters](csv formatting parameters).
+JSON events. Uses default [csv_parameters](csv_parameters).
 You must ensure that the input stream and input handler exist as long as does `csv_reader`, as `csv_reader` holds pointers to but does not own these objects.
 
     csv_reader(std::istream& is,
                json_input_handler& handler,
-               const json& params)
+               const csv_parameters& params)
 Constructs a `csv_reader` that is associated with an input stream
 `is` of CSV text, a [json_input_handler](json_input_handler) that receives
-JSON events, and [csv formatting parameters](csv formatting parameters).
+JSON events, and [csv_parameters](csv_parameters).
 You must ensure that the input stream and input handler exist as long as does `csv_reader`, as `csv_reader` holds pointers to but does not own these objects.
 
     csv_reader(std::istream& is,
@@ -29,17 +29,17 @@ You must ensure that the input stream and input handler exist as long as does `c
 Constructs a `csv_reader` that is associated with an input stream
 `is` of CSV text, a [json_input_handler](json_input_handler) that receives
 JSON events and the specified [parse_error_handler](parse_error_handler).
-Uses default [csv formatting parameters](csv formatting parameters).
+Uses default [csv_parameters](csv_parameters).
 You must ensure that the input stream, input handler, and error handler exist as long as does `csv_reader`, as `csv_reader` holds pointers to but does not own these objects.
 
     csv_reader(std::istream& is,
                json_input_handler& handler,
                parse_error_handler& err_handler,
-               const json& params)
+               const csv_parameters& params)
 Constructs a `csv_reader` that is associated with an input stream
 `is` of CSV text, a [json_input_handler](json_input_handler) that receives
 JSON events, the specified [parse_error_handler](parse_error_handler),
-and [csv formatting parameters](csv formatting parameters).
+and [csv_parameters](csv_parameters).
 You must ensure that the input stream, input handler, and error handler exist as long as does `csv_reader`, as `csv_reader` holds pointers to but does not own these objects.
 
 ### Member functions
@@ -71,7 +71,7 @@ Note
 - The first record contains a header line, but we're going to ignore that and read the entire file as an array of arrays.
 - The third record has a field value that contains an embedded comma, so it must be quoted.
 
-#### Reading the comma delimited file with csv_reader
+#### Reading the comma delimited file as an array of arrays
 
     std::string in_file = "countries.csv";
     std::ifstream is(in_file);
@@ -82,7 +82,7 @@ Note
     reader.read();
     json countries = std::move(handler.root());
 
-    std::cout << countries << std::endl;
+    std::cout << pretty_print(countries) << std::endl;
 
 #### Output 
 
@@ -110,21 +110,21 @@ Note
 - The first record is a header line, which will be used to associate data values with names
 - The fifth record has a field value that contains embedded quotes and a new line character, so it must be quoted and the embedded quotes escaped.
 
-#### Reading the tab delimited file with csv_reader
+#### Reading the tab delimited file as an array of objects
 
     std::string in_file = "employees.txt";
     std::ifstream is(in_file);
 
     json_deserializer handler;
-    json params;
-    params["field_delimiter"] = "\t";
-    params["has_header"] = true;
+    csv_parameters params;
+    params.field_delimiter = '\t';
+    params.assume_header = true;
 
     csv_reader reader(is,handler,params);
     reader.read();
     json employees = std::move(handler.root());
 
-    std::cout << employees << std::endl;
+    std::cout << pretty_print(employees) << std::endl;
 
 #### Output
 
@@ -156,5 +156,48 @@ Note
             "employee-no":"00000004",
             "note":"\"Exemplary\" employee\nDependable, trustworthy",
             "salary":"75,000.00"
+        }
+    ]
+
+
+#### Reading the comma delimited file as an array of objects with user supplied columns names
+
+Note 
+
+- The first record contains a header line, but we're going to ignore that and use our own names for the fields.
+
+    std::string in_file = "countries.csv";
+    std::ifstream is(in_file);
+
+    json_deserializer handler;
+
+    csv_parameters params;
+	params.header("Country Code,Name");
+    params.header_lines(1);
+
+    csv_reader reader(is,handler,params);
+    reader.read();
+    json countries = std::move(handler.root());
+
+    std::cout << pretty_print(countries) << std::endl;
+
+#### Output 
+
+    [
+        {
+            "Country Code":"ABW",
+            "Name":"ARUBA"
+        },
+        {
+            "Country Code":"ATF",
+            "Name":"FRENCH SOUTHERN TERRITORIES, D.R. OF"
+        },
+        {
+            "Country Code":"VUT",
+            "Name":"VANUATU"
+        },
+        {
+            "Country Code":"WLF",
+            "Name":"WALLIS & FUTUNA ISLANDS"
         }
     ]
