@@ -137,8 +137,9 @@ Destroys all values and deletes all memory allocated for strings, arrays, and ob
     template <class T>
     json& operator=(T rhs)
 
-    json& operator=(json rhs)
-Supports copy and move assignment
+    json& operator=(const json& rhs)
+    json& operator=(json&& rhs)
+Assigns a new value to a `json` variable, replacing it's current contents.
 
 ### Iterators
 
@@ -537,8 +538,7 @@ The output is
     format.pos_inf_replacement("1e9999");
     format.neg_inf_replacement("-1e9999");
 
-    obj.to_stream(std::cout,format);
-    std::cout << std::endl;
+    std::cout << print(obj,format) << std::endl;
 
 The output is
 
@@ -555,8 +555,7 @@ The output is
     format.replace_nan(false);
     format.replace_inf(false);
 
-    obj.to_stream(std::cout,format);
-    std::cout << std::endl;
+    std::cout << print(obj,format) << std::endl;
 
 The (illegal) json output produced by Visual Studio 2010 is
 
