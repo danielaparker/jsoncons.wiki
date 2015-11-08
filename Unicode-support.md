@@ -4,7 +4,7 @@ In the Linux and web worlds, `UTF-8` is the dominant character encoding.
 
 Note that (at least in MSVS) you cannot open a Windows file with a Unicode name using the standard 
 
-    std::fstream fs(const char* filename).
+    std::fstream fs(const char* filename)
 
 Instead you need to use the non standard Microsoft extension
 
@@ -61,7 +61,7 @@ Note that just the two control characters are escaped on output.
     std::ostringstream os;
     output_format format;
     format.escape_all_non_ascii(true);
-    arr.to_stream(os,format);
+    os << print(arr,format);
     std::string outputStr = os.str();
     std::cout << "Output:   " << os.str() << std::endl;
 
