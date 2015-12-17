@@ -82,8 +82,8 @@ The result is
 
 A list of sample JSON paths and results follows.
 
-JSONPath |Result
----------|--------------------------------------------------------
+JSONPath |Result|Notes
+---------|--------------------------------------------------------|------
 `$.store.book[*].author`	|All authors of books in the store
 `$..author`	            |All authors
 `$.store.*`	            |Everything in the store, including books and a bicycle.
@@ -91,7 +91,7 @@ JSONPath |Result
 `$..book[2]`	            |The third book
 `$..book[-1:]`	        |The last book in order.
 `$..book[0,1]`            |The first two books
-`$..book[:2]`	            |All books from index 0 (inclusive) to index 2 (exclusive)
+`$..book[:2]`	            |All books from index 0 (inclusive) to index 2 (exclusive)|`start` defaults to 0
 `$..book[1:2]`              |All books from index 1 (inclusive) to index 2 (exclusive)
 `$..book[-2:]`	|Last two books
 `$..book[2:]`	|Last two books
