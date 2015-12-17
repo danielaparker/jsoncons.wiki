@@ -5,6 +5,10 @@ Returns a `json` array of `json` values extracted from a root `json` structure.
 ### Header
 
     #include "jsoncons/jsonpath/jsonpath.hpp"
+
+    template<typename Char, class Alloc>
+    basic_json<Char,Alloc> json_query(const basic_json<Char,Alloc>& root, 
+                                      const std::basic_string<Char>& path);
     
 ### Examples
 
