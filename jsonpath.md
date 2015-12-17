@@ -1,3 +1,73 @@
+    jsoncons::jsonpath::json_query
+
+Returns a `json` array of `json` values extracted from a root `json` structure.
+
+### Header
+
+    #include "jsoncons/jsonpath/jsonpath.hpp"
+
+    template<typename Char, class Alloc>
+    basic_json<Char,Alloc> json_query(const basic_json<Char,Alloc>& root, 
+                                      const std::basic_string<Char>& path);
+    
+### Stefan Goessner's JsonPath
+
+JSONPath|	Description
+--------|--------------------------------
+`$`|	The root object
+`@`|	the current object
+`.` or `[]`|	Child operator
+`..`	|Recursive descent. JSONPath borrows this syntax from E4X.
+`*` |	Wildcard. All objects/elements regardless their names.
+`[]`	|Subscript operator. In JSON it is the native array operator.
+`[,]`	|JSONPath allows alternate names or array indices as a set.
+`[start:end:step]`	|Array slice operator borrowed from [ES4](http://wiki.ecmascript.org/doku.php?id=proposals:slice_syntax&s=array+slice).
+`?()`	|Applies a filter expression.
+`()`	|Filter expression.
+
+### Examples
+
+The examples below use the JSON text from [Stefan Goessner's JsonPath](http://goessner.net/articles/JsonPath/) (store.json).
+
+    { "store": {
+        "book": [ 
+          { "category": "reference",
+            "author": "Nigel Rees",
+            "title": "Sayings of the Century",
+            "price": 8.95
+          },
+          { "category": "fiction",
+            "author": "Evelyn Waugh",
+            "title": "Sword of Honour",
+            "price": 12.99
+          },
+          { "category": "fiction",
+            "author": "Herman Melville",
+            "title": "Moby Dick",
+            "isbn": "0-553-21311-3",
+            "price": 8.99
+          },
+          { "category": "fiction",
+            "author": "J. R. R. Tolkien",
+            "title": "The Lord of the Rings",
+            "isbn": "0-395-19395-8",
+            "price": 22.99
+          }
+        ],
+        "bicycle": {
+          "color": "red",
+          "price": 19.95
+        }
+      }
+    }
+
+Our first example returns all authors whose books are cheaper than $10. 
+    
+    #include "jsoncons/json.hpp"
+    #include "jsoncons_ext/jsonpath/jsonpath.hpp"
+
+    using jsoncons::json;
+    using jsoncons::pretty_print;
     using jsoncons::jsonpath::json_query;
 
     json root = json::parse_file("store.json");
