@@ -20,11 +20,11 @@ Unlike XML, the root of a JSON text is an anonymous object or array or scalar, s
 
 JSONPath expressions can use the dot–notation
 
-$.store.book[0].title
+    $.store.book[0].title
 
 or the bracket–notation
 
-$['store']['book'][0]['title']
+    $['store']['book'][0]['title']
 
 to describe input paths.
 
