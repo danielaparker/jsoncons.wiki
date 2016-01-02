@@ -1,6 +1,6 @@
     jsoncons::default_parse_error_handler
 
-    typedef default_basic_parse_error_handler<char> default_parse_error_handler
+    typedef basic_default_parse_error_handler<char> default_parse_error_handler
 
 ### Header
 
@@ -27,4 +27,9 @@ Does nothing
                           const parsing_context& context) throw (json_parse_exception)
 Throws a [json_parse_exception](json_parse_exception) with the message and the line 
 number and column number taken from the [context](parsing_context) parameter.
+
+    virtual void do_fatal_error(const std::string& error_code,
+                          std::error_code ec,
+                          const parsing_context& context) throw (json_parse_exception)
+Does nothing (base class function `fatal_error` always throws a [json_parse_exception](json_parse_exception).)
     
