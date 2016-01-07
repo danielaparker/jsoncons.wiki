@@ -1,6 +1,8 @@
     jsoncons::output_format
 
-The output_format class is an instantiation of the basic_output_format class template that uses char as the character type.
+    typedef basic_output_format<char> output_format
+
+The output_format class is an instantiation of the basic_output_format class template that uses `char` as the character type.
 
 The default floating point formatting produces digits in decimal format if possible, if not, it produces digits in exponential format. Trailing zeros are removed, except the one immediately following the decimal point. The period character (‘.’) is always used as the decimal point, non English locales are ignored.  A `precision` gives the maximum number of significant digits, the default precision is `16`. On most modern machines, 17 digits is usually enough to capture a floating-point number's value exactly, however, if you change precision to 17, there will be less space saving from removing trailing zeros, e.g. 1.1 becomes 1.1000000000000001. 
 
@@ -13,7 +15,7 @@ The modifier method `floatfield` supports setting the floatfield format flag to 
 ### Member constants
 
     default_precision
-The default precision is 16
+The default precision is 15
 
     default_indent
 The default indent is 4
@@ -25,10 +27,10 @@ Constructs an `output_format` with default values.
 
 ### Accessors
 
-    size_t indent() const
+    int indent() const
 Returns the level of indentation, the default is 4
 
-    size_t precision() const 
+    int precision() const 
 Returns the maximum number of significant digits.
 
     bool escape_all_non_ascii() const
@@ -55,12 +57,9 @@ The default is "null"
     std::string neg_inf_replacement() const 
 The default is "null"
 
-    std::ios_base::fmtflags floatfield() const
-Returns the floatfield format flag, which by default is not set. The default floating point formatting produces digits in decimal notation if possible, otherwise it produces digits in exponential notation, and all trailing zeros are removed except the one immediately following the decimal point. 
-
 ### Modifiers
 
-    void indent(size_t value)
+    void indent(int value)
 
     void escape_all_non_ascii(bool value)
 
@@ -83,29 +82,3 @@ Sets replacement text for negative infinity.
 
     void precision(size_t prec)
 
-    void floatfield(std::ios_base::fmtflags flags)
-Allows the floatfield format flag to be set to a specific notation (either `std::ios::fixed` or `std::ios::scientific`.) In the fixed and scientific notations, the precision field specifies the number of digits to display after the decimal point.
-
-### Deprecated
-
-    std::ios_base::fmtflags set_format_flags() const
-
-    std::ios_base::fmtflags unset_format_flags() const
-
-    bool indenting() const
-Use the `indenting` parameter on one of the `json_serializer` constructors.
-
-    bool truncate_trailing_zeros_notation() const
-
-    void void fixed_decimal_places(size_t prec)
-
-    void indenting(bool value)
-
-    void set_floating_point_format(fp_format format)
-
-    void set_floating_point_format(fp_format format, size_t prec)
-Use `precision(prec)` to set the maximum number of significant digits.
-
-    void set_format_flags(std::ios_base::fmtflags flags)
-
-    void unset_format_flags(std::ios_base::fmtflags flags)
