@@ -81,4 +81,3 @@ The default is "null"
 Sets replacement text for negative infinity.
 
     void precision(size_t prec)
-
