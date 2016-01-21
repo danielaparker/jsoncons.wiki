@@ -3,10 +3,7 @@
     typedef basic_json<char,std::allocator<void>> json
 
 The `json` class is an instantiation of the `basic_json` class template that uses `char` as the character type
-and `std::allocator<void>` as the allocator type. The allocator type is used to supply an allocator for dynamically allocated, 
-fixed size small objects in the `json` container, the `json` container will rebind it as necessary. The allocator type
-is not used for structures including vectors and strings that use large or variable amounts of memory, 
-these always use the default allocators.
+and `std::allocator<void>` as the allocator type. 
 
 ### Header
 
@@ -361,8 +358,47 @@ Exchanges the values of `a` and `b`
 
 As the `jsoncons` library has evolved, names have sometimes changed. To ease transition, jsoncons deprecates the old names but continues to support many of them. See the [deprecated list](deprecated) for the status of old names.
 
-### Examples
+## Examples
 
+### Range-based for loop over members of an object
+
+    json book = json::parse(R"(
+    {
+        "category" : "Fiction",
+        "title" : "Pulp",
+        "author" : "Charles Bukowski",
+        "date" : "2004-07-08",
+        "price" : 22.48,
+        "isbn" : "1852272007"  
+    }
+    )");
+
+    for (auto member: book.members())
+    {
+        std::cout << member.name() << ":" << member.value().as<string>() << std::endl;
+    } 
+
+### Range-based for loop over elements of an array
+
+    json books = json::make_array(3);
+
+    books[0]["category"] = "Fiction";
+    books[0]["title"] = "A Wild Sheep Chase: A Novel";
+    books[0]["author"] = "Haruki Murakami";
+
+    books[1]["category"] = "History";
+    books[1]["title"] = "Charlie Wilson's War";
+    books[1]["author"] = "George Crile";
+
+    books[2]["category"] = "Fiction";
+    books[2]["title"] = "Kafka on the Shore";
+    books[2]["author"] = "Haruki Murakami";
+
+    for (auto book: books.elements())
+    {
+	std::cout << book["title"].as<std::string>() << std::end;
+    } 
+    
 ### Accessors and defaults
 
     json obj;
