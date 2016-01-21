@@ -396,7 +396,7 @@ As the `jsoncons` library has evolved, names have sometimes changed. To ease tra
 
     for (auto book: books.elements())
     {
-	std::cout << book["title"].as<std::string>() << std::end;
+        std::cout << book["title"].as<std::string>() << std::end;
     } 
     
 ### Accessors and defaults
