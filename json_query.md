@@ -6,9 +6,9 @@ Returns a `json` array of `json` values selected from a root `json` structure.
 
     #include "jsoncons/jsonpath/json_query.hpp"
 
-    template<typename Char, class Alloc>
-    basic_json<Char,Alloc> json_query(const basic_json<Char,Alloc>& root, 
-                                      const std::basic_string<Char>& path);
+    template<typename CharT, class Alloc>
+    basic_json<CharT,Alloc> json_query(const basic_json<CharT,Alloc>& root, 
+                                      const std::basic_string<CharT>& path);
 
 [JsonPath](http://goessner.net/articles/JsonPath/) is a creation of Stefan Goessner. JSONPath expressions refer to a JSON text in the same way as XPath expressions refer to an XML document. 
 
@@ -22,11 +22,15 @@ JSONPath expressions can use the dot–notation
 
     $.store.book.0.title
 
-or the bracket–notation
+or the bracket–notation 
 
     $['store']['book'][0]['title']
 
-Note that only single quotes (not double quotes) are allowed inside of JSONPath expressions.
+or 
+
+    $["store"]["book"][0]["title"]
+
+Note that Stefan Goessner's original implementation only supports single quotes inside of JSONPath expressions, the jsoncons implementation supports both single quotes and double quotes.
 
 JSONPath|	Description
 --------|--------------------------------
