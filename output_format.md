@@ -4,9 +4,7 @@
 
 The output_format class is an instantiation of the basic_output_format class template that uses `char` as the character type.
 
-The default floating point formatting produces digits in decimal format if possible, if not, it produces digits in exponential format. Trailing zeros are removed, except the one immediately following the decimal point. The period character (‘.’) is always used as the decimal point, non English locales are ignored.  A `precision` gives the maximum number of significant digits, the default precision is `16`. On most modern machines, 17 digits is usually enough to capture a floating-point number's value exactly, however, if you change precision to 17, there will be less space saving from removing trailing zeros, e.g. 1.1 becomes 1.1000000000000001. 
-
-The modifier method `floatfield` supports setting the floatfield format flag to `fixed` or `scientific` with `precision` now meaning a specified number of decimal places.
+The default floating point formatting produces digits in decimal format if possible, if not, it produces digits in exponential format. Trailing zeros are removed, except the one immediately following the decimal point. The period character (‘.’) is always used as the decimal point, non English locales are ignored.  A `precision` gives the maximum number of significant digits, the default precision is `15`, which allows round-trip IEEE 754. On most modern machines, 17 digits is usually enough to capture a floating-point number's value exactly, however, if you change precision to 17, you lose round-trip, e.g. 1.1 read may become 1.1000000000000001 written. 
 
 ### Header
 
@@ -81,3 +79,42 @@ The default is "null"
 Sets replacement text for negative infinity.
 
     void precision(size_t prec)
+
+## Examples
+
+### Default NaN, inf and -inf replacement
+```c++
+    json obj;
+    obj["field1"] = std::sqrt(-1.0);
+    obj["field2"] = 1.79e308*1000;
+    obj["field3"] = -1.79e308*1000;
+    std::cout << obj << std::endl;
+```
+The output is
+```json
+    {"field1":null,"field2":null,"field3":null}
+```
+### User specified `Nan`, `Inf` and `-Inf` replacement
+
+```c++
+    json obj;
+    obj["field1"] = std::sqrt(-1.0);
+    obj["field2"] = 1.79e308*1000;
+    obj["field3"] = -1.79e308*1000;
+
+    output_format format;
+    format.nan_replacement("null");        // default is "null"
+    format.pos_inf_replacement("1e9999");  // default is "null"
+    format.neg_inf_replacement("-1e9999"); // default is "null"
+
+    std::cout << pretty_print(obj,format) << std::endl;
+```
+
+The output is
+```json
+    {
+        "field1":null,
+        "field2":1e9999,
+        "field3":-1e9999
+    }
+```
