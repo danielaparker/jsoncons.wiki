@@ -63,7 +63,7 @@ the conversions works. In this implementation the `boost` date values are stored
         class json_type_traits<JsonT,boost::gregorian::date>
         {
         public:
-            static bool is(const JsonT& val) 
+            static bool is(const JsonT& val) noexcept
             {
                 if (!val.is_string())
                 {
