@@ -8,7 +8,13 @@
 
 ### From a string
 ```c++
-    std::string input = "{\"first_name\":\"Jane\",\"last_name\":\"Roe\",\"events_attended\":10}";
+    std::string input = R"(
+    {
+        "first_name":"Jane",
+        "last_name":"Roe",
+        "events_attended":10
+    }
+    )";
 
     json val = json::parse(input);
 
