@@ -59,28 +59,40 @@ The default is "null"
 
 ### Modifiers
 
-    void indent(int value)
+    output_format& indent(int value)
 
-    void escape_all_non_ascii(bool value)
+    output_format& escape_all_non_ascii(bool value)
 
-    void escape_solidus(bool value)
+    output_format& escape_solidus(bool value)
 
-    void replace_nan(bool replace)
+    output_format& replace_nan(bool replace)
 
-    void replace_inf(bool replace)
+    output_format& replace_inf(bool replace)
 
-    void replace_pos_inf(bool replace)
+    output_format& replace_pos_inf(bool replace)
 
-    void replace_neg_inf(bool replace)
+    output_format& replace_neg_inf(bool replace)
 
-    void nan_replacement(const std::string& replacement)
+    output_format& nan_replacement(const std::string& replacement)
 
-    void pos_inf_replacement(const std::string& replacement)
+    output_format& pos_inf_replacement(const std::string& replacement)
 
-    void neg_inf_replacement(const std::string& replacement)
+    output_format& neg_inf_replacement(const std::string& replacement)
 Sets replacement text for negative infinity.
 
-    void precision(uint8_t prec)
+    output_format& precision(uint8_t prec)
+
+    output_format& object_object_block_option(block_options value)
+Set object block formatting within objects to `block_options::same_line` or `block_options::next_line`. The default is `block_options::same_line`.
+
+    output_format& array_object_block_option(block_options value)
+Set object block formatting within arrays to `block_options::same_line` or `block_options::next_line`.  The default is `block_options::next_line`.
+
+    output_format& object_array_block_option(block_options value)
+Set array block formatting within objects to `block_options::same_line` or `block_options::next_line`. The default is `block_options::same_line`.
+
+    output_format& array_array_block_option(block_options value)
+Set array block formatting within arrays to `block_options::same_line` or `block_options::next_line`. The default is `block_options::next_line`.
 
 ## Examples
 
@@ -119,4 +131,52 @@ The output is
         "field2":1e9999,
         "field3":-1e9999
     }
+```
+
+### Array block formatting
+
+```
+    json val;
+
+    val["verts"] = {1, 2, 3};
+    val["normals"] = {1, 0, 1};
+    val["uvs"] = {0, 0, 1, 1};
+
+    std::cout << "Default format" << std::endl;
+    std::cout << pretty_print(val) << std::endl;
+
+    std::cout << "Array same line format" << std::endl;
+    output_format format1;
+    format1.array_block_option(block_options::same_line);
+    std::cout << pretty_print(val,format1) << std::endl;
+
+    std::cout << "Object array next line format" << std::endl;
+    output_format format2;
+    format2.object_array_block_option(block_options::next_line);
+    std::cout << pretty_print(val,format2) << std::endl;
+```
+
+The output is
+```
+Default format
+{
+    "normals": [1,0,1],
+    "uvs": [0,0,1,1],
+    "verts": [1,2,3]
+}
+Array same line format
+{
+    "normals": [1,0,1],
+    "uvs": [0,0,1,1],
+    "verts": [1,2,3]
+}
+Object array next line format
+{
+    "normals":
+    [1,0,1],
+    "uvs":
+    [0,0,1,1],
+    "verts":
+    [1,2,3]
+}
 ```
