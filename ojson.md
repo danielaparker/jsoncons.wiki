@@ -33,7 +33,7 @@ The output is
         "country": "Canada"
     }
 ```
-
+Insert "postal_code" at end
 ```c++
 
     o.set("postal_code", "M5H 2N2");
@@ -50,7 +50,7 @@ The output is
         "postal_code": "M5H 2N2"
     }
 ```
-
+Insert "province" before "country"
 ```c++
 
     auto it = o.find("country");
