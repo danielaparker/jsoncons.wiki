@@ -18,7 +18,7 @@ The `ojson` class is an instantiation of the `basic_json` class template that us
         "street_number" : "100",
         "street_name" : "Queen St W",
         "city" : "Toronto",
-        "postal_code" : "M5H 2N2"
+        "country" : "Canada"
     }
     )");
 
@@ -30,13 +30,30 @@ The output is
         "street_number": "100",
         "street_name": "Queen St W",
         "city": "Toronto",
+        "country": "Canada"
+    }
+```
+
+```c++
+
+    o.set("postal_code", "M5H 2N2");
+
+    std::cout << pretty_print(o) << std::endl;
+```
+The output is
+```json
+    {
+        "street_number": "100",
+        "street_name": "Queen St W",
+        "city": "Toronto",
+        "country": "Canada",
         "postal_code": "M5H 2N2"
     }
 ```
 
 ```c++
 
-    auto it = o.find("postal_code");
+    auto it = o.find("country");
     o.set(it,"province","Ontario");
 
     std::cout << pretty_print(o) << std::endl;
@@ -48,6 +65,7 @@ The output is
         "street_name": "Queen St W",
         "city": "Toronto",
         "province": "Ontario",
+        "country": "Canada",
         "postal_code": "M5H 2N2"
     }
 ```
