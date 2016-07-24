@@ -1,4 +1,4 @@
-All core jsoncons classes and functions are in namespace `jsoncons`. Extensions are in namespace `jsoncons_ext`. 
+All core jsoncons classes and functions are in namespace `jsoncons`. 
 
 ### Roadmap
 
