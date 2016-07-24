@@ -10,3 +10,44 @@ The `ojson` class is an instantiation of the `basic_json` class template that us
 ### Header
 
     #include "jsoncons/json.hpp"
+
+## Examples
+```c++
+    ojson o = ojson::parse(R"(
+    {
+        "street_number" : "100",
+        "street_name" : "Queen St W",
+        "city" : "Toronto",
+        "postal_code" : "M5H 2N2"
+    }
+    )");
+
+    std::cout << pretty_print(o) << std::endl;
+```
+The output is
+```json
+    {
+        "street_number": "100",
+        "street_name": "Queen St W",
+        "city": "Toronto",
+        "postal_code": "M5H 2N2"
+    }
+```
+
+```c++
+
+    auto it = o.find("postal_code");
+    o.set(it,"province","Ontario");
+
+    std::cout << pretty_print(o) << std::endl;
+```
+The output is
+```json
+    {
+        "street_number": "100",
+        "street_name": "Queen St W",
+        "city": "Toronto",
+        "province": "Ontario",
+        "postal_code": "M5H 2N2"
+    }
+```
