@@ -21,12 +21,14 @@ All core jsoncons classes and functions are in namespace `jsoncons`. Extensions 
 ### Classes
 
 [json](json)  
+[ojson](ojson)  
 [json_serializer](json_serializer)  
 [output_format](output_format)  
 [json_reader](json_reader)  
 [json_deserializer](json_deserializer)  
 
 [wjson](wjson)  
+[wojson](wojson)  
 [wjson_serializer](wjson_serializer)  
 [woutput_format](woutput_format)  
 [wjson_reader](wjson_reader)  
