@@ -15,7 +15,7 @@ The `jsoncons` library will always rebind the supplied allocator from the templa
 ```
 ### Interface
 
-The interface is the same as [ojson](ojson), substituting wide character instantiations of classes - `std::wstring`, `std::wistream`, etc. - for narrow character ones.
+The interface is the same as [json](json), substituting wide character instantiations of classes - `std::wstring`, `std::wistream`, etc. - for narrow character ones.
 
 ### See also
 
@@ -24,4 +24,3 @@ The interface is the same as [ojson](ojson), substituting wide character instant
 - [json](json) constructs a narrow character json value that sorts name-value members alphabetically
 
 - [ojson](ojson) constructs a narrow character json value that retains the original name-value insertion order
-
