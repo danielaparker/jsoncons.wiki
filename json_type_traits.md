@@ -87,7 +87,7 @@ namespace jsoncons
         static boost::gregorian::date as(const Json& val)
         {
             std::string s = val.template as<std::string>();
-            return boost::gregorian::from_simple_string(s);
+            return boost::gregorian::date_from_iso_string(s);
         }
 
         static void assign(Json& lhs, boost::gregorian::date val)
