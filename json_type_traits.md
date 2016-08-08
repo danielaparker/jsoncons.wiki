@@ -56,6 +56,9 @@ You can interact with a new type using `is<T>`, `as<T>`, construction and assign
 For example, you can access and modify `json` values with `boost::gregorian` dates.
 
 ```c++
+#include "jsoncons/json.hpp"
+#include "boost/date_time/gregorian/gregorian.hpp"
+
 namespace jsoncons 
 {
     template <class Json>
@@ -95,8 +98,6 @@ namespace jsoncons
 }
 ```
 ```c++
-#include "jsoncons/json.hpp"
-
 namespace my_ns
 {
     using jsoncons::json;
