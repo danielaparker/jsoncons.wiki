@@ -21,6 +21,6 @@ struct json_type_traits
 
 # Specializations
 
-T|is<T>|as<T>|Assignable from T
+`T`|`is<T>`|`as<T>`|Assignable from `T`
 --------|-----------|--------------|---
-const char_type*|true if string, otherwise false|as const C string|<em>&#x2713;</em>
+`const char_type*`|`true` if string, otherwise `false`|as `const char_type*`|<em>&#x2713;</em>
