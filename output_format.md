@@ -185,7 +185,14 @@ Object array next line format
 ```c++
     json val;
     val["data"]["id"] = json::array{0,1,2,3,4,5,6,7};
-    val["data"]["item"] = json::array{{2},{4,5,2,3},{4},{4,5,2,3},{2},{4,5,3},{2},{4,3}};
+    val["data"]["item"] = json::array{json::array{2},
+                                      json::array{4,5,2,3},
+                                      json::array{4},
+                                      json::array{4,5,2,3},
+                                      json::array{2},
+                                      json::array{4,5,3},
+                                      json::array{2},
+                                      json::array{4,3}};
 
     std::cout << "Default array-array block format" << std::endl;
     std::cout << pretty_print(val) << std::endl;
