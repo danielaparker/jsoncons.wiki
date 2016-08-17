@@ -3,7 +3,7 @@ jsoncons::jsonx:jsonx_serializer
 
 typedef basic_jsonx_serializer<char> jsonx_serializer
 ```
-The `jsonx_serializer` class is an instantiation of the `basic_jsonx_serializer` class template that uses `char` as the character type. It implements [json_output_handler](json_output_handler) and supports formatting a JSON value as a [JSONx](http://www.ibm.com/support/knowledgecenter/SS9H2Y_7.5.0/com.ibm.dp.doc/json_jsonx.html).
+The `jsonx_serializer` class is an instantiation of the `basic_jsonx_serializer` class template that uses `char` as the character type. It implements [json_output_handler](json_output_handler) and supports formatting a JSON value as [JSONx (XML)](http://www.ibm.com/support/knowledgecenter/SS9H2Y_7.5.0/com.ibm.dp.doc/json_jsonx.html).
 
 ### Header
 
