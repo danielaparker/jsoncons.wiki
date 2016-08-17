@@ -40,8 +40,11 @@ You must ensure that the output stream exists as long as does `jsonx_serializer`
 #include "jsoncons/json.hpp"
 #include "jsoncons_ext/jsonx/jsonx_serializer.hpp"
 #include <fstream>
+
+using namespace jsoncons;
+using namespace jsoncons::jsonx;
 ```
-### Example 1
+### JSONx conversion example
 ```c++
 json person = json::parse(R"(
 {
@@ -92,7 +95,7 @@ The output is
     <json:boolean name="remote">false</json:boolean>
 </json:object>
 ```
-### Example 2
+### Special characters and escaped characters
 ```c++
 ojson special_chars = ojson::parse(R"(
 {
