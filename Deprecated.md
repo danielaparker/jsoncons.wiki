@@ -38,6 +38,7 @@ class json|add(size_t index, const json& val)|<em>&#x2713;</em>|Use add(array_it
     |resize_array(size_t n)|<em>&#x2713;</em>|resize(size_t n)
     |resize_array(size_t n, const json& val)|<em>&#x2713;</em>|Use resize(size_t n, const json& val)
     |to_stream|<em>&#x2713;</em>|Use write
+    |`json` initializer-list constructor|<em>&#x2713;</em>|Construct from `json::array` with initializer-list
 json member constants|null||Use static member function `json::null()`
     |an_object||Use the default constructor `json()` instead.
     |an_array||Use assignment to `json::array()` or `json::make_array()` instead.
