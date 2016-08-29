@@ -7,14 +7,12 @@ Returns a `json` array of `json` values selected from a root `json` structure.
     #include "jsoncons/jsonpath/json_query.hpp"
 
     template<Json>
-    basic_json<Json> json_query(const Json& root, 
-                                 const typename Json::string_type& path);
+    Json json_query(const Json& root, 
+                    const typename Json::string_type& path);
 
 [JsonPath](http://goessner.net/articles/JsonPath/) is a creation of Stefan Goessner. JSONPath expressions refer to a JSON text in the same way as XPath expressions refer to an XML document. 
 
 Stefan Goessner's javascript implemention returns `false` in case of no match, but in a note he suggests an alternative is to return an empty array. The `jsoncons` implementation takes that alternative and returns an empty array in case of no match.
-
-The [Jayway JsonPath Evaluator](http://jsonpath.herokuapp.com/) page allows you to experiment with `JsonPath` online.
     
 ### Stefan Goessner's JsonPath
 
@@ -152,3 +150,4 @@ JSONPath |Result|Notes
 `$.store.book[?(@.author =~ /Evelyn.*?/)]`|All books whose author's name starts with Evelyn
 `$.store.book[ ?((@.author =~ /evelyn.*?/i))]`|All books whose author's name starts with Evelyn, evelyn etc.|`i` indicates case insensitive
 `$.store.book[ ?(!(@.author =~ /Evelyn.*?/))]`|All books whose author's name does not start with Evelyn
+
