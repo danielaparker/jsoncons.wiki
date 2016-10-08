@@ -62,8 +62,6 @@ the conversions works. In this implementation the `boost` date values are stored
         template <class Json>
         struct json_type_traits<Json,boost::gregorian::date>
         {
-            static const bool is_assignable = true;
-
             static bool is(const Json& val) noexcept
             {
                 if (!val.is_string())
@@ -73,7 +71,7 @@ the conversions works. In this implementation the `boost` date values are stored
                 std::string s = val.template as<std::string>();
                 try
                 {
-                    boost::gregorian::date_from_iso_string(s);
+                    boost::gregorian::from_simple_string(s);
                     return true;
                 }
                 catch (...)
@@ -88,9 +86,15 @@ the conversions works. In this implementation the `boost` date values are stored
                 return boost::gregorian::from_simple_string(s);
             }
 
-            static void assign(Json& lhs, boost::gregorian::date val)
+            static Json to_json(boost::gregorian::date val)
             {
-                lhs.assign_string(to_iso_extended_string(val));
+                return Json::make_string(to_iso_extended_string(val));
+            }
+
+            static Json to_json(boost::gregorian::date val, 
+                                typename Json::allocator_type allocator)
+            {
+                return Json::make_string(to_iso_extended_string(val),allocator);
             }
         };
     }
