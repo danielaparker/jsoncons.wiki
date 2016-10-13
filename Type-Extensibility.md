@@ -18,14 +18,12 @@ void add(const T& val)
 ```
 The implementations of these functions and operators make use of the class template `json_type_traits`
 
-If you want to use the json constructor, `is<T>`, `as<T>`, `operator=`, `add`, and `set` to access or modify with a new type, you need to show `json` how to interact with that type, by extending `json_type_traits` in the `jsoncons` namespace.
-
 ```c++
-
 template <class Json, class T, class Enable=void>
 struct json_type_traits;
 ```
-This class template is extensible, you as a user can extend `json_type_traits` in the `jsoncons` namespace with your own types. 
+
+If you want to use the json constructor, `is<T>`, `as<T>`, `operator=`, `add`, and `set` to access or modify with a new type, you need to show `json` how to interact with that type, by extending `json_type_traits` in the `jsoncons` namespace.
 
 ### Example 1. Convert to/from user defined type
 
