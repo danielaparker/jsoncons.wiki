@@ -103,8 +103,12 @@ Acquires the contents of val, leaving val a `null` value
 Move with allocator
 
     template <class T>
-    json(T val, const allocator_type& allocator=allocator_type())
+    json(const T& val, const allocator_type& allocator=allocator_type())
 Constructs a `json` value for types supported in [json_type_traits](json_type_traits).
+
+    template <class T>
+    json(const CharT* val, const allocator_type& allocator=allocator_type())
+Constructs a `json` value for string literals.
 
     template <class InputIterator>
     json(InputIterator first, InputIterator last, 
@@ -124,8 +128,10 @@ Destroys all values and deletes all memory allocated for strings, arrays, and ob
 Assigns a new `json` value to a `json` variable, replacing it's current contents.
 
     template <class T>
-    json& operator=(T rhs)
+    json& operator=(const T& rhs)
 Assigns the templated value to a `json` variable using [json_type_traits](json_type_traits).
+
+    json& operator=(const char_type* rhs)
 
 ### Ranges and Iterators
 
@@ -269,7 +275,9 @@ Make `get_with_default` do the right thing for string literals.
 Attempts to convert the json value to the template value type using [json_type_traits](json_type_traits).
 
     as<bool>
-Returns `false` if value is `false` or `null`, if value is a zero length string, or if value is a zero length array or object. Everything else returns `true`.
+Returns `true` if value is `bool` and `true`, or if value is integral and non-zero, or if value is floating point and non-zer, or if value is string and parsed value evaluates as `true`. 
+Returns `false` if value is `bool` and `false`, or if value is integral and zero, or if value is floating point and zero, or if value is string and parsed value evaluates as `false`. 
+Otherwise throws `std::runtime_exception`
 
     as<double>
 If value is double, returns value, if value is signed or unsigned integer, casts to double, if value is `null`, returns `NaN`, otherwise throws.
@@ -298,7 +306,7 @@ Returns `json` value as an `std::vector<T>`.
     as<json::std::map<std::string,T>>()
 Returns `json` object value as an `std::map`.
 
-    bool as_bool() const noexcept
+    bool as_bool() const
     int64_t as_integer() const
     uint64_t as_uinteger() const
     double as_double() const
