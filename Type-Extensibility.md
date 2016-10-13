@@ -3,7 +3,7 @@ If you want to use the json methods `is<T>`, `as<T>`, `add`, `set` and `operator
 In the json class, constructors, accessors and modifiers are templated, for example,
 ```c++
 template <class T>
-json(T val)
+json(const T& val)
 
 template<class T>
 bool is() const
@@ -12,7 +12,7 @@ template<class T>
 T as() const
 
 template <class T>
-basic_json& operator=(T val)
+basic_json& operator=(const T& val)
 
 template <class T>
 void add(T val)
