@@ -27,7 +27,7 @@ struct json_type_traits;
 ```
 This class template is extensible, you as a user can extend `json_type_traits` in the `jsoncons` namespace with your own types. 
 
-## Example 1. Convert to/from user defined type
+### Example 1. Convert to/from user defined type
 
 You can provide a specialization of `json_type_traits` for a `book` class, and then transfer book objects or
 standard library collections of book objects to and from `json` values.
@@ -122,7 +122,7 @@ Haruki Murakami, Kafka on the Shore, 25.17
 Charles Bukowski, Women: A Novel, 12
 ```
 
-## Example 2. Convert to/from `boost::gregorian::date`
+### Example 2. Convert to/from `boost::gregorian::date`
 
 ```c++
 #include "jsoncons/json.hpp"
@@ -205,7 +205,7 @@ Observation dates:
 2014-Feb-28
 ``` 
 
-## Example 3. Convert to/from `boost::numeric::ublas::matrix<T>`
+### Example 3. Convert to/from `boost::numeric::ublas::matrix<T>`
 
 ```c++
 #include "jsoncons/json.hpp"
