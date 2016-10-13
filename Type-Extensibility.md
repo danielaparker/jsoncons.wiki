@@ -1,6 +1,5 @@
-If you want to use the json methods `is<T>`, `as<T>`, `add`, `set` and `operator=` to access or modify with a new type, you need to show json how to interact with that type, by extending `json_type_traits` in the `jsoncons` namespace.
-
 In the json class, constructors, accessors and modifiers are templated, for example,
+
 ```c++
 template <class T>
 json(const T& val)
@@ -17,6 +16,8 @@ basic_json& operator=(const T& val)
 template <class T>
 void add(T val)
 ```
+If you want to use the json methods `is<T>`, `as<T>`, `add`, `set` and `operator=` to access or modify with a new type, you need to show json how to interact with that type, by extending `json_type_traits` in the `jsoncons` namespace.
+
 The implementations of these functions and operators make use of the class template `json_type_traits`
 ```c++
 
