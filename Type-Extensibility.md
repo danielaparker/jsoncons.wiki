@@ -1,4 +1,4 @@
-In the json class, constructors, accessors and modifiers are templated, for example,
+In the `json` class, constructors, accessors and modifiers are templated, for example,
 
 ```c++
 template <class T>
@@ -14,27 +14,16 @@ template <class T>
 basic_json& operator=(const T& val)
 
 template <class T>
-void add(T val)
+void add(const T& val)
 ```
-If you want to use the json methods `is<T>`, `as<T>`, `add`, `set` and `operator=` to access or modify with a new type, you need to show json how to interact with that type, by extending `json_type_traits` in the `jsoncons` namespace.
-
 The implementations of these functions and operators make use of the class template `json_type_traits`
+
+If you want to use the json constructor, `is<T>`, `as<T>`, `operator=`, `add`, and `set` to access or modify with a new type, you need to show `json` how to interact with that type, by extending `json_type_traits` in the `jsoncons` namespace.
+
 ```c++
 
 template <class Json, class T, class Enable=void>
-struct json_type_traits
-{
-    static const bool is_assignable = false;
-
-    static bool is(const Json&)
-    {
-        return false;
-    }
-
-    static T as(const Json& rhs);
-
-    static void assign(Json& lhs, T rhs);
-};
+struct json_type_traits;
 ```
 This class template is extensible, you as a user can extend `json_type_traits` in the `jsoncons` namespace with your own types. 
 
