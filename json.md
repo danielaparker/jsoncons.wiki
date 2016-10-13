@@ -275,7 +275,7 @@ Make `get_with_default` do the right thing for string literals.
 Attempts to convert the json value to the template value type using [json_type_traits](json_type_traits).
 
     as<bool>
-Returns `true` if value is `bool` and `true`, or if value is integral and non-zero, or if value is floating point and non-zer, or if value is string and parsed value evaluates as `true`. 
+Returns `true` if value is `bool` and `true`, or if value is integral and non-zero, or if value is floating point and non-zero, or if value is string and parsed value evaluates as `true`. 
 Returns `false` if value is `bool` and `false`, or if value is integral and zero, or if value is floating point and zero, or if value is string and parsed value evaluates as `false`. 
 Otherwise throws `std::runtime_exception`
 
