@@ -37,7 +37,102 @@ struct json_type_traits
 ```
 This class template is extensible, you as a user can extend `json_type_traits` in the `jsoncons` namespace with your own types. 
 
-## Example 1. Convert to/from `boost::gregorian::date`
+## Example 1. Convert to/from user defined type
+
+You can provide a specialization of `json_type_traits` for a `book` class, and then transfer book objects or
+standard library collections of book objects to and from `json` values.
+
+```c++
+struct book
+{
+    std::string author;
+    std::string title;
+    double price;
+};
+
+namespace jsoncons
+{
+    template<class Json>
+    struct json_type_traits<Json, book>
+    {
+        static bool is(const Json& rhs) noexcept
+        {
+            return rhs.is_object() &&
+                   rhs.count("author") == 1 && 
+                   rhs.count("title") == 1 && 
+                   rhs.count("price") == 1;
+        }
+        static book as(const Json& rhs)
+        {
+            book val;
+            val.author = rhs["author"].as<std::string>();
+            val.title = rhs["title"].as<std::string>();
+            val.price = rhs["price"].as<double>();
+            return val;
+        }
+        static Json to_json(const book& val)
+        {
+            Json j;
+            j["author"] = val.author;
+            j["title"] = val.title;
+            j["price"] = val.price;
+            return j;
+        }
+    };
+};
+
+int main()
+{
+    book book1{"Haruki Murakami", "Kafka on the Shore", 25.17};
+
+    json j = book1;
+
+    std::cout << "(1) " << std::boolalpha << j.is<book>() << "\n\n";
+
+    std::cout << "(2) " << j << "\n\n";
+
+    book temp = j.as<book>();
+    std::cout << "(3) " << temp.author << "," << temp.title << "," << temp.price << "\n\n";
+
+    book book2{"Charles Bukowski", "Women: A Novel", 12.0};
+
+    std::vector<book> book_array{book1, book2};
+
+    json ja = book_array;
+
+    std::cout << "(4) " << std::boolalpha << ja.is<std::vector<book>>() << "\n\n";
+
+    std::cout << "(5)" << "\n";
+    std::cout << ja << "\n\n";
+
+    auto book_list = ja.as<std::list<book>>();
+
+    std::cout << "(6)" << std::endl;
+    for (auto b : book_list)
+    {
+        std::cout << b.author << ", " << b.title << ", " << b.price << std::endl;
+    }
+}
+``` 
+The output is
+```
+(1) true
+
+(2) {"author":"Haruki Murakami","price":25.17,"title":"Kafka on the Shore"}
+
+(3) Haruki Murakami,Kafka on the Shore,25.17
+
+(4) true
+
+(5)
+[{"author":"Haruki Murakami","price":25.17,"title":"Kafka on the Shore"},{"author":"Charles Bukowski","price":12.0,"title":"Women: A Novel"}]
+
+(6)
+Haruki Murakami, Kafka on the Shore, 25.17
+Charles Bukowski, Women: A Novel, 12
+```
+
+## Example 2. Convert to/from `boost::gregorian::date`
 
 ```c++
 #include "jsoncons/json.hpp"
@@ -120,98 +215,144 @@ Observation dates:
 2014-Feb-28
 ``` 
 
-## Example 2. Convert to/from user defined type
-
-You can provide a specialization of `json_type_traits` for a `book` class, and then transfer book objects or
-standard library collections of book objects to and from `json` values.
+## Example 3. Convert to/from `boost::numeric::ublas::matrix<T>`
 
 ```c++
-struct book
-{
-    std::string author;
-    std::string title;
-    double price;
-};
+#include "jsoncons/json.hpp"
+#include <boost/numeric/ublas/matrix.hpp>
 
-namespace jsoncons
+namespace jsoncons 
 {
-    template<class Json>
-    struct json_type_traits<Json, book>
-    {
-        static bool is(const Json& rhs) noexcept
+        static bool is(const Json& val) JSONCONS_NOEXCEPT
         {
-            return rhs.is_object() &&
-                   rhs.count("author") == 1 && 
-                   rhs.count("title") == 1 && 
-                   rhs.count("price") == 1;
+            if (!val.is_array())
+            {
+                return false;
+            }
+            if (val.size() > 0)
+            {
+                size_t n = val[0].size();
+                for (const auto& a: val.elements())
+                {
+                    if (!(a.is_array() && a.size() == n))
+                    {
+                        return false;
+                    }
+                    for (auto x: a.elements())
+                    {
+                        if (!x.is<T>())
+                        {
+                            return false;
+                        }
+                    }
+                }
+            }
+            return true;
         }
-        static book as(const Json& rhs)
+
+        static boost::numeric::ublas::matrix<T> as(const Json& val)
         {
-            book val;
-            val.author = rhs["author"].as<std::string>();
-            val.title = rhs["title"].as<std::string>();
-            val.price = rhs["price"].as<double>();
-            return val;
+            if (val.is_array() && val.size() > 0)
+            {
+                size_t m = val.size();
+                size_t n = 0;
+                for (const auto& a : val.elements())
+                {
+                    if (a.size() > n)
+                    {
+                        n = a.size();
+                    }
+                }
+
+                boost::numeric::ublas::matrix<T> A(m,n,T());
+                for (size_t i = 0; i < m; ++i)
+                {
+                    const auto& a = val[i];
+                    for (size_t j = 0; j < a.size(); ++j)
+                    {
+                        A(i,j) = a[j].as<T>();
+                    }
+                }
+                return A;
+            }
+            else
+            {
+                boost::numeric::ublas::matrix<T> A;
+                return A;
+            }
         }
-        static Json to_json(const book& val)
+
+        static Json to_json(const boost::numeric::ublas::matrix<T>& val)
         {
-            Json j;
-            j["author"] = val.author;
-            j["title"] = val.title;
-            j["price"] = val.price;
-            return j;
+            Json a = Json::make_array<2>(val.size1(), val.size2(),T());
+            for (size_t i = 0; i < val.size1(); ++i)
+            {
+                for (size_t j = 0; j < val.size1(); ++j)
+                {
+                    a[i][j] = val(i,j);
+                }
+            }
+            return a;
         }
     };
+}
+```
 
-};
+```c++
+    using jsoncons::json;
+    using boost::gregorian::date;
 
 int main()
 {
-    book book1{"Haruki Murakami", "Kafka on the Shore", 25.17};
+    matrix<double> A(2, 2);
+    A(0, 0) = 1;
+    A(0, 1) = 2;
+    A(1, 0) = 3;
+    A(1, 1) = 4;
 
-    json j = book1;
+    json a = A;
 
-    std::cout << "(1) " << std::boolalpha << j.is<book>() << "\n\n";
+    std::cout << "(1) " << std::boolalpha << a.is<matrix<double>>() << "\n\n";
 
-    std::cout << "(2) " << j << "\n\n";
+    std::cout << "(2) " << std::boolalpha << a.is<matrix<int>>() << "\n\n";
 
-    book temp = j.as<book>();
-    std::cout << "(3) " << temp.author << "," << temp.title << "," << temp.price << "\n\n";
+    std::cout << "(3) \n\n";
 
-    book book2{"Charles Bukowski", "Women: A Novel", 12.0};
+    std::cout << pretty_print(a) << "\n\n";
 
-    std::vector<book> book_array{book1, book2};
+    matrix<double> B = a.as<matrix<double>>();
 
-    json ja = book_array;
-
-    std::cout << "(4) " << std::boolalpha << ja.is<std::vector<book>>() << "\n\n";
-
-    std::cout << "(5)" << "\n";
-    std::cout << ja << "\n\n";
-
-    auto book_list = ja.as<std::list<book>>();
-
-    std::cout << "(6)" << std::endl;
-    for (auto b : book_list)
+    std::cout << "(4) \n\n";
+    for (size_t i = 0; i < B.size1(); ++i)
     {
-        std::cout << b.author << ", " << b.title << ", " << b.price << std::endl;
+        for (size_t j = 0; j < B.size2(); ++j)
+        {
+            if (j > 0)
+            {
+                std::cout << ",";
+            }
+            std::cout << B(i, j);
+        }
+        std::cout << "\n";
     }
+    std::cout << "\n\n";
 }
-``` 
+```
 The output is
 ```
 (1) true
 
-(2) {"author":"Haruki Murakami","price":25.17,"title":"Kafka on the Shore"}
+(2) false
 
-(3) Haruki Murakami,Kafka on the Shore,25.17
+(3)
 
-(4) true
+[
+    [1.0,2.0],
+    [3.0,4.0]
+]
 
-(5)
-[{"author":"Haruki Murakami","price":25.17,"title":"Kafka on the Shore"},{"author":"Charles Bukowski","price":12.0,"title":"Women: A Novel"}]
+(4)
 
-(6)
-Haruki Murakami, Kafka on the Shore, 25.17
-Charles Bukowski, Women: A Novel, 12
-```
+1,2
+3,4
+``` 
