@@ -62,9 +62,9 @@ Use `max_nesting_depth(size_t depth)` instead
 
 `jsoncons` supports reading a sequence of JSON texts, such as shown below (`json-texts.json`):
 ```json
-    {"a":1,"b":2,"c":3}
-    {"a":4,"b":5,"c":6}
-    {"a":7,"b":8,"c":9}
+{"a":1,"b":2,"c":3}
+{"a":4,"b":5,"c":6}
+{"a":7,"b":8,"c":9}
 ```
 This is the code that reads them: 
 ```c++
