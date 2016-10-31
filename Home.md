@@ -4,7 +4,7 @@ All core jsoncons classes and functions are in namespace `jsoncons`.
 
 [Roadmap](Roadmap)
 
-### Tutorial
+### Tutorials
 
 [Basics](Basics)
 
@@ -45,6 +45,8 @@ All core jsoncons classes and functions are in namespace `jsoncons`.
 #### jsonpath
 
 [json_query](json_query)
+
+[json_replace](json_replace)
 
 #### jsonx
 
