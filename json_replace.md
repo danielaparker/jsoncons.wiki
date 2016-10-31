@@ -9,13 +9,19 @@
 
 ```c++
 template<class Json, class T>
-void json_replace(Json& root, const typename Json::char_type* path, size_t length, T&& new_value)
+void json_replace(Json& root, 
+                  const typename Json::char_type* path, size_t length, 
+                  T&& new_value)
 
 template<class Json, class T>
-void json_replace(Json& root, const typename Json::string_type& path, T&& new_value)
+void json_replace(Json& root, 
+                  const typename Json::string_type& path, 
+                  T&& new_value)
 
 template<class Json, class T>
-void json_replace(Json& root, const typename Json::char_type* path, T&& new_value)
+void json_replace(Json& root, 
+                  const typename Json::char_type* path, 
+                  T&& new_value)
 ```
 
 ## Examples
