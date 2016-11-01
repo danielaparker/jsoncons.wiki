@@ -49,9 +49,9 @@ namespace jsoncons
         static bool is(const Json& rhs) noexcept
         {
             return rhs.is_object() &&
-                   rhs.count("author") == 1 && 
-                   rhs.count("title") == 1 && 
-                   rhs.count("price") == 1;
+                   rhs.has_name("author") && 
+                   rhs.has_name("title") && 
+                   rhs.has_name("price");
         }
         static book as(const Json& rhs)
         {
@@ -145,7 +145,7 @@ Charles Bukowski, Women: A Novel, 12
 ### Example 2. Convert to/from `boost::gregorian::date`
 
 ```c++
-#include "jsoncons/json.hpp"
+#include <jsoncons/json.hpp>
 #include "boost/date_time/gregorian/gregorian.hpp"
 
 namespace jsoncons 
@@ -228,7 +228,7 @@ Observation dates:
 ### Example 3. Convert to/from `boost::numeric::ublas::matrix<T>`
 
 ```c++
-#include "jsoncons/json.hpp"
+#include <jsoncons/json.hpp>
 #include <boost/numeric/ublas/matrix.hpp>
 
 namespace jsoncons 
