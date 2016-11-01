@@ -12,6 +12,20 @@ The `json_filter` class is an instantiation of the `basic_json_filter` class tem
 
 [json_output_handler](json_output_handler)
 
+    jsoncons::json_filter
+
+    typedef basic_json_filter<char> json_filter
+
+The `json_filter` class is an instantiation of the `basic_json_filter` class template that uses `char` as the character type.
+
+### Header
+
+    #include <jsoncons/json_filter.hpp>
+
+### Base classes
+
+[json_output_handler](json_output_handler)
+
 ### Constructors
 
     json_filter(json_input_handler& handler)
@@ -24,5 +38,8 @@ You must ensure that the `handler` exists as long as does `json_filter`, as `jso
 
 ### Accessors
 
+    operator json_input_handler&() 
+Adapts a `json_filter` to a `json_input_handler`
+
     json_output_handler& output_handler()
-Returns a reference to the JSON event handler. 
+Returns a reference to the JSON result output handler. 
