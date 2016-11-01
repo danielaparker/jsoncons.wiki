@@ -5,7 +5,7 @@ The examples below illustrate the use of the [json](https://github.com/danielapa
 ### json construction
 
 ```c++
-#include "jsoncons/json.hpp"
+#include <jsoncons/json.hpp>
 
 // For convenience
 using jsoncons::json;
@@ -105,7 +105,7 @@ if (it != book.members().end())
     // member "author" found
 }
 
-if (book.count("author") > 0)
+if (book.has_name("author"))
 {
     // book has a member "author"
 }
@@ -181,7 +181,7 @@ The JSON output `booklist.json`
 
 ```c++
 #include <fstream>
-#include "jsoncons/json.hpp"
+#include <jsoncons/json.hpp>
 #include "jsoncons_ext/jsonpath/json_query.hpp"
 
 // For convenience
@@ -253,7 +253,7 @@ Result:
 ### wjson construction
 
 ```c++
-#include "jsoncons/json.hpp"
+#include <jsoncons/json.hpp>
 
 // For convenience
 using jsoncons::wjson;
@@ -352,7 +352,7 @@ if (it != book.members().end())
     // member "author" found
 }
 
-if (book.count(L"author") > 0)
+if (book.has_name(L"author"))
 {
     // book has a member "author"
 }
