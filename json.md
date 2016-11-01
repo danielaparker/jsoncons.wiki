@@ -11,7 +11,7 @@ The `jsoncons` library will always rebind the supplied allocator from the templa
 
 ### Header
 
-    #include "jsoncons/json.hpp"
+    #include <jsoncons/json.hpp>
 
 ### Member types
 
@@ -19,7 +19,7 @@ Member type                         |Definition
 ------------------------------------|------------------------------
 `json_type`|json type
 `allocator_type`|Allocator type
-`string_allocator`|String allocator type
+`char_allocator`|String allocator type
 `array_allocator`|Array allocator type
 `object_allocator`|Object allocator type
 `string_type`|Default `string_type` is `std::string`
@@ -96,10 +96,10 @@ Constructs a copy of val
     json(const json& val, const allocator_type& allocator)
 Copy with allocator
 
-    json(json&& val)
+    json(json&& val) noexcept
 Acquires the contents of val, leaving val a `null` value
 
-    json(json&& val, const allocator_type& allocator)
+    json(json&& val, const allocator_type& allocator) 
 Move with allocator
 
     template <class T>
@@ -124,7 +124,7 @@ Destroys all values and deletes all memory allocated for strings, arrays, and ob
 ### Assignment operator
 
     json& operator=(const json& rhs)
-    json& operator=(json&& rhs)
+    json& operator=(json&& rhs) noexcept
 Assigns a new `json` value to a `json` variable, replacing it's current contents.
 
     template <class T>
@@ -166,6 +166,9 @@ Resizes a json array so that it contains `n` elements.
 Resizes a json array so that it contains `n` elements that are initialized to `val`. 
 
 ### Accessors
+
+    bool has_name(const string_type& name) const
+Returns `true` if an object has a member with the given `name`, otherwise `false`.    
 
     size_t count(const string_type& name) const
 Returns the number of object members that match `name`.    
@@ -297,7 +300,7 @@ If value is double, returns value, if value is signed or unsigned integer, casts
 Return integer value if value has integral type, performs cast if value has double type, returns 1 or 0 if value has bool type, otherwise throws.
 
     string_type as<string_type>() const noexcept
-    string_type as<string_type>(const string_allocator& allocator) const noexcept
+    string_type as<string_type>(const char_allocator& allocator) const noexcept
 If value is string, returns value, otherwise returns result of `to_string`.
 
     as<std::vector<T>>()
@@ -311,7 +314,7 @@ Returns `json` object value as an `std::map`.
     uint64_t as_uinteger() const
     double as_double() const
     string_type as_string() const noexcept
-    string_type as_string(const string_allocator& allocator) const noexcept
+    string_type as_string(const char_allocator& allocator) const noexcept
     unsigned int as<unsigned int> const 
 Non-generic versions of `as` methods
 
@@ -335,31 +338,31 @@ Throws `std::runtime_error` if not an object.
     void shrink_to_fit()
 Requests the removal of unused capacity.
 
-    void set(const string_type& name, const json& val)
-    void set(string_type&& name, const json& val)
-    void set(const string_type& name, json&& val)
-    void set(string_type&& name, json&& val)
+    template <class T>
+    void set(const string_type& name, T&& val)
+    template <class T>
+    void set(string_type&& name, T&& val)
 Inserts a new member or replaces an existing member in a json object.
 Throws `std::runtime_error` if not an object.
 
-    object_iterator set(object_iterator hint, const string_type& name, const json& val)
-    object_iterator set(object_iterator hint, string_type&& name, const json& val)
-    object_iterator set(object_iterator hint, const string_type& name, json&& val)
-    object_iterator set(object_iterator hint, string_type&& name, json&& val)
+    template <class T>
+    object_iterator set(object_iterator hint, const string_type& name, T&& val)
+    template <class T>
+    object_iterator set(object_iterator hint, string_type&& name, T&& val)
 Inserts a new member or replaces an existing member in a json object.
 Insertion time is optimized if `hint` points to the member that will precede the inserted member.
 Returns a `member_iterator` pointing at the member that was inserted or updated
 Throws `std::runtime_error` if not an object.
 
-    void add(const json& val)
-    void add(json&& val)
-Adds a new element at the end of a json array. The content of `val` is copied (or moved) to the new element.
+    template <class T>
+    void add(T&& val)
+Adds a new json element at the end of a json array. The argument `val` is forwarded to the `json` constructor as `std::forward<T>(val)`.
 Throws `std::runtime_error` if not an array.
 
-    array_iterator add(const_array_iterator pos, const json& val)
-    array_iterator add(const_array_iterator pos, json&& val)
-Adds a new element at the specified position of a json array, shifting all elements currently at or above that position to the right.
-The content of `val` is copied (or moved) to the new element.
+    template <class T>
+    array_iterator add(const_array_iterator pos, T&& val)
+Adds a new json element at the specified position of a json array, shifting all elements currently at or above that position to the right.
+The argument `val` is forwarded to the `json` constructor as `std::forward<T>(val)`.
 Returns an `array_iterator` that points to the new value
 Throws `std::runtime_error` if not an array.
 
@@ -376,10 +379,10 @@ Returns `true` if two json objects do not compare equal, `false` otherwise.
 
 ### Serialization
 
-    string_type to_string(const string_allocator& allocator = string_allocator()) const noexcept
+    string_type to_string(const char_allocator& allocator = char_allocator()) const noexcept
 Inserts json value into string.
 
-    string_type to_string(const output_format& format, const string_allocator& allocator = string_allocator()) const
+    string_type to_string(const output_format& format, const char_allocator& allocator = char_allocator()) const
 Inserts json value into string using specified [output_format](output_format).
 
     void write(basic_json_output_handler<char_type>& output_handler) const
