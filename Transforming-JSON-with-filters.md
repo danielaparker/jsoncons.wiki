@@ -1,6 +1,6 @@
 ### Rename object member names
 
-You can rename object member names with the built in filter `rename_name_filter`
+You can rename object member names with the built in filter [rename_name_filter](rename_name_filter)
 
 ```c++
 #include "jsoncons/json.hpp"
