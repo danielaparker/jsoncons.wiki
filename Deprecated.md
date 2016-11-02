@@ -1,4 +1,4 @@
-# Deprecated Features
+## Deprecated Features
 
 As the `jsoncons` library has evolved, names have sometimes changed. To ease transition, jsoncons deprecates the old names but continues to support many of them. The deprecated names can be suppressed by defining macro JSONCONS_NO_DEPRECATED, which is recommended for new code.
 
@@ -43,6 +43,7 @@ json|add(size_t index, const json& val)|<em>&#x2713;</em>|Use add(array_iterator
     |wjson_deserializer|<em>&#x2713;</em>|Use `json_encoder<wjson>`
     |ojson_deserializer|<em>&#x2713;</em>|Use `json_encoder<ojson>`
     |wojson_deserializer|<em>&#x2713;</em>|Use `json_encoder<wojson>`
+    |wojson|<em>&#x2713;</em>|Use owjson`
 json member types|any|<em>&#x2713;</em>|
 json member constants|null||Use static member function `json::null()`
     |an_object||Use the default constructor `json()` instead.
