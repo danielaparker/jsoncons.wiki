@@ -1,4 +1,4 @@
-### Rename object member names with the built in filter `rename_name_filter`
+### Rename object member names
 
 You can rename object member names with the built in filter `rename_name_filter`
 
@@ -42,7 +42,7 @@ Example address book file (`address-book.json`):
 }
 ```
 
-Suppose you want to break the name into a first name and last name, and report a warning when `name` does not contain a space or tab separator. 
+Suppose you want to break the name into a first name and last name, and report a warning when `name` does not contain a space or tab separated part. 
 
 You can achieve the desired result by subclassing the [json_filter](json_filter) class, overriding the default methods for receiving name and string value events, and passing modified events on to the parent [json_input_handler](json_input_handler) (which in this example will forward them to a [json_serializer](json_serializer).) 
 ```c++
