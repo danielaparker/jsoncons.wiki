@@ -115,6 +115,7 @@ json_reader reader(is, filter);
 reader.read_next();
 ```
 Output:
+
 (1) An address book file (`address-book-new1.json`) with name fixes
 ```json
 {
@@ -152,6 +153,7 @@ Incomplete name "John" at line 9 and column 26
     j.write(filter);
 ```
 Output:
+
 (1) An address book file (`address-book-new2.json`) with name fixes
 ```json
 {
