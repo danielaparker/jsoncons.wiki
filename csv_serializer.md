@@ -5,7 +5,7 @@ The `csv_serializer` class is an instantiation of the `basic_csv_serializer` cla
 
 ### Header
 ```c++
-#include "jsoncons_ext/csv/csv_serializer.hpp"
+#include <jsoncons_ext/csv/csv_serializer.hpp>
 ```
 ### Constructors
 
@@ -50,9 +50,9 @@ Note
 std::string in_file = "input/countries.json";
 std::ifstream is(in_file);
 
-json_encoder<json> encoder;
+json_decoder<json> encoder;
 json_reader reader(is,encoder);
-reader.read_next();
+reader.read();
 json countries = encoder.get_result();
 
 csv_serializer serializer(std::cout);
@@ -112,12 +112,12 @@ Note
 std::string in_file = "input/employees.json";
 std::ifstream is(in_file);
 
-json_encoder<json> encoder;
+json_decoder<json> encoder;
 csv_parameters params;
 params.field_delimiter = '\t';
 
 json_reader reader(is,encoder);
-reader.read_next();
+reader.read();
 json employees = encoder.get_result();
 
 csv_serializer serializer(std::cout,params);
