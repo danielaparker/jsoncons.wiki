@@ -40,4 +40,4 @@ std::cout << member.key() << "=" << member.value() << std::endl;
 
 - [json](json) constructs a narrow character json value that sorts name-value members alphabetically
 
-- [ojson](ojson) constructs a narrow character json value that retains the original name-value insertion order
+- [ojson](ojson) constructs a narrow character json value that preserves the original name-value insertion order
