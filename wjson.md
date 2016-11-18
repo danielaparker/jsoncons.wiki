@@ -19,8 +19,8 @@ The interface is the same as [json](json), substituting wide character instantia
 
 ### See also
 
-- [owjson](owjson) constructs a wide character json value that retains the original name-value insertion order
+- [owjson](owjson) constructs a wide character json value that preserves the original name-value insertion order
 
 - [json](json) constructs a narrow character json value that sorts name-value members alphabetically
 
-- [ojson](ojson) constructs a narrow character json value that retains the original name-value insertion order
+- [ojson](ojson) constructs a narrow character json value that preserves the original name-value insertion order
