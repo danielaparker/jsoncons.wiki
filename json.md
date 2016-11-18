@@ -414,11 +414,11 @@ As the `jsoncons` library has evolved, names have sometimes changed. To ease tra
 
 ### See also
 
-- [ojson](ojson) constructs a json value that retains the original name-value insertion order
+- [ojson](ojson) constructs a json value that preserves the original name-value insertion order
 
 - [wjson](wjson) constructs a wide character json value that sorts name-value members alphabetically
 
-- [owjson](owjson) constructs a wide character json value that retains the original name-value insertion order
+- [owjson](owjson) constructs a wide character json value that preserves the original name-value insertion order
 
 ## Examples
 
