@@ -519,8 +519,8 @@ json obj;
 obj["field1"] = 1;
 obj["field3"] = "Toronto";
 
-double x1 = obj.count("field1") > 0 ? obj["field1"].as<double>() : 10.0;
-double x2 = obj.count("field2") > 0 ? obj["field2"].as<double>() : 20.0;
+double x1 = obj.has_key("field1") ? obj["field1"].as<double>() : 10.0;
+double x2 = obj.has_key("field2") ? obj["field2"].as<double>() : 20.0;
 
 std::string x3 = obj.get_with_default("field3","Montreal");
 std::string x4 = obj.get_with_default("field4","San Francisco");
