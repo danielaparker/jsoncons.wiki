@@ -210,7 +210,7 @@ Returns `true` if the json value is an array, `false` otherwise.
 Returns `true` if `X` satisfies [SequenceContainer](http://en.cppreference.com/w/cpp/concept/SequenceContainer), the json value is an array, and each array element is the "same as" type `T` according to [json_type_traits](json_type_traits), `false` otherwise.
 
     is<X<std::string,T>>
-Returns `true` if 'X' satisfies [AssociativeContainer](http://en.cppreference.com/w/cpp/concept/AssociativeContainer) or [UnorderedAssociativeContainer](http://en.cppreference.com/w/cpp/concept/UnorderedAssociativeContainer), the json value is an object and each mapped value is the "same as" `T` according to [json_type_traits](json_type_traits), `false` otherwise.
+Returns `true` if 'X' satisfies [AssociativeContainer](http://en.cppreference.com/w/cpp/concept/AssociativeContainer) or [UnorderedAssociativeContainer](http://en.cppreference.com/w/cpp/concept/UnorderedAssociativeContainer), the json value is an object, and each mapped value is the "same as" `T` according to [json_type_traits](json_type_traits), `false` otherwise.
 
     bool is_null() const noexcept
     bool is_string() const noexcept
