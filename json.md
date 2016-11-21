@@ -194,7 +194,7 @@ Returns `true` if the json value is an object, `false` otherwise.
 Returns `true` if the json value is an array, `false` otherwise.  
 
     bool is<X<T>> const noexcept
-If the type `X` is not `string` but otherwise satisfies [SequenceContainer](http://en.cppreference.com/w/cpp/concept/SequenceContainer), returns `true` if the json value is an array, and each array element is the "same as" type `T` according to [json_type_traits](json_type_traits), `false` otherwise.
+If the type `X` is not `basic_string` but otherwise satisfies [SequenceContainer](http://en.cppreference.com/w/cpp/concept/SequenceContainer), returns `true` if the json value is an array, and each array element is the "same as" type `T` according to [json_type_traits](json_type_traits), `false` otherwise.
 
     bool is<X<string_type,T>> const noexcept
 If the type 'X' satisfies [AssociativeContainer](http://en.cppreference.com/w/cpp/concept/AssociativeContainer) or [UnorderedAssociativeContainer](http://en.cppreference.com/w/cpp/concept/UnorderedAssociativeContainer), returns `true`  the json value is an object and each mapped value is the "same as" `T` according to [json_type_traits](json_type_traits), `false` otherwise.
