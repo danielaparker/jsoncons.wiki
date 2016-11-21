@@ -514,21 +514,21 @@ for (const auto& book: booklist.array_range())
    
 ### Accessors and defaults
 ```c++
-json obj;
+json val;
 
-obj["field1"] = 1;
-obj["field3"] = "Toronto";
+val["field1"] = 1;
+val["field3"] = "Toronto";
 
-double x1 = obj.has_key("field1") ? obj["field1"].as<double>() : 10.0;
-double x2 = obj.has_key("field2") ? obj["field2"].as<double>() : 20.0;
+double x1 = obj.has_key("field1") ? val["field1"].as<double>() : 10.0;
+double x2 = obj.has_key("field2") ? val["field2"].as<double>() : 20.0;
 
 std::string x3 = obj.get_with_default("field3","Montreal");
 std::string x4 = obj.get_with_default("field4","San Francisco");
 
-std::cout << "x1=" << x1 << std::endl;
-std::cout << "x2=" << x2 << std::endl;
-std::cout << "x3=" << x3 << std::endl;
-std::cout << "x4=" << x4 << std::endl;
+std::cout << "x1=" << x1 << '\n';
+std::cout << "x2=" << x2 << '\n';
+std::cout << "x3=" << x3 << '\n';
+std::cout << "x4=" << x4 << '\n';
 ```
 Output:
 ```c++
