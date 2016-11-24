@@ -52,23 +52,24 @@ Throws [parse_exception](parse_exception) if parsing fails.
                            parse_error_handler& err_handler)
 Opens a binary input stream to a JSON unicode file, parsing the file assuming UTF-8, and returns a json object or array value. This method expects that the file contains UTF-8 (or clean 7 bit ASCII), if that is not the case, use the `parse` method that takes an `std::istream` instead, imbue your stream with the appropriate facet for handling unicode conversions.
 Throws [parse_exception](parse_exception) if parsing fails.
+```c++
+template <class T>
+static json make_array(size_ n, const T& val)
 
-    template <class T>
-    static json make_array(size_ n, const T& val)
+template <class T>
+static json make_array(size_ n, const T& val, 
+                       const allocator_type& alloc = allocator_type())
 
-    template <class T>
-    static json make_array(size_ n, const T& val, 
-                           const allocator_type& alloc = allocator_type())
+template <size_t N>
+static json make_array(size_t size1 ... size_t sizeN)
 
-    template <size_t N>
-    static json make_array(size_t size1 ... size_t sizeN)
+template <size_t N,typename T>
+static json make_array(size_t size1 ... size_t sizeN, const T& val)
 
-    template <size_t N,typename T>
-    static json make_array(size_t size1 ... size_t sizeN, const T& val)
-
-    template <size_t N,typename T>
-    static json make_array(size_t size1 ... size_t sizeN, const T& val, 
-            const allocator_type& alloc)
+template <size_t N,typename T>
+static json make_array(size_t size1 ... size_t sizeN, const T& val, 
+                       const allocator_type& alloc)
+```
 Makes a multidimensional array with the number of dimensions specified as a template parameter. The size of each dimension is passed as a parameter, and optionally an inital value. If no initial value, the default is an empty json object. The elements may be accessed using familiar C++ native array syntax.
 
     static const json& null()
