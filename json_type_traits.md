@@ -7,6 +7,7 @@ struct json_type_traits
     typedef typename Json::char_type char_type;
     typedef typename Json::object object;
     typedef typename Json::array array;
+    typedef typename Json::allocator_type allocator_type;
 
     static const bool is_assignable = false;
 
@@ -17,9 +18,8 @@ struct json_type_traits
 
     static T as(const Json& rhs);
 
-    static Json to_json(T rhs);
-
-    static Json to_json(T rhs, typename Json::allocator_type allocator);
+    static Json to_json(const T& rhs, 
+                        const allocator_type& allocator);
 };
 ```
 
@@ -58,7 +58,7 @@ You can interact with a new type using `is<T>`, `as<T>`, construction and assign
 For example, you can access and modify `json` values with `boost::gregorian` dates.
 
 ```c++
-#include "jsoncons/json.hpp"
+#include <jsoncons/json.hpp>
 #include "boost/date_time/gregorian/gregorian.hpp"
 
 namespace jsoncons 
@@ -125,7 +125,7 @@ namespace my_ns
 
     std::cout << "Observation dates: " << std::endl << std::endl;
 
-    for (auto observation_date: deal["ObservationDates"].elements())
+    for (auto observation_date: deal["ObservationDates"].array_range())
     {
         std::cout << observation_date << std::endl;
     }
