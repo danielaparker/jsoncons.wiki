@@ -92,11 +92,11 @@ for (const auto& book : booklist.array_range())
 json& book = booklist[1];
 
 //Loop through the book's name-value pairs using a range-based for loop    
-for (const auto& member : book.object_range())
+for (const auto& kvp : book.object_range())
 {
-    std::cout << member.name()
+    std::cout << kvp.key()
               << ","
-              << member.value() << std::endl;
+              << kvp.value() << std::endl;
 }
 
 auto it = book.find("author");
@@ -105,7 +105,7 @@ if (it != book.object_range().end())
     // member "author" found
 }
 
-if (book.has_name("author"))
+if (book.has_key("author"))
 {
     // book has a member "author"
 }
@@ -339,11 +339,11 @@ for (const auto& book : booklist.array_range())
 wjson& book = booklist[1];
 
 //Loop through the book's name-value pairs using a range-based for loop    
-for (const auto& member : book.object_range())
+for (const auto& kvp : book.object_range())
 {
-    std::wcout << member.name()
+    std::wcout << kvp.key()
                << L","
-               << member.value() << std::endl;
+               << kvp.value() << std::endl;
 }
 
 auto it = book.find(L"author");
@@ -352,7 +352,7 @@ if (it != book.object_range().end())
     // member "author" found
 }
 
-if (book.has_name(L"author"))
+if (book.has_key(L"author"))
 {
     // book has a member "author"
 }
