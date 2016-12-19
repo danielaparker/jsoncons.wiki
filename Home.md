@@ -53,7 +53,3 @@ All core jsoncons classes and functions are in namespace `jsoncons`.
 [encode_message_pack](encode_message_pack)
 
 [decode_message_pack](decode_message_pack)
-
-#### jsonx
-
-[jsonx_serializer](jsonx_serializer)
