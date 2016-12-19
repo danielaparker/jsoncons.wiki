@@ -225,7 +225,7 @@ Otherwise throws `std::runtime_exception`
 
     string_type as<string_type>() const noexcept
     string_type as<string_type>(const char_allocator& allocator) const noexcept
-If value is string, returns value, otherwise returns result of `to_string`.
+If value is string, returns value, otherwise returns result of `dump`.
 
     as<X<T>>()
 If the type `X` is not `std::basic_string` but otherwise satisfies [SequenceContainer](http://en.cppreference.com/w/cpp/concept/SequenceContainer), `as<X<T>>()` returns the `json` value as an `X<T>` if the `json` value is an array and each element is convertible to type `T`, otherwise throws.
@@ -238,8 +238,6 @@ If the type 'X' satisfies [AssociativeContainer](http://en.cppreference.com/w/cp
     uint64_t as_uinteger() const
     double as_double() const
     string_view_type as_string_view() const
-    string_type as_string() const noexcept
-    string_type as_string(const char_allocator& allocator) const noexcept
     unsigned int as<unsigned int> const 
 Non-generic versions of `as` methods
 
@@ -342,22 +340,25 @@ Returns `true` if two json objects do not compare equal, `false` otherwise.
 
 ### Serialization
 
-    string_type to_string(const char_allocator& allocator = char_allocator()) const noexcept
-Inserts json value into string.
+    template <class SAllocator>
+    void dump(std::basic_string<char_type,char_traits_type,SAllocator>& s) const
+Inserts json value into string using default serialization_options.
 
-    string_type to_string(const serialization_options& format, const char_allocator& allocator = char_allocator()) const
+    template <class SAllocator>
+    void dump(std::basic_string<char_type,char_traits_type,SAllocator>& s, 
+              const serialization_options& options) const
 Inserts json value into string using specified [serialization_options](serialization_options).
 
-    void write(basic_json_output_handler<char_type>& output_handler) const
+    void dump(basic_json_output_handler<char_type>& output_handler) const
 Calls `begin_json()` on `output_handler`, emits json value to `output_handler`, and calls `end_json()` on `output_handler`.
 
-    write write(std::ostream& os) const
+    void dump(std::ostream& os) const
 Inserts json value into stream with default serialization options.
 
-    write write(std::ostream<CharT> os, const serialization_options& format) const
+    void dump(std::ostream<CharT> os, const serialization_options& options) const
 Inserts json value into stream using specified [serialization_options](serialization_options).
 
-    void write_body(json_output_handler& handler) const
+    void dump_body(json_output_handler& handler) const
 Emits JSON events for JSON objects, arrays, object members and array elements to a [json_output_handler](json_output_handler), such as a [json_serializer](json_serializer).
 
 ### Non member functions
@@ -369,11 +370,11 @@ Reads a `json` value from a stream.
 Inserts json value into stream.
 
     std::ostream& print(const json& val)  
-    std::ostream& print(const json& val, const serialization_options<CharT>& format)  
+    std::ostream& print(const json& val, const serialization_options<CharT>& options)  
 Inserts json value into stream using the specified [serialization_options](serialization_options) if supplied.
 
     std::ostream& pretty_print(const json& val)  
-    std::ostream& pretty_print(const json& val, const serialization_options<CharT>& format)  
+    std::ostream& pretty_print(const json& val, const serialization_options<CharT>& options)  
 Inserts json value into stream using the specified [serialization_options](serialization_options) if supplied.
 
     void swap(json& a, json& b)
