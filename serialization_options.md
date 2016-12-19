@@ -16,7 +16,7 @@ When parsing text, the precision of the fractional number is retained, and used 
 ### Member constants
 
     default_precision
-The default precision is 16
+The default precision is 15
 
     default_indent
 The default indent is 4
@@ -40,15 +40,6 @@ The default is false
     bool escape_solidus() const
 The default is false
 
-    bool replace_nan() const
-The defult is `true`
-
-    bool replace_pos_inf() const
-The defult is `true`
-
-    bool replace_neg_inf() const
-The defult is `true`
-
     std::string nan_replacement() const 
 The default is "null"
 
@@ -65,14 +56,6 @@ The default is "null"
     serialization_options& escape_all_non_ascii(bool value)
 
     serialization_options& escape_solidus(bool value)
-
-    serialization_options& replace_nan(bool replace)
-
-    serialization_options& replace_inf(bool replace)
-
-    serialization_options& replace_pos_inf(bool replace)
-
-    serialization_options& replace_neg_inf(bool replace)
 
     serialization_options& nan_replacement(const std::string& replacement)
 
@@ -117,12 +100,12 @@ Output:
     obj["field2"] = 1.79e308*1000;
     obj["field3"] = -1.79e308*1000;
 
-    serialization_options format;
+    serialization_options options;
     format.nan_replacement("null");        // default is "null"
     format.pos_inf_replacement("1e9999");  // default is "null"
     format.neg_inf_replacement("-1e9999"); // default is "null"
 
-    std::cout << pretty_print(obj,format) << std::endl;
+    std::cout << pretty_print(obj,options) << std::endl;
 ```
 
 Output:
