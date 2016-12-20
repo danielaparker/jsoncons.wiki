@@ -8,7 +8,7 @@ jsoncons::json::kvp_type
 Member type                         |Definition
 ------------------------------------|------------------------------
 `string_view_type`|A non-owning view of a string, holds a pointer to character data and length. Supports conversion to and from strings. Will be typedefed to the C++ 17 [string view](http://en.cppreference.com/w/cpp/string/basic_string_view) if `JSONCONS_HAS_STRING_VIEW` is defined in `jsoncons_config.hpp`, otherwise proxied.  
-99
+
 ### Accessors
     
     string_view_type key() const
@@ -16,3 +16,4 @@ Member type                         |Definition
     const json& value() const
 
     json& value()
+
