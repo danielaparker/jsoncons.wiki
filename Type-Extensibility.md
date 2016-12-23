@@ -181,7 +181,7 @@ namespace jsoncons
 
         static Json to_json(boost::gregorian::date val)
         {
-            return Json::make_string(to_iso_extended_string(val));
+            return Json(to_iso_extended_string(val));
         }
     };
 }
@@ -367,3 +367,4 @@ Output:
 1.1,2.1
 3.1,4.1
 ``` 
+
