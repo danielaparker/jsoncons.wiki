@@ -1,4 +1,4 @@
-```
+```c++
 jsoncons::rename_name_filter
 
 typedef basic_rename_name_filter<char> rename_name_filter;
@@ -31,8 +31,8 @@ Renames object member names.
 ### Rename object member names
 
 ```c++
-#include "jsoncons/json.hpp"
-#include "jsoncons/json_filter.hpp"
+#include <jsoncons/json.hpp>
+#include <jsoncons/json_filter.hpp>
 
 using namespace jsoncons;
 
@@ -43,7 +43,7 @@ int main()
     json_serializer serializer(std::cout);
 
     rename_name_filter filter("fourth","third",serializer);
-    j.write(filter);
+    j.dump(filter);
 }
 ```
 Output:
