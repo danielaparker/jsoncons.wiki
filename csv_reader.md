@@ -214,7 +214,7 @@ std::cout << pretty_print(countries) << std::endl;
 ```
 
 
-### Reading a comma delimted file with different mapping options
+### Reading a comma delimited file with different mapping options
 
 #### Input
 
