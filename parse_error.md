@@ -1,4 +1,4 @@
-```json
+```c++
 jsoncons::parse_error
 ```
 ### Header
