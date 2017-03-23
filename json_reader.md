@@ -79,7 +79,7 @@ json_reader reader(is,decoder);
 
 try
 {
-    reader.read(ec);
+    reader.read();
     json j = decoder.get_result();
 }
 catch (const parse_error& e)
