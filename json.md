@@ -324,8 +324,12 @@ Throws `std::runtime_error` if not an object.
 [emplace_back](json_emplace_back)
 <br>Constructs a value in place at the end of a json array
 
-[emplace](json_emplace)
-<br>Constructs a value in place before a specified position in a json array
+<table>
+  <tr>
+    <td><a href="json_emplace">emplace</></td>
+    <td>Constructs a value in place before a specified position in a json array</td> 
+  </tr>
+</table>
 
 [try_emplace](json_try_emplace)
 <br>Constructs a key-value pair in place in a json object if the key does not exist, does nothing if the key exists
