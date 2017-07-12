@@ -326,7 +326,7 @@ Throws `std::runtime_error` if not an object.
 
 <table border="0">
   <tr>
-    <td><a href="json_emplace">emplace</></td>
+    <td><a href="json_emplace">emplace</a></td>
     <td>Constructs a value in place before a specified position in a json array</td> 
   </tr>
 </table>
