@@ -327,10 +327,6 @@ Throws `std::runtime_error` if not an array.
     <td>Inserts a key-value pair in a json object if the key does not exist, or assigns a new value if the key already exists</td> 
   </tr>
   <tr>
-    <td><a href="json_emplace">emplace</a></td>
-    <td>Constructs a value in place before a specified position in a json array</td> 
-  </tr>
-  <tr>
     <td><a href="json_insert_or_assign">set</a></td>
     <td>Same as insert_or_assign</td> 
   </tr>
