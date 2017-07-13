@@ -1,5 +1,8 @@
-    template <class T>
-    T as() const
+```c++
+jsoncons::json::is
+template <class T>
+T as() const
+```
 Attempts to convert the json value to the template value type using [json_type_traits](json_type_traits).
 
     X as<X>() const
