@@ -167,11 +167,11 @@ Returns the number of object members that match `name`.
 <table border="0">
   <tr>
     <td><a href="json_is">is</a></td>
-    <td>Returns `true` if the json value is the same as type `T`, `false` otherwise.</td> 
+    <td>Checks if a json value matches a type.</td> 
   </tr>
   <tr>
     <td><a href="json_as">as</a></td>
-    <td>Attempts to convert the json value to a template value type.</td> 
+    <td>Attempts to convert a json value to a value of a type.</td> 
   </tr>
 </table>
 
