@@ -47,25 +47,12 @@ Throws [parse_error](parse_error) if parsing fails.
 Parses an input stream of JSON text and returns a json object or array value. 
 Throws [parse_error](parse_error) if parsing fails.
 
-```c++
-template <class T>
-static json make_array(size_ n, const T& val)
-
-template <class T>
-static json make_array(size_ n, const T& val, 
-                       const allocator_type& alloc = allocator_type())
-
-template <size_t N>
-static json make_array(size_t size1 ... size_t sizeN)
-
-template <size_t N,typename T>
-static json make_array(size_t size1 ... size_t sizeN, const T& val)
-
-template <size_t N,typename T>
-static json make_array(size_t size1 ... size_t sizeN, const T& val, 
-                       const allocator_type& alloc)
-```
-Makes a multidimensional array with the number of dimensions specified as a template parameter. The size of each dimension is passed as a parameter, and optionally an inital value. If no initial value, the default is an empty json object. The elements may be accessed using familiar C++ native array syntax.
+<table border="0">
+  <tr>
+    <td><a href="json%20make_array">is</a></td>
+    <td>Makes a multidimensional json array.</td> 
+  </tr>
+</table>
 
     static const json& null()
 Returns a null value        
