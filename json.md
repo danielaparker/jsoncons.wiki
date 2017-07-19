@@ -49,7 +49,7 @@ Throws [parse_error](parse_error) if parsing fails.
 
 <table border="0">
   <tr>
-    <td><a href="json%20make_array">is</a></td>
+    <td><a href="json%20make_array">make_array</a></td>
     <td>Makes a multidimensional json array.</td> 
   </tr>
 </table>
