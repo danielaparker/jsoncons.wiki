@@ -18,7 +18,7 @@ static json make_array(size_t size1 ... size_t sizeN, const T& val,
 ```
 Makes a multidimensional array with the number of dimensions specified as a template parameter. The size of each dimension is passed as a parameter, and optionally an inital value. If no initial value, the default is an empty json object. The elements may be accessed using familiar C++ native array syntax.
 
-Examples
+## Examples
 
 ### Make an array of size 10 initialized with zeros
 ```c++
