@@ -12,6 +12,8 @@ Throws [parse_error](parse_error) if parsing fails.
 
 ## Examples
 
+### Parse from stream
+
 Input example.json:
 
 ```json
@@ -33,4 +35,21 @@ Output:
         "Color Spaces": ["sRGB","AdobeRGB","ProPhoto RGB"]
     }
 }
+```
+
+### Parse from string
+
+```c++
+try 
+{
+    json val = json::parse("[1,2,3,4,]");
+} 
+catch(const jsoncons::parse_error& e) 
+{
+    std::cout << e.what() << std::endl;
+}
+```
+Output:
+```
+Extra comma at line 1 and column 10
 ```
