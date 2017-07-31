@@ -12,8 +12,25 @@ enum class result_type {value,path};
 template<Json>
 Json json_query(const Json& root, 
                 typename Json::string_view_type path,
-                result_type type = result_type::value);
+                result_type result_t = result_type::value);
 ```
+### Parameters
+
+<table>
+  <tr>
+    <td>root</td>
+    <td>JSON value</td> 
+  </tr>
+  <tr>
+    <td>path</td>
+    <td>JSONPath expression string</td> 
+  </tr>
+  <tr>
+    <td>result_t</td>
+    <td>Indicates whether results are matching values (the default) or normalized path expressions</td> 
+  </tr>
+</table>
+
 [JsonPath](http://goessner.net/articles/JsonPath/) is a creation of Stefan Goessner. JSONPath expressions refer to a JSON text in the same way as XPath expressions refer to an XML document. 
 
 Stefan Goessner's javascript implemention returns `false` in case of no match, but in a note he suggests an alternative is to return an empty array. The `jsoncons` implementation takes that alternative and returns an empty array in case of no match.
@@ -175,4 +192,3 @@ JSONPath |Result|Notes
 `$.store.book[?((@.author =~ /evelyn.*?/i))]`|All books whose author's name starts with Evelyn, evelyn etc.|`i` indicates case insensitive
 `$.store.book[?(!(@.author =~ /Evelyn.*?/))]`|All books whose author's name does not start with Evelyn
 `$['store']['book']..['author','title']`|All authors and titles of books in the store
-
