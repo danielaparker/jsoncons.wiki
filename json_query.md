@@ -7,9 +7,12 @@ Returns a `json` array of `json` values selected from a root `json` structure.
 ```c++
 #include <jsoncons/jsonpath/json_query.hpp>
 
+enum class result_type {value,path};
+
 template<Json>
 Json json_query(const Json& root, 
-                typename Json::string_view_type path);
+                typename Json::string_view_type path,
+                result_type type = result_type::value);
 ```
 [JsonPath](http://goessner.net/articles/JsonPath/) is a creation of Stefan Goessner. JSONPath expressions refer to a JSON text in the same way as XPath expressions refer to an XML document. 
 
