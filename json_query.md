@@ -1,7 +1,7 @@
 ```c++
 jsoncons::jsonpath::json_query
 ```
-Returns a `json` array of `json` values or normalized path expressions selected from a root `json` structure.
+Returns a `json` array of values or normalized path expressions selected from a root `json` structure.
 
 ### Header
 ```c++
