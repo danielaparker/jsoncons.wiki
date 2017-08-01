@@ -2,4 +2,4 @@
 
 - Error recovery. 
 
-- Support min() and max() aggregate functions over numberic values in jsonpath
+- Support min() and max() aggregate functions over numeric values in jsonpath
