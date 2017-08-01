@@ -87,7 +87,7 @@ Operator|       Description
 `/`     |Left divided by right
 `+`     |Left plus right
 `-`     |Left minus right
-`&&`    |Left and right
+&#124;&#124;    |Left and right
 `||`    |Left or right
 `==`    |Left is equal to right 
 `!=`    |Left is not equal to right
@@ -115,7 +115,7 @@ Precedence|Operator|Associativity
 5 |`<` `>` `<=` `>=`|Left 
 6 |`==` `!=`        |Left 
 7 |`&&`             |Left 
-8 |`||`             |Left 
+8 |&#124;&#124;             |Left 
 
 ## Examples
 
@@ -225,5 +225,3 @@ Output:
     "$['store']['book'][2]['title']"
 ]
 ```
-
-
