@@ -87,8 +87,8 @@ Operator|       Description
 `/`     |Left divided by right
 `+`     |Left plus right
 `-`     |Left minus right
-&#124;&#124;    |Left and right
-`||`    |Left or right
+`&&`    |Left and right
+&#124;&#124;    |Left or right
 `==`    |Left is equal to right 
 `!=`    |Left is not equal to right
 `<`     |Left is less than right
@@ -225,3 +225,4 @@ Output:
     "$['store']['book'][2]['title']"
 ]
 ```
+
