@@ -1,5 +1,6 @@
 - Support [JSON Content Rules](https://datatracker.ietf.org/doc/draft-newton-json-content-rules/) for schema validation in `jsoncons_ext`
 
-- Error recovery. 
+- Support min(), max() and round functions over arrays of numbers in jsonpath
 
-- Support min() and max() aggregate functions over numeric values in jsonpath
+- Enhanced error recovery
+
