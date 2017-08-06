@@ -43,7 +43,7 @@ Throws `std::runtime_error` if source or *this are not json objects.
 
 ## Examples
 
-### Merging `json`
+### Merge `json`
 
 ```c++
 json j = json::parse(R"(
