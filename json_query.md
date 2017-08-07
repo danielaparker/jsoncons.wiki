@@ -88,7 +88,7 @@ Operator|       Description
 `+`     |Left plus right
 `-`     |Left minus right
 `&&`    |Left and right
-&#124;&#124;    |Left or right
+<code>&#124;&#124;</code>    |Left or right
 `==`    |Left is equal to right 
 `!=`    |Left is not equal to right
 `<`     |Left is less than right
@@ -115,7 +115,7 @@ Precedence|Operator|Associativity
 5 |`<` `>` `<=` `>=`|Left 
 6 |`==` `!=`        |Left 
 7 |`&&`             |Left 
-8 |&#124;&#124;             |Left 
+8 |<code>&#124;&#124;</code>             |Left 
 
 ### Aggregate Functions
 
