@@ -101,8 +101,8 @@ Unary operators
 
 Operator|       Description
 --------|--------------------------------
-!       |Not right
--       |Negates right
+`!`     |Not right
+`-`     |Negates right
 
 Operator precedence
 
@@ -236,3 +236,4 @@ Output:
     "$['store']['book'][2]['title']"
 ]
 ```
+
