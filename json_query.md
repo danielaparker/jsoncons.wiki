@@ -117,9 +117,9 @@ Precedence|Operator|Associativity
 7 |`&&`             |Left 
 8 |&#124;&#124;             |Left 
 
-### Functions
+### Aggregate Functions
 
-Functions can be called inside filter expressions. The input to a function is the value of a path expression.
+Functions can be called inside filter expressions. The input to an aggregate function is the value of a JSONPath expression.
 
 Function|Description|Result|Example
 ----------|--------|-------|---
@@ -212,6 +212,8 @@ JSONPath |Result|Notes
 `$.store.book[?((@.author =~ /evelyn.*?/i))]`|All books whose author's name starts with Evelyn, evelyn etc.|`i` indicates case insensitive
 `$.store.book[?(!(@.author =~ /Evelyn.*?/))]`|All books whose author's name does not start with Evelyn
 `$['store']['book']..['author','title']`|All authors and titles of books in the store
+`$.store.book[?(@.price < max($.store.book[*].price))].title`|The titles of all books that are priced less than the most expensive book in the store
+`$.store.book[?(@.price > min($.store.book[*].price))].title`|The titles of all books that are priced higer than the cheapest book in the store
 
 ### Return normalized path expressions
 
