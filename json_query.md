@@ -213,7 +213,7 @@ JSONPath |Result|Notes
 `$.store.book[?(!(@.author =~ /Evelyn.*?/))]`|All books whose author's name does not start with Evelyn
 `$['store']['book']..['author','title']`|All authors and titles of books in the store
 `$.store.book[?(@.price < max($.store.book[*].price))].title`|The titles of all books that are priced less than the most expensive book in the store
-`$.store.book[?(@.price > min($.store.book[*].price))].title`|The titles of all books that are priced higer than the cheapest book in the store
+`$.store.book[?(@.price > min($.store.book[*].price))].title`|The titles of all books that are priced higher than the cheapest book in the store
 
 ### Return normalized path expressions
 
