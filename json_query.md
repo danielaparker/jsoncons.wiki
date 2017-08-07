@@ -117,6 +117,15 @@ Precedence|Operator|Associativity
 7 |`&&`             |Left 
 8 |&#124;&#124;             |Left 
 
+### Functions
+
+Functions can be called inside filter expressions. The input to a function is the value of a path expression.
+
+Function|Description|Result|Example
+----------|--------|-------|---
+min()|Provides the minimum value of an array of numbers|double|$.store.book[?(@.price < max($.store.book[*].price))].title
+max()|Provides the maximum value of an array of numbers|double|$.store.book[?(@.price > min($.store.book[*].price))].title
+
 ## Examples
 
 The examples below use the JSON text from [Stefan Goessner's JsonPath](http://goessner.net/articles/JsonPath/) (store.json).
@@ -225,4 +234,3 @@ Output:
     "$['store']['book'][2]['title']"
 ]
 ```
-
