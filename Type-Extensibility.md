@@ -360,7 +360,7 @@ Observation dates:
 2014-Feb-28
 ``` 
 
-### Example 3. Convert to/from `boost::numeric::ublas::matrix<T>`
+### Example 4. Convert to/from `boost::numeric::ublas::matrix<T>`
 
 ```c++
 #include <jsoncons/json.hpp>
@@ -502,3 +502,4 @@ Output:
 1.1,2.1
 3.1,4.1
 ``` 
+
