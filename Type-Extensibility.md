@@ -235,13 +235,14 @@ namespace jsoncons
         {
             return rhs.is_string() && registry.contains(rhs.as<std::string>());
         }
-        static std::shared_ptr<Employee> as(const Json& rhs, const EmployeeRegistry& registry)
+        static std::shared_ptr<Employee> as(const Json& rhs, 
+                                            const EmployeeRegistry& registry)
         {
             return registry.get(rhs.as<std::string>());
         }
         static Json to_json(std::shared_ptr<Employee> val)
         {
-            Json j(val.name());
+            Json j(val->name());
             return j;
         }
     };
@@ -253,23 +254,27 @@ int main()
     {
         "EmployeeName" : "John Smith"
     }
-    )"_json;  // requires using namespace jsoncons::literals;
+    )"_json;
 
     EmployeeRegistry registry;
 
-    auto employee = j["EmployeeName"].as<std::shared_ptr<Employee>>(registry);
+    std::shared_ptr<Employee> employee = j["EmployeeName"].as<std::shared_ptr<Employee>>(registry);
 
     std::cout << "(1) " << employee->name() << " => " 
               << employee->calculatePay() << std::endl;
 
-    // j does not have key "SalesRep", so we'll default to "Jane Doe"
-    // Note that we explicitly specify the template parameter to be json, 
-    // so get_with_default returns a json string
-    auto salesRep = j.get_with_default<json>("SalesRep","Jane Doe")
-                     .as<std::shared_ptr<Employee>>(registry);
+    // Using defaults
+    std::shared_ptr<Employee> salesRep = j.get_with_default<json>("SalesRep","Jane Doe")
+                                          .as<std::shared_ptr<Employee>>(registry);
 
     std::cout << "(2) " << salesRep->name() << " => " 
               << salesRep->calculatePay() << std::endl;
+
+    json j2;
+    j2["EmployeeName"] = employee;
+    j2["SalesRep"] = salesRep;
+
+    std::cout << "(3)\n" << pretty_print(j2) << std::endl;
 }
 ```
 
@@ -278,6 +283,11 @@ Output:
 ```json
 (1) John Smith => 10000
 (2) Jane Doe => 20000
+(3)
+{
+    "EmployeeName": "John Smith",
+    "SalesRep": "Jane Doe"
+}
 ```
 
 ### Example 3. Convert to/from `boost::gregorian::date`
