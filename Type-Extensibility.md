@@ -145,7 +145,7 @@ Charles Bukowski, Women: A Novel, 12
 ### Example 2. User defined types that require lookup to resolve
 
 This example takes advantage of the fact that we can pass  
-parameters to json::is() and json::as(), which forward them to
+parameters to `json::is()` and `json::as()`, which forward them to
 the `json_type_traits` functions.
 
 ```c++
