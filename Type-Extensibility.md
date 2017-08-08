@@ -259,14 +259,16 @@ int main()
 
     auto employee = j["EmployeeName"].as<std::shared_ptr<Employee>>(registry);
 
-    std::cout << "(1) " << employee->name() << " => " << employee->calculatePay() << std::endl;
+    std::cout << "(1) " << employee->name() << " => " 
+              << employee->calculatePay() << std::endl;
 
     // j does not have key "SalesRep", so we'll default to "Jane Doe"
     // Note that we explicitly specify the template parameter to be json, 
     // so get_with_default returns a json string
     auto salesRep = j.get_with_default<json>("SalesRep","Jane Doe").as<std::shared_ptr<Employee>>(registry);
 
-    std::cout << "(2) " << salesRep->name() << " => " << salesRep->calculatePay() << std::endl;
+    std::cout << "(2) " << salesRep->name() << " => " 
+              << salesRep->calculatePay() << std::endl;
 }
 ```
 
