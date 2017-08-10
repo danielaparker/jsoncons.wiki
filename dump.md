@@ -53,9 +53,11 @@ void dump(const T& val, const basic_serialization_options<CharT>& options,
 
 ### Return value
 
-None
+None 
     
-### Serialize C++ values directly to JSON formatted stream, governed by `json_stream_traits` 
+### Examples
+
+#### Map with string-tuple pairs
 
 ```c++
 #include <iostream>
