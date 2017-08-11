@@ -9,7 +9,7 @@ Serialize C++ object as a JSON formatted stream, governed by `json_stream_traits
 ```
 <table>
   <tr>
-    <td><code>template <class CharT, class T></code><br><code>void dump(const T& val, basic_json_output_handler<CharT>& handler)</code></td>
+    <td><code>template &lt;class CharT, class T></code><br><code>void dump(const T& val, basic_json_output_handler<CharT>& handler)</code></td>
     <td>(1)</td> 
   </tr>
 </table>
