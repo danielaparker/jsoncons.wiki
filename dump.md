@@ -33,9 +33,7 @@ Serialize C++ object as a JSON formatted stream, governed by `json_stream_traits
     <td>(6)</td> 
   </tr>
 </table>
-```
 
-```
 ### Parameters
 
 <table>
@@ -104,3 +102,4 @@ Output:
     "John Smith": ["Hourly","Software Engineer",10000.0]
 }
 ```
+
