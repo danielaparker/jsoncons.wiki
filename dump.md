@@ -185,6 +185,23 @@ public:
     }
 };
 
+namespace jsoncons
+{
+    template <>
+    struct json_stream_traits<char,Employee>
+    {
+        static void encode(const Employee& val, json_output_handler& handler)
+        {
+            handler.begin_object();
+            handler.name("Name");
+            handler.string_value(val.name());
+            handler.name("Pay");
+            handler.double_value(val.calculatePay());
+            handler.end_object();
+        }
+    };
+};
+
 int main()
 {
     std::shared_ptr<Employee> j1 = std::make_shared<HourlyEmployee>("John Smith");
@@ -214,3 +231,4 @@ Output:
     }
 ]
 ```
+
