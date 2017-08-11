@@ -60,6 +60,11 @@ void dump(const T& val, const basic_serialization_options<CharT>& options,
 ### Return value
 
 None 
+
+### See also
+
+- [json_output_handler](json_output_handler)
+- [serialization_options](serialization_options)
     
 ### Examples
 
@@ -225,3 +230,4 @@ Output:
     }
 ]
 ```
+
