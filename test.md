@@ -6,14 +6,14 @@ Serialize C++ object as a JSON formatted stream, governed by `json_stream_traits
 ### Header
 ```c++
 #include <jsoncons/json_stream_traits.hpp>
-
+```
 <table>
   <tr>
     <td><code>template <class CharT, class T></code><br/>void dump(const T& val, basic_json_output_handler<CharT>& handler)</td>
     <td>(1)</td> 
   </tr>
 </table>
-
+```
 template <class CharT, class T>
 void dump(const T& val, basic_json_output_handler<CharT>& handler)
 
