@@ -6,24 +6,34 @@ Serialize C++ object as a JSON formatted stream, governed by `json_stream_traits
 ### Header
 ```c++
 #include <jsoncons/json_stream_traits.hpp>
-
-template <class CharT, class T>
-void dump(const T& val, basic_json_output_handler<CharT>& handler)
-
-template <class CharT, class T>
-void dump(const T& val, std::basic_ostream<CharT>& os)
-
-template <class CharT, class T>
-void dump(const T& val, const basic_serialization_options<CharT>& options,
-          std::basic_ostream<CharT>& os)
-
-template <class CharT, class T>
-void dump(const T& val, std::basic_ostream<CharT>& os, bool pprint)
-
-template <class CharT, class T>
-void dump(const T& val, const basic_serialization_options<CharT>& options,
-          std::basic_ostream<CharT>& os, bool pprint)
-
+```
+<table>
+  <tr>
+    <td><code>template &lt;class CharT, class T></code><br><code>void dump(const T& val, basic_json_output_handler<CharT>& handler)</code></td>
+    <td>(1)</td> 
+  </tr>
+  <tr>
+    <td><code>template &lt;class CharT, class T></code><br><code>void dump_body(const T& val, basic_json_output_handler<CharT>& handler)</code></td>
+    <td>(2)</td> 
+  </tr>
+  <tr>
+    <td><code>template &lt;class CharT, class T></code><br><code>void dump(const T& val, std::basic_ostream<CharT>& os)</code></td>
+    <td>(3)</td> 
+  </tr>
+  <tr>
+    <td><code>template &lt;class CharT, class T></code><br><code>void dump(const T& val, const basic_serialization_options<CharT>& options, std::basic_ostream<CharT>& os)</code></td>
+    <td>(4)</td> 
+  </tr>
+  <tr>
+    <td><code>template &lt;class CharT, class T></code><br><code>void dump(const T& val, std::basic_ostream<CharT>& os, bool pprint)</code></td>
+    <td>(5)</td> 
+  </tr>
+  <tr>
+    <td><code>template &lt;class CharT, class T></code><br><code>void dump(const T& val, const basic_serialization_options<CharT>& options, std::basic_ostream<CharT>& os, bool pprint)</code></td>
+    <td>(6)</td> 
+  </tr>
+</table>
+```
 
 ```
 ### Parameters
